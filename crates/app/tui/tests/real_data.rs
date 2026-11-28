@@ -49,6 +49,7 @@ fn every_screen_draws_from_the_stored_data() {
 
     let menu = screen(&mut app);
     assert!(menu.contains("Dashboard") && menu.contains("score"));
+    assert!(menu.contains("Story"));
 
     press(&mut app, KeyCode::Enter);
     let dashboard = screen(&mut app);
@@ -253,4 +254,23 @@ fn a_comparison_runs_in_the_background() {
     assert!(scratch.join("view/compare-one-vs-two.html").is_file());
 
     std::fs::remove_dir_all(scratch).ok();
+}
+
+#[test]
+fn the_story_page_builds_from_the_example_tours() {
+    let paths = paths_under(&root(), INSTANCES);
+    if !mow_verify::python_in(&paths.root).is_file() {
+        eprintln!("skipped: no Python in .venv");
+        return;
+    }
+
+    let page = mow_tui::story::build(&paths).unwrap();
+    let html = std::fs::read_to_string(&page).unwrap();
+
+    assert!(html.starts_with("<!doctype html>"));
+    assert!(html.contains("<title>Mowing the Lawn, Shorter</title>"));
+    assert!(
+        !html.contains("/*DATA*/null"),
+        "the tours were not put into the page"
+    );
 }

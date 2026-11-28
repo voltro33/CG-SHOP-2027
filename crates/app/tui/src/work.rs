@@ -12,6 +12,7 @@ use crate::runs::{process, supervise, Run, Spec};
 use crate::screens::experiments::{Binaries, Commits, ReportScreen};
 use crate::screens::merge::{Bests, MergePlan};
 use crate::screens::{Screen, Task};
+use crate::story;
 use crate::viewer;
 
 impl App {
@@ -49,6 +50,10 @@ impl App {
                 let spec = recipes::compare_spec(&self.ctx.paths, &self.ctx.lawn, &a, &b);
                 self.start(&spec)
                     .map(|started| format!("{started}; the page opens in the browser when it is done"))
+            }
+            Task::OpenStory => {
+                let page = story::build(&self.ctx.paths)?;
+                viewer::open(&page).map(|()| format!("opened {}", page.display()))
             }
             other => Err(format!("{} is not handled here", other.busy())),
         }

@@ -1,0 +1,3973 @@
+<title>Mowing the Lawn, Shorter</title>
+<meta name="claude:viewport-fit-sides" content="cover" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap"
+/>
+<style>
+  /* Layout: graph-paper field notebook. A narrow reading column, wide figure
+   panels that break out of it, a chapter rail on wide screens. */
+  :root {
+    --bg: #f3f6f1;
+    --surface: #ffffff;
+    --fg: #1c2622;
+    --muted: #5a6862;
+    --rule: #d9e1d6;
+    --accent: #2c6b3b;
+    --accent-soft: #e3efe0;
+    --ink: #1f3a5f;
+    --ink2: #b8432f;
+    --lawn: #d4ebc8;
+    --lawnline: #bcd9ae;
+    --pond: #a9d2ef;
+    --mowed: #8cc873;
+    --twice: #f2cf55;
+    --out: #f4a46a;
+    --missed: #e05a4f;
+    --void: #eef1ec;
+    --faint: #9aa5b1;
+    --cutter: rgba(31, 58, 95, 0.22);
+    --grid: #e6ebe3;
+    --display: "Space Grotesk", "Segoe UI", system-ui, sans-serif;
+    --body: "Inter", "Segoe UI", system-ui, sans-serif;
+    --mono: "JetBrains Mono", Consolas, "Courier New", monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0f1412;
+      --surface: #161d1a;
+      --fg: #e2eae5;
+      --muted: #98a69f;
+      --rule: #2a3530;
+      --accent: #8fd19e;
+      --accent-soft: #1c2b22;
+      --ink: #9cc3ff;
+      --ink2: #ff8a73;
+      --lawn: #2a4a2c;
+      --lawnline: #355a38;
+      --pond: #1d4a6e;
+      --mowed: #5c9e46;
+      --twice: #c9a93a;
+      --out: #c9773e;
+      --missed: #d0473d;
+      --void: #121815;
+      --faint: #6b7781;
+      --cutter: rgba(156, 195, 255, 0.25);
+      --grid: #1f2924;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0f1412;
+    --surface: #161d1a;
+    --fg: #e2eae5;
+    --muted: #98a69f;
+    --rule: #2a3530;
+    --accent: #8fd19e;
+    --accent-soft: #1c2b22;
+    --ink: #9cc3ff;
+    --ink2: #ff8a73;
+    --lawn: #2a4a2c;
+    --lawnline: #355a38;
+    --pond: #1d4a6e;
+    --mowed: #5c9e46;
+    --twice: #c9a93a;
+    --out: #c9773e;
+    --missed: #d0473d;
+    --void: #121815;
+    --faint: #6b7781;
+    --cutter: rgba(156, 195, 255, 0.25);
+    --grid: #1f2924;
+    color-scheme: dark;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+  body {
+    background: var(--bg);
+    color: var(--fg);
+    font: 16px/1.65 var(--body);
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 0 64px;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 24px 24px;
+    background-attachment: fixed;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--display);
+    line-height: 1.15;
+    text-wrap: balance;
+    margin: 0;
+  }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.6rem);
+    letter-spacing: -0.02em;
+  }
+  h2 {
+    font-size: clamp(1.6rem, 3.6vw, 2.2rem);
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    font-size: 1.2rem;
+  }
+  p {
+    margin: 0;
+  }
+  a {
+    color: var(--accent);
+  }
+  a:focus-visible,
+  button:focus-visible,
+  select:focus-visible,
+  input:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 2px;
+  }
+  .num,
+  .mono {
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+  strong {
+    font-weight: 600;
+  }
+
+  .shell {
+    max-width: 1240px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 40px;
+  }
+  @media (min-width: 1100px) {
+    .shell {
+      grid-template-columns: 220px minmax(0, 1fr);
+    }
+  }
+
+  .rail {
+    display: none;
+  }
+  @media (min-width: 1100px) {
+    .rail {
+      display: block;
+      position: sticky;
+      top: calc(env(safe-area-inset-top, 0px) + 24px);
+      align-self: start;
+      padding-top: 24px;
+    }
+    .rail ol {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 2px;
+      counter-reset: ch;
+    }
+    .rail li a {
+      display: block;
+      padding: 5px 10px;
+      border-radius: 6px;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.86rem;
+      line-height: 1.35;
+    }
+    .rail li a:hover {
+      color: var(--fg);
+      background: var(--accent-soft);
+    }
+    .rail li a.on {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+    .rail .rail-title {
+      font-family: var(--display);
+      font-weight: 600;
+      font-size: 0.9rem;
+      margin: 0 10px 10px;
+    }
+  }
+
+  main {
+    min-width: 0;
+    display: grid;
+    gap: 72px;
+  }
+  .col {
+    max-width: 700px;
+    display: grid;
+    gap: 18px;
+    min-width: 0;
+  }
+  .wide {
+    max-width: 980px;
+    min-width: 0;
+  }
+
+  header.hero {
+    padding-top: 48px;
+    display: grid;
+    gap: 28px;
+  }
+  @media (min-width: 900px) {
+    header.hero {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+      align-items: center;
+    }
+  }
+  .eyebrow {
+    font-family: var(--mono);
+    font-size: 0.78rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+  .lede {
+    font-size: 1.15rem;
+    color: var(--fg);
+  }
+  .journey {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: baseline;
+    font-family: var(--mono);
+    font-size: 1rem;
+  }
+  .journey span {
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--surface);
+    border: 1px solid var(--rule);
+  }
+  .journey .floor {
+    background: var(--accent-soft);
+    border-color: transparent;
+    color: var(--accent);
+  }
+  .journey i {
+    font-style: normal;
+    color: var(--muted);
+  }
+
+  .contents {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 14px 18px;
+  }
+  .contents summary {
+    cursor: pointer;
+    font-family: var(--display);
+    font-weight: 600;
+  }
+  .contents ol {
+    margin: 10px 0 0;
+    padding-left: 22px;
+    columns: 2 220px;
+  }
+  .contents li {
+    margin: 2px 0;
+  }
+  @media (min-width: 1100px) {
+    .contents {
+      display: none;
+    }
+  }
+
+  section.chapter {
+    display: grid;
+    gap: 22px;
+    scroll-margin-top: 24px;
+  }
+  .chapter-head {
+    display: grid;
+    gap: 8px;
+    max-width: 700px;
+  }
+  .chapter-head .eyebrow span {
+    color: var(--muted);
+  }
+
+  .figure {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    padding: 16px;
+    display: grid;
+    gap: 12px;
+    min-width: 0;
+  }
+  .figure figcaption,
+  .caption {
+    font-size: 0.9rem;
+    color: var(--muted);
+  }
+  .pair {
+    display: grid;
+    gap: 16px;
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 760px) {
+    .pair {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .pair > * {
+    min-width: 0;
+  }
+
+  .player {
+    display: grid;
+    gap: 10px;
+    min-width: 0;
+  }
+  .player .stage {
+    min-width: 0;
+    overflow-x: auto;
+  }
+  .player canvas {
+    display: block;
+    margin: 0 auto;
+    border-radius: 4px;
+    touch-action: pan-y;
+  }
+  .player .title {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .player .title b {
+    font-family: var(--display);
+    font-weight: 600;
+  }
+  .player .title .len {
+    font-family: var(--mono);
+    font-size: 0.95rem;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    align-items: center;
+  }
+  .controls input[type="range"] {
+    flex: 1 1 140px;
+    min-width: 0;
+    accent-color: var(--ink);
+  }
+  button,
+  select {
+    font: 500 0.88rem var(--body);
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 6px 12px;
+    cursor: pointer;
+  }
+  button:hover {
+    border-color: var(--accent);
+  }
+  button.primary {
+    background: var(--ink);
+    color: var(--surface);
+    border-color: var(--ink);
+    min-width: 74px;
+  }
+  .tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .tabs button[aria-pressed="true"] {
+    background: var(--accent-soft);
+    border-color: var(--accent);
+    color: var(--accent);
+    font-weight: 600;
+  }
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+    gap: 6px 14px;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+  .stats div {
+    display: grid;
+  }
+  .stats .num {
+    color: var(--fg);
+    font-size: 0.98rem;
+  }
+  .stats .sw {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    margin-right: 6px;
+    vertical-align: 0;
+  }
+
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 16px;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+  .legend span::before {
+    content: "";
+    display: inline-block;
+    width: 12px;
+    height: 12px;
+    border-radius: 2px;
+    margin-right: 6px;
+    vertical-align: -1px;
+    background: var(--c);
+  }
+  .legend .line::before {
+    height: 3px;
+    vertical-align: 3px;
+  }
+
+  .notebook {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 12px;
+    overflow: hidden;
+    max-width: 760px;
+  }
+  .notebook h3 {
+    padding: 14px 18px;
+    border-bottom: 1px solid var(--rule);
+    font-size: 1.05rem;
+    display: flex;
+    gap: 10px;
+    align-items: baseline;
+    flex-wrap: wrap;
+  }
+  .notebook h3 .tag {
+    font: 600 0.72rem var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 2px 8px;
+    border-radius: 999px;
+  }
+  .tag.kept {
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .tag.dropped {
+    background: color-mix(in srgb, var(--missed) 16%, transparent);
+    color: var(--missed);
+  }
+  .tag.partly {
+    background: color-mix(in srgb, var(--twice) 26%, transparent);
+    color: var(--fg);
+  }
+  .notebook dl {
+    margin: 0;
+    display: grid;
+  }
+  .notebook dl > div {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px 18px;
+    padding: 10px 18px;
+    border-bottom: 1px dashed var(--rule);
+  }
+  .notebook dl > div:last-child {
+    border-bottom: 0;
+  }
+  @media (min-width: 640px) {
+    .notebook dl > div {
+      grid-template-columns: 150px minmax(0, 1fr);
+    }
+  }
+  .notebook dt {
+    font: 600 0.74rem var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 3px;
+  }
+  .notebook dd {
+    margin: 0;
+  }
+  .notebook dd.changed {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .term {
+    border-bottom: 1px dotted var(--muted);
+  }
+  .aside {
+    border-left: 3px solid var(--accent);
+    padding: 4px 0 4px 14px;
+    color: var(--fg);
+  }
+  .aside b {
+    font-family: var(--display);
+  }
+  .big {
+    font-family: var(--display);
+    font-size: 1.3rem;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+  .illus {
+    font: 600 0.72rem var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink2);
+  }
+
+  .table-wrap {
+    overflow-x: auto;
+  }
+  table {
+    border-collapse: collapse;
+    font-size: 0.9rem;
+    min-width: 100%;
+  }
+  th,
+  td {
+    text-align: left;
+    padding: 7px 10px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+  }
+  th {
+    font: 600 0.74rem var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  td.n,
+  th.n {
+    text-align: right;
+    font-family: var(--mono);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+  }
+  .chart text {
+    fill: var(--fg);
+    font-family: var(--body);
+  }
+  .chart .muted {
+    fill: var(--muted);
+  }
+
+  .arch svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .arch text {
+    font-family: var(--body);
+    font-size: 24px;
+    fill: var(--muted);
+  }
+  .arch .t-head {
+    font-size: 28px;
+    font-weight: 700;
+    fill: var(--ink);
+  }
+  .arch .r-app {
+    fill: color-mix(in srgb, var(--ink) 9%, var(--surface));
+  }
+  .arch .r-adapt {
+    fill: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  }
+  .arch .r-plug {
+    fill: var(--surface);
+    stroke: var(--rule);
+    stroke-width: 2;
+  }
+  .arch .r-dom {
+    fill: var(--ink);
+  }
+  .arch .t-dom {
+    font-size: 30px;
+    font-weight: 700;
+    fill: var(--surface);
+  }
+  .arch .t-dom2 {
+    font-size: 26px;
+    fill: var(--surface);
+    opacity: 0.85;
+  }
+  .arch .t-dom3 {
+    font-size: 26px;
+    font-weight: 600;
+    fill: var(--surface);
+  }
+  .arch .chip rect {
+    fill: var(--surface);
+    stroke: var(--ink);
+    stroke-width: 2.5;
+  }
+  .arch .chip text {
+    font-weight: 600;
+    fill: var(--ink);
+    text-anchor: middle;
+  }
+  .arch .chip.reuse rect {
+    stroke: var(--accent);
+  }
+  .arch .chip.reuse text {
+    fill: var(--accent);
+  }
+  .arch .p-reuse {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 4;
+    stroke-dasharray: 10 8;
+  }
+  .arch .p-arrow {
+    fill: var(--accent);
+  }
+  .arch .t-reuse {
+    font-weight: 600;
+    fill: var(--accent);
+  }
+  .stepper .steps {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .stepper .say {
+    min-height: 3.3em;
+  }
+  .verdict {
+    font-weight: 600;
+  }
+  .verdict.no {
+    color: var(--missed);
+  }
+  .verdict.yes {
+    color: var(--accent);
+  }
+
+  .glossary {
+    display: grid;
+    gap: 0;
+  }
+  .glossary div {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px 16px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  @media (min-width: 640px) {
+    .glossary div {
+      grid-template-columns: 200px minmax(0, 1fr);
+    }
+  }
+  .glossary dt {
+    font-family: var(--display);
+    font-weight: 600;
+  }
+  .glossary dd {
+    margin: 0;
+    color: var(--fg);
+  }
+
+  footer {
+    color: var(--muted);
+    font-size: 0.85rem;
+    max-width: 700px;
+  }
+</style>
+
+<div class="shell">
+  <nav class="rail" aria-label="Chapters">
+    <div class="rail-title">Mowing the Lawn, Shorter</div>
+    <ol id="rail"></ol>
+  </nav>
+
+  <main>
+    <header class="hero">
+      <div class="col">
+        <div class="eyebrow">CG:SHOP 2027 · the whole story</div>
+        <h1>Mowing the Lawn, Shorter</h1>
+        <p class="lede">
+          We were handed 250 lawns and a cutter, and asked for the shortest
+          drive that mows every square of each lawn. This page walks through
+          everything we did, in the order we did it: what we tried, why we tried
+          it, what the test said, and how that changed the next attempt.
+        </p>
+        <div
+          class="journey"
+          aria-label="Tour length on the small lawn, step by step"
+        >
+          <span>212</span><i>→</i><span>194</span><i>→</i><span>180</span
+          ><i>→</i><span>160</span><span class="floor">floor 156</span>
+        </div>
+        <p class="caption">
+          The same small lawn, mowed by each of our four main ideas in turn.
+          Lower is better, and nobody can go below the floor. Press play to
+          watch the last one.
+        </p>
+      </div>
+      <figure class="figure" style="margin: 0">
+        <div class="player" data-tours="toy.lns"></div>
+        <div class="legend" data-legend></div>
+      </figure>
+    </header>
+
+    <details class="contents">
+      <summary>Contents</summary>
+      <ol id="toc"></ol>
+    </details>
+
+    <div class="col">
+      <p class="aside">
+        <b>How to read this page.</b> Every animation has a play button, step
+        buttons and a slider, so you can go as slowly as you like. The tours on
+        the two example lawns are real results of our solver, and each one
+        passed the contest's official checker. The colours are worked out in
+        your browser, using the same rule the solver uses, as the cutter drives.
+        Anything drawn only to explain an idea says
+        <span class="illus">illustration</span> on it. Every number about the
+        250 real lawns comes from our project log.
+      </p>
+    </div>
+
+    <!-- ============================================================ 1 -->
+    <section class="chapter" id="problem" data-title="The problem">
+      <div class="chapter-head">
+        <div class="eyebrow">Chapter 1 <span>· the problem</span></div>
+        <h2>A lawn, a cutter, and the shortest drive</h2>
+      </div>
+      <div class="col">
+        <p>
+          Think of a lawn drawn on graph paper. Each little square is either
+          grass that must be mowed, or something that isn't: the space around
+          the lawn, or a pond in the middle of it. The
+          <strong>cutter</strong> is a small shape. In our examples it is a 3 ×
+          3 square, and it mows whatever squares are under it.
+        </p>
+        <p>
+          The cutter moves one square at a time: up, down, left or right. Each
+          move is called a <strong>step</strong>, and the length of a drive is
+          simply its number of steps.
+        </p>
+      </div>
+
+      <figure class="figure wide">
+        <div
+          class="player"
+          data-tours="sweep"
+          data-open
+          data-title="One step at a time"
+          data-speed="0.15"
+        ></div>
+        <figcaption>
+          The first position mows 9 squares. Each step to the right brings one
+          new column of 3 squares under the cutter, and the other 6 were already
+          mowed. Step through it with the ▸ button.
+        </figcaption>
+      </figure>
+
+      <div class="col">
+        <h3>The floor: a length no one can beat</h3>
+        <p>
+          That picture gives us something important for free. A 3 × 3 cutter
+          mows 9 squares at its start, and every step after that brings at most
+          3 new squares under it. Our small example lawn has 476 squares of
+          grass, so any drive that mows all of them needs at least
+        </p>
+        <p class="big num">(476 − 9) ÷ 3 ≈ 156 steps.</p>
+        <p>
+          We call this the <strong>lower bound</strong>, or the floor. No method
+          can beat it, ours or anyone else's. Most lawns can't even reach it,
+          because the cutter has to turn around and move between rows. So the
+          floor tells us roughly how much room is left: a drive of 160 steps is
+          only 2.6% above it.
+        </p>
+        <h3>The tour</h3>
+        <p>
+          The answer for each lawn is a <strong>tour</strong>: a closed drive
+          that starts anywhere, mows every square of grass at least once, and
+          comes back to where it started. Driving off the lawn or over the pond
+          is allowed. It just wastes steps. That waste is what this whole
+          project is about. One colour legend is used everywhere:
+        </p>
+        <div class="legend" data-legend="full"></div>
+      </div>
+
+      <figure class="figure wide">
+        <div
+          class="player"
+          data-tours="toy.lns"
+          data-title="Our best tour of the small lawn"
+        ></div>
+        <figcaption>
+          The small lawn: an L shape 31 squares wide and 20 tall with a pond,
+          476 squares of grass. This tour is 160 steps. Almost nothing is orange
+          or yellow, so almost nothing is wasted.
+        </figcaption>
+      </figure>
+
+      <div class="col">
+        <h3>How we are scored</h3>
+        <p>
+          The contest has 250 lawns. For each one, it takes the shortest tour
+          any team found, divides it by ours, and squares the result. A team
+          with the best tour on every lawn would score 250.
+        </p>
+        <p>
+          We can't see other teams' tours, so all through the project we used
+          the floor in their place:
+          <span class="num">(floor ÷ our length)²</span>, added over the 250
+          lawns. We call this the <strong>pessimistic score</strong>, because
+          the real score can only be higher. When this page says "141 points",
+          that's what it means. The square matters: being 1% shorter on a lawn
+          is worth about 2% of that lawn's points.
+        </p>
+        <h3>More than one cutter</h3>
+        <p>
+          On 165 of the 250 lawns we get two or three cutters, working at the
+          same time. They share the lawn, and the job is finished when the last
+          one gets home. So what counts is the <strong>longest</strong> of their
+          tours. The other 85 lawns have one cutter.
+        </p>
+      </div>
+
+      <figure class="figure wide">
+        <div
+          class="player"
+          data-tours="toy2.lns"
+          data-title="Two cutters on the small lawn"
+        ></div>
+        <figcaption>
+          Two cutters, two tours: 84 and 82 steps. With the work split in two,
+          the floor halves too, to 78 steps.
+        </figcaption>
+      </figure>
+
+      <div class="col">
+        <h3>Why we can't just compute the best tour</h3>
+        <p>
+          Inside this problem hides the
+          <span class="term">travelling salesman problem</span> (TSP): find the
+          shortest round trip through a set of places. Shrink the cutter to one
+          square and scatter the lawn as single squares, and mowing them is
+          exactly a TSP. TSP is <strong>NP-hard</strong>, which in practice
+          means no one knows a method that finds the best answer fast once the
+          problem gets big.
+        </p>
+        <p>
+          And our lawns are big. The best exact method we found in the research
+          (the paper <i>A Closer Cut</i>, 2023) handles lawns up to about 50
+          times the cutter's area. Ours are 416 to 113,657 times. Even our small
+          example lawn, at 53 times, sits right at that limit.
+        </p>
+      </div>
+      <figure class="figure wide chart" id="chart-ratio">
+        <figcaption>
+          Lawn area divided by cutter area, on a log scale. Exact methods stop
+          around 50. Every real contest lawn is far past it.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <p class="aside">
+          <b>So the plan from day one:</b> build a tour quickly with a sensible
+          rule, improve it with search, and measure every result against the
+          floor.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ 2 -->
+    <section class="chapter" id="lanes" data-title="Plain lanes">
+      <div class="chapter-head">
+        <div class="eyebrow">Chapter 2 <span>· October 28, Python</span></div>
+        <h2>The naive approach: straight rows</h2>
+      </div>
+      <div class="col">
+        <p>
+          Before writing anything clever, we needed a baseline that always
+          works. The obvious one is how people mow a real lawn: drive straight
+          across, shift over by one cutter width, drive back, and repeat. We
+          call each row a <strong>lane</strong>.
+        </p>
+        <p>
+          The project began with the organisers' Python package: the file
+          formats and the <strong>official verifier</strong>, the program that
+          checks a tour mows every square and measures its length. Every tour we
+          ever kept passed it.
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div
+          class="player"
+          data-tours="toy.lanes-h"
+          data-title="Plain lanes on the small lawn"
+        ></div>
+        <figcaption>
+          212 steps, 36% above the floor. Watch where the waste comes from: the
+          rows run straight over the pond (orange), the turns hang off the
+          lawn's edge (orange), and the drive back to the start mows grass a
+          second time (yellow).
+        </figcaption>
+      </figure>
+      <article class="notebook">
+        <h3>Plain lanes <span class="tag kept">baseline</span></h3>
+        <dl>
+          <div>
+            <dt>Where we were</dt>
+            <dd>
+              Nothing yet: 250 lawns, the official verifier, and an empty
+              solver.
+            </dd>
+          </div>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              It always produces a valid tour, it's fast even on 8.7 million
+              squares, and it gives every later idea a number to beat.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              Rows across (or up and down) covering the lawn's whole bounding
+              box, joined at the ends.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              Valid everywhere. On the real lawns it beat the other method the
+              starter code had (cover then tour, chapter 7) on every large
+              instance.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              The waste was visible at a glance: rows crossing ponds and gaps.
+              The next step was to stop mowing what isn't lawn.
+            </dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- ============================================================ 3 -->
+    <section class="chapter" id="segments" data-title="Segments and order">
+      <div class="chapter-head">
+        <div class="eyebrow">Chapter 3 <span>· October 28 to 29</span></div>
+        <h2>Lane segments, in a good order</h2>
+      </div>
+      <div class="col">
+        <p>
+          First fix: cut each row into <strong>segments</strong> wherever it
+          leaves the grass, and skip the gaps. That leaves a pile of segments
+          and a new question: in what order should the cutter visit them?
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div class="pair">
+          <div
+            class="player"
+            data-tours="islands.hop"
+            data-title="Hopping between islands"
+          ></div>
+          <div
+            class="player"
+            data-tours="islands.first"
+            data-title="One island first"
+          ></div>
+        </div>
+        <figcaption>
+          Same lawn, same lanes, different order. Hopping to the other island
+          after every lane costs 126 steps. Finishing one island first costs
+          108. The order alone changes the length by 14%.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <p>
+          Choosing that order is itself a travelling salesman problem, over the
+          segments. We solve it with <strong>local search</strong>: start from a
+          reasonable order, try a small change, keep it if the tour gets
+          shorter, and repeat until nothing helps. We used two kinds of change:
+        </p>
+        <ul>
+          <li>
+            <strong>2-opt</strong>: take a stretch of the order and reverse it.
+            Where two links cross each other, this uncrosses them.
+          </li>
+          <li>
+            <strong>Or-opt</strong>: lift one piece (or two or three in a row)
+            out of the order and put it back somewhere better.
+          </li>
+        </ul>
+        <p>
+          Local search stops when no small change helps, even if a better order
+          exists further away. So when it gets stuck we
+          <strong>kick</strong> it: scramble a small part of the order at
+          random, then search again. This is called
+          <strong>iterated local search</strong>.
+        </p>
+      </div>
+      <figure class="figure wide chart" id="chart-2opt">
+        <figcaption>
+          <span class="illus">illustration</span> 2-opt: reversing the stretch
+          between the two crossing links removes the crossing and shortens the
+          route.
+        </figcaption>
+      </figure>
+      <figure class="figure wide">
+        <div
+          class="player"
+          data-tours="toy.segments-h"
+          data-title="Lane segments on the small lawn"
+        ></div>
+        <figcaption>
+          194 steps, down from 212. The pond is skipped and the order is good,
+          but every row still turns past the edge (orange).
+        </figcaption>
+      </figure>
+      <article class="notebook">
+        <h3>
+          Lane segments with ordered visits <span class="tag kept">kept</span>
+        </h3>
+        <dl>
+          <div>
+            <dt>Where we were</dt>
+            <dd>Plain lanes worked but crossed gaps and ponds.</dd>
+          </div>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              Mowing gaps is pure waste, so skip them, and make the order
+              between the pieces short.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              Rows cut at gaps (small gaps bridged when cheaper), ordered by
+              nearest neighbour, then 2-opt, or-opt and iterated local search.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              On 33 real lawns, segments beat plain lanes on most, by up to 32%
+              (one lawn went from 23,706 steps to 16,170). The first overnight
+              run had every lawn solved and checked.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              Segments became the base of everything that followed.
+            </dd>
+          </div>
+        </dl>
+      </article>
+      <article class="notebook">
+        <h3>
+          Checking the order against the best TSP solver
+          <span class="tag partly">a measurement</span>
+        </h3>
+        <dl>
+          <div>
+            <dt>Where we were</dt>
+            <dd>
+              We were spending effort on the order search and wanted to know if
+              a better one would pay.
+            </dd>
+          </div>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              LKH is the strongest known heuristic for TSP. If it found much
+              shorter orders, our order search was the problem.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>The same segment orders, handed to LKH.</dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              LKH was only 0 to 2.6% better on the links between segments. Links
+              are 14 to 44% of a tour, so at most about 1% of the total length.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              The order was already near the best.
+              <strong>The waste had to be in the lanes themselves.</strong> We
+              stopped working on the order.
+            </dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- ============================================================ 4 -->
+    <section class="chapter" id="mining" data-title="Mining">
+      <div class="chapter-head">
+        <div class="eyebrow">Chapter 4 <span>· October 29 to 31</span></div>
+        <h2>Mining: try many settings, keep the best</h2>
+      </div>
+      <div class="col">
+        <p>
+          No single setting wins on every lawn. Rows across or up and down? How
+          big a gap is worth bridging? Where should the first row start? So we
+          built a <strong>miner</strong>: it solves every lawn with dozens of
+          settings, on every core of the machine, overnight, and keeps only the
+          shortest tour that passes the verifier.
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div
+          class="player"
+          data-tabs="toy.lanes-v,toy.segments-v,toy.lanes-h,toy.segments-h"
+          data-title="Four settings on the small lawn"
+        ></div>
+        <figcaption>
+          Four settings: 228, 210, 212 and 194 steps. The miner keeps 194. On a
+          different lawn, a different setting wins.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <p>
+          The first overnight run took 7.7 hours on 15 cores and ran 8,003 jobs
+          with zero failures. All 250 lawns got a valid tour, 1.1% shorter than
+          the baseline overall. The typical lawn was still 47.9% above its
+          floor. Our pessimistic score was about <strong>110</strong>.
+        </p>
+        <p>
+          The miner also taught us the measure we used for every decision after:
+          <strong>points per CPU hour</strong>, the score a run gained divided
+          by the computer time it used. (A <span class="term">CPU hour</span> is
+          one processor core busy for one hour; a 15-core night is about 115.)
+        </p>
+      </div>
+      <figure class="figure wide chart" id="chart-rounds">
+        <figcaption>
+          Points per CPU hour for each mining round, log scale. The first round
+          paid well, then each round of more settings paid less. Round 8
+          (groups, chapter 5) was a new idea and paid well again.
+        </figcaption>
+      </figure>
+      <article class="notebook">
+        <h3>The miner <span class="tag kept">kept</span></h3>
+        <dl>
+          <div>
+            <dt>Where we were</dt>
+            <dd>
+              Segments were good, but the best settings differed from lawn to
+              lawn.
+            </dd>
+          </div>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              A machine with 16 cores and a night is cheap. Let it try
+              everything.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              A job runner that survives crashes and restarts, a best store that
+              never lets a worse tour replace a better one, a job log, and a
+              report of what each round paid. It also had to manage memory: one
+              job on the 8.7-million-square lawn needed 3.5 GB.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              Score about 110. Then the log showed the returns falling: rounds 3
+              to 6 bought 0.4 points for 64 CPU hours, and 14 of 55 settings
+              never won a single lawn.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              More settings of the same construction weren't going to help. To
+              gain, we needed a new kind of tour, not more variations.
+            </dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- ============================================================ 5 -->
+    <section class="chapter" id="cutters" data-title="Several cutters">
+      <div class="chapter-head">
+        <div class="eyebrow">Chapter 5 <span>· October 30</span></div>
+        <h2>Two or three cutters</h2>
+      </div>
+      <div class="col">
+        <p>
+          For lawns with several cutters, the first idea was simple: build one
+          good tour, cut it into pieces of equal length, and give each cutter a
+          piece. Each piece then has to be closed: the cutter drives back to
+          where its piece began.
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div class="pair">
+          <div
+            class="player"
+            data-tours="toy2.segments-h"
+            data-title="One tour, cut in two"
+          ></div>
+          <div
+            class="player"
+            data-tours="toy2.groups-h"
+            data-title="Groups"
+          ></div>
+        </div>
+        <figcaption>
+          Left: one tour cut in two, 112 and 112 steps. Right: groups, where
+          each cutter gets its own set of segments, ordered as its own closed
+          tour: 106 and 124. On this small lawn groups lose. On large real lawns
+          they won, for the reason below.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <p>
+          We measured what the cut costs on real lawns. After the split, every
+          cutter has to drive home, and those <strong>return trips</strong> were
+          3.3 to 13.1% of the tour length, about 7% on a typical lawn. Worse,
+          the order search couldn't see them: it optimised one long open walk,
+          and the split added the trips afterwards. That made results swing
+          randomly from run to run.
+        </p>
+        <p>
+          So we built <strong>groups</strong>: divide the segments between the
+          cutters first, pricing in each group's trip home, order each group as
+          its own closed tour, then move single segments from the longest tour
+          to another while that helps. On a small lawn the return trips are
+          short, so cutting one tour works fine. On large lawns they are long,
+          and groups win.
+        </p>
+      </div>
+      <article class="notebook">
+        <h3>Groups for several cutters <span class="tag kept">kept</span></h3>
+        <dl>
+          <div>
+            <dt>Where we were</dt>
+            <dd>
+              Lawns with two or three cutters were no better than those with
+              one, and their results jumped around between runs.
+            </dd>
+          </div>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              Measuring 31 lawns × 10 runs showed the jumps came from the return
+              trips, which the order search never saw.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              Groups across and up and down, as mining round 8. Also tried:
+              cutting the lawn into one band per cutter first. Each method wins
+              somewhere, so the miner runs them all.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              Better than the stored best on 17 of 31 test lawns, by up to 7.7%.
+              On all lawns with several cutters, 123 of 165 got shorter. Round 8
+              paid 0.073 points per CPU hour, 15 times any round since the
+              second. Score <strong>112.17</strong>.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              The proof that a new construction beats more settings. What
+              remained for several cutters was the same lane waste as for one.
+            </dd>
+          </div>
+        </dl>
+      </article>
+      <div class="col">
+        <p>
+          Two more measurements from this time are worth knowing. Balance was
+          never a problem: the cutters' tours were within 0.2% of each other on
+          a typical lawn. And later, splitting the lawn between cutters turned
+          out to cost only about 1.2 points over all 165 multi-cutter lawns, so
+          it wasn't worth more work.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ 6 -->
+    <section class="chapter" id="waste" data-title="Where the length goes">
+      <div class="chapter-head">
+        <div class="eyebrow">Chapter 6 <span>· October 29</span></div>
+        <h2>Measuring where the length goes</h2>
+      </div>
+      <div class="col">
+        <p>
+          Before trying more ideas, we stopped and measured. A program walked
+          every tour step by step and asked of each step: did it mow new grass,
+          mow past the edge, mow grass again, or just drive over grass already
+          cut?
+        </p>
+        <p>
+          You can do the same here. Play any tour and watch the counters:
+          squares mowed for the first time, squares under the cutter that aren't
+          lawn, and grass mowed again.
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div
+          class="player"
+          data-tabs="toy.lanes-h,toy.segments-h,toy.turns,toy.lns"
+          data-title="Waste, counted live"
+        ></div>
+        <figcaption>
+          Switch between the four main tours and compare the "off the lawn" and
+          "mowed again" counters at the end.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <p>
+          On our 31 test lawns in October, only about <strong>half</strong> of
+          the length mowed new grass. About half of the lost length sat at the
+          <strong>ends of lanes and in turns</strong>. By the end of the
+          project, on all 250 of our best tours, three quarters was useful:
+        </p>
+      </div>
+      <figure class="figure wide chart" id="chart-waste">
+        <figcaption>
+          Where the length of all 250 best tours goes, measured November 15.
+        </figcaption>
+      </figure>
+      <article class="notebook">
+        <h3>
+          The waste breakdown <span class="tag partly">a measurement</span>
+        </h3>
+        <dl>
+          <div>
+            <dt>Where we were</dt>
+            <dd>
+              Score about 110, a typical lawn 48% above its floor, and no clear
+              idea where that 48% went.
+            </dd>
+          </div>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              Guessing at improvements had stopped working. We needed to know
+              which waste was biggest.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              A diagnosis tool that labels every step, plus a fixed test set of
+              31 lawns (two of each cutter shape and number of cutters, plus
+              three large hard ones), so any idea could be compared fairly in
+              under two minutes.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              Mowing between neighbouring lanes twice was only about 1%, so lane
+              spacing was fine. Pure travel between places was about 10% of the
+              loss, so the order was fine. Most waste came with each lane:
+              overshoot at its ends, its turns, and short dead stretches. The
+              X-shaped cutter was worst, twice the gap of the others, though
+              much of that turned out to be a floor that is too low for X.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              Every idea in the next chapter aimed at lane ends and turns. And
+              from here on, every idea had to pass a <strong>gate</strong> on
+              the test set before it ran on all 250 lawns.
+            </dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- ============================================================ 7 -->
+    <section class="chapter" id="wall" data-title="The wall">
+      <div class="chapter-head">
+        <div class="eyebrow">Chapter 7 <span>· October 29 to 31</span></div>
+        <h2>The wall: ideas that failed</h2>
+      </div>
+      <div class="col">
+        <p>
+          We attacked the waste head-on, and almost every idea failed its gate.
+          Each failure still taught us something, and together they explain why
+          the project turned the way it did.
+        </p>
+      </div>
+
+      <figure class="figure wide">
+        <div
+          class="player"
+          data-tours="toy.cover"
+          data-title="Cover then tour"
+          data-dots
+        ></div>
+        <figcaption>
+          Choose cutter positions that together cover the lawn (dots), then
+          visit them in the shortest order we can find. 222 steps, worse than
+          plain lanes.
+        </figcaption>
+      </figure>
+      <article class="notebook">
+        <h3>Cover then tour <span class="tag dropped">dropped</span></h3>
+        <dl>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              It was in the starter code, and it's the textbook way to turn
+              coverage into a TSP.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              Every move between dots is a jog with a turn. On the real lawns it
+              never won a single one, out of thousands of jobs.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              Lanes are the right building block: long straight runs waste the
+              least.
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <figure class="figure wide">
+        <div class="pair">
+          <div
+            class="player"
+            data-tours="narrow.three"
+            data-title="Lanes 3 apart"
+          ></div>
+          <div
+            class="player"
+            data-tours="narrow.two"
+            data-title="Lanes 2 apart"
+          ></div>
+        </div>
+        <figcaption>
+          Narrow lanes: putting rows closer together, so the cutter's pointy
+          ends hang over the edge less. 54 steps against 72, and the overlap
+          shows yellow.
+        </figcaption>
+      </figure>
+      <article class="notebook">
+        <h3>Narrow lanes <span class="tag dropped">dropped</span></h3>
+        <dl>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              For diamond and plus shaped cutters, the narrow tips stretch every
+              lane out to the border. Closer lanes would trim that.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              On the real lawns, 25 to 40% longer, on every lawn and every
+              cutter shape. The extra lanes cost far more than the shorter ends
+              saved.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              A key lesson:
+              <strong
+                >the length is set by how many lanes you drive, not by their
+                ends.</strong
+              >
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="notebook">
+        <h3>
+          An exact solver on small windows
+          <span class="tag partly">kept, small</span>
+        </h3>
+        <dl>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              If the whole lawn is too big to solve exactly, maybe a small
+              square window of the tour isn't. Cut the tour into windows and
+              re-solve each one perfectly with an exact solver (CP-SAT, a
+              constraint solver from Google).
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              A model of one window: the shortest drive through it that keeps
+              everything outside, mows every square only that window mows, and
+              stays one closed tour.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              Where the windows were small enough to solve, it proved our tours
+              were already the best possible there: median saving 0%. Where the
+              waste was, the windows held thousands of positions and timed out.
+              Later, run as a gentle background polish over every window, it
+              found small gains on 25 of 31 test lawns, at 0.012 points per CPU
+              hour.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              Exact methods are too slow at the scale where the waste lives. But
+              the polish pass showed something useful:
+              <strong>the waste is spread thinly everywhere</strong>, not in a
+              few hot spots, so any fix has to visit the whole tour quickly.
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="notebook">
+        <h3>
+          Cells shaped to the lawn, and mixed directions
+          <span class="tag dropped">dropped</span>
+        </h3>
+        <dl>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              The standard method in robot coverage planning cuts the area into
+              cells that follow its shape and sweeps each cell in its own
+              direction. Papers report paths 14 to 29% shorter.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              Cells that follow the lawn, each swept in its best direction and
+              offset. And a cruder version: a grid of tiles, each tile across or
+              up and down.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              Cells lost: their lanes overlapped the neighbours' lanes at every
+              border, costing 5% more lane length than they saved. Tiles helped
+              a third of the test lawns by up to 2.5% and were kept as one more
+              setting.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              The papers' gains came from free angles in open space. On a grid
+              with straight lanes, one global sweep is already close to that.
+              Choices made one cell at a time don't work; they have to be judged
+              against the real tour length.
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="notebook">
+        <h3>A faster order search <span class="tag dropped">dropped</span></h3>
+        <dl>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              We asked whether rewriting the slow parts in a faster language
+              would help.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              Ten times more search time bought nothing on average: some lawns
+              better, some worse, by up to 9% either way. A better order by the
+              search's own measure didn't reliably give a shorter final tour.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              "No Rust for now." Speed alone wouldn't help. Remember this for
+              chapter 9.
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <div class="col">
+        <p class="aside">
+          <b>The wall.</b> By October 31 the score was <strong>113.10</strong>.
+          A whole night of 117 CPU hours, more mining plus polish on every lawn,
+          bought under one point, and the typical gap to the floor barely moved,
+          from 48% to 46%. Everything that builds a tour from scratch and keeps
+          the best had been used up.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ 8 -->
+    <section class="chapter" id="scale" data-title="Scale">
+      <div class="chapter-head">
+        <div class="eyebrow">
+          Chapter 8 <span>· why size changes everything</span>
+        </div>
+        <h2>A bigger lawn</h2>
+      </div>
+      <div class="col">
+        <p>
+          Our small lawn is perfect for seeing an idea, but it hides how hard
+          the real problem is. Here is a second example lawn, about ten times
+          bigger: 4,880 squares with a ragged edge and four ponds, mowed by the
+          same 3 × 3 cutter. Its floor is 1,624 steps.
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div
+          class="player"
+          data-tabs="park.lanes-h,park.segments-h,park.turns,park.lns"
+          data-title="The park lawn"
+        ></div>
+        <figcaption>
+          The same four ideas on the bigger lawn: 1,926 → 1,786 → 1,750 → 1,634,
+          against a floor of 1,624. All four are real solver results that passed
+          the official verifier.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <p>
+          And the park is still tiny. The typical contest lawn has about 104,000
+          squares, 40 have over a million, and the largest has 8.7 million, with
+          cutters up to 72 squares across. Three things get harder as lawns
+          grow:
+        </p>
+        <ul>
+          <li>
+            <strong>Exact methods are out.</strong> Even the park, at 542 times
+            the cutter's area, is ten times past what exact methods handle.
+          </li>
+          <li>
+            <strong>The order becomes a big TSP.</strong> The park's lanes break
+            into many segments; a real lawn has thousands.
+          </li>
+          <li>
+            <strong>Checking a change gets expensive.</strong> To know whether a
+            small edit still mows everything, a simple check recounts the whole
+            lawn. On a million squares, that is far too slow to do thousands of
+            times.
+          </li>
+        </ul>
+        <p>
+          That last point decided the next step. Any method that improves a tour
+          by trying many small edits needs a check that only looks at the
+          squares the edit touched.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ 9 -->
+    <section class="chapter" id="rust" data-title="Rewriting in Rust">
+      <div class="chapter-head">
+        <div class="eyebrow">Chapter 9 <span>· November 12 to 13</span></div>
+        <h2>A faster engine</h2>
+      </div>
+      <div class="col">
+        <p>
+          We rewrote the whole solver in <strong>Rust</strong>, a fast compiled
+          language. That sounds like it contradicts chapter 7, where we measured
+          that more speed bought nothing. It doesn't: speed for the
+          <em>same</em> method was useless, but speed opened the door to a
+          <em>different</em> method, one that edits a finished tour thousands of
+          times a second.
+        </p>
+        <p>
+          Every piece of the new solver was checked against the old one's
+          outputs before it was timed, so we knew it gave the same answers:
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Piece</th>
+                <th>Same answers as Python?</th>
+                <th>Rust is</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Loading a lawn</td>
+                <td>250 of 250 lawns, the same squares</td>
+                <td>8× faster, 55× less memory</td>
+              </tr>
+              <tr>
+                <td>Coverage check</td>
+                <td>248 of 248, the same counts as the verifier</td>
+                <td>280× faster</td>
+              </tr>
+              <tr>
+                <td><strong>Checking an edit</strong></td>
+                <td>equals a full recheck</td>
+                <td><strong>2.25 → 78,000 a second</strong></td>
+              </tr>
+              <tr>
+                <td>Ordering segments</td>
+                <td>shorter on 7 of 7, same time</td>
+                <td>110× to 3,300× faster</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>
+          The same mining that took Python 307 CPU hours took 85.
+        </figcaption>
+      </figure>
+      <article class="notebook">
+        <h3>The Rust rewrite <span class="tag kept">kept</span></h3>
+        <dl>
+          <div>
+            <dt>Where we were</dt>
+            <dd>Stuck at 113, with every from-scratch idea used up.</dd>
+          </div>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              Not for raw speed, but for one capability: checking whether an
+              edit keeps the lawn fully mowed, fast enough to try thousands of
+              edits a second.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              The same solver in Rust, built in clean layers (core ideas,
+              plug-in methods, adapters for files and the verifier), plus a
+              running count of how many times each square is under the cutter,
+              updated only where an edit touches.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              Same tours, 3.6× less computer time. Score 113.10 →
+              <strong>113.57</strong>, as expected, almost nothing.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              The points had to come from searches that edit finished tours,
+              which 78,000 checks a second now made possible.
+            </dd>
+          </div>
+        </dl>
+      </article>
+      <div class="col">
+        <h3>How the new solver is built</h3>
+        <p>
+          Since we were rewriting everything anyway, we chose how to arrange it.
+          The solver is built as rings around a core. The middle, the
+          <strong>domain</strong>, knows what a lawn, a cutter and a tour are,
+          and holds the coverage count behind the 78,000 checks a second. Around
+          it, each step of the solver is a <strong>plugin</strong>: a separate
+          piece with one job. Around those, <strong>adapters</strong> handle
+          everything that touches the outside world: files, the official Python
+          verifier, the CP-SAT solver, the store of best tours. Outside sits the
+          <strong>app</strong>: the command, the menus and the reports.
+        </p>
+        <p>
+          The rule is simple: the core knows nothing about files, Python or the
+          screen. Anything outside talks to it through a fixed interface. This
+          layout is often called <span class="term">hexagonal</span>, or
+          <span class="term">ports and adapters</span>.
+        </p>
+      </div>
+      <figure class="figure wide arch">
+        <svg
+          viewBox="0 0 980 640"
+          role="img"
+          aria-label="The solver in four rings: the domain in the middle, plugins around it, adapters around those, and the app outside. A dashed line shows ruin and recreate reusing the lane builder."
+        >
+          <rect class="r-app" x="10" y="10" width="960" height="620" rx="30" />
+          <text class="t-head" x="40" y="56">app</text>
+          <text class="t-sub" x="110" y="56">
+            the mow command · menus · A/B experiments · compare page
+          </text>
+          <rect
+            class="r-adapt"
+            x="60"
+            y="80"
+            width="860"
+            height="500"
+            rx="26"
+          />
+          <text class="t-head" x="90" y="124">adapters</text>
+          <text class="t-sub" x="222" y="124">
+            files · official verifier · CP-SAT · best store · pictures
+          </text>
+          <rect
+            class="r-plug"
+            x="110"
+            y="150"
+            width="760"
+            height="360"
+            rx="22"
+          />
+          <text class="t-head" x="845" y="196" text-anchor="end">plugins</text>
+          <g class="chip reuse">
+            <rect x="260" y="166" width="130" height="46" rx="23" />
+            <text x="325" y="197">lanes</text>
+          </g>
+          <g class="chip">
+            <rect x="410" y="166" width="130" height="46" rx="23" />
+            <text x="475" y="197">order</text>
+          </g>
+          <g class="chip">
+            <rect x="560" y="166" width="150" height="46" rx="23" />
+            <text x="635" y="197">k tours</text>
+          </g>
+          <g class="chip">
+            <rect x="150" y="446" width="140" height="46" rx="23" />
+            <text x="220" y="477">polish</text>
+          </g>
+          <g class="chip">
+            <rect x="310" y="446" width="220" height="46" rx="23" />
+            <text x="420" y="477">corner moves</text>
+          </g>
+          <g class="chip">
+            <rect x="550" y="446" width="280" height="46" rx="23" />
+            <text x="690" y="477">ruin and recreate</text>
+          </g>
+          <rect
+            class="r-dom"
+            x="150"
+            y="232"
+            width="680"
+            height="190"
+            rx="18"
+          />
+          <text class="t-dom" x="490" y="282" text-anchor="middle">domain</text>
+          <text class="t-dom2" x="490" y="330" text-anchor="middle">
+            lawn · cutter · tour · lower bounds
+          </text>
+          <text class="t-dom3" x="490" y="378" text-anchor="middle">
+            coverage count: 78,000 edit checks a second
+          </text>
+          <path class="p-reuse" d="M690 492 V542 H128 V189 H252" />
+          <path class="p-arrow" d="M248 179 L262 189 L248 199 Z" />
+          <text class="t-reuse" x="560" y="570" text-anchor="middle">
+            ruin and recreate rebuilds with the lane builder
+          </text>
+        </svg>
+        <figcaption>
+          The real layout of our Rust workspace: 2 crates in the domain, 7
+          plugins, 5 adapters and 4 apps. The dashed line is one example of
+          reuse.
+        </figcaption>
+      </figure>
+      <article class="notebook">
+        <h3>Rings around a core <span class="tag kept">kept</span></h3>
+        <dl>
+          <div>
+            <dt>Where we were</dt>
+            <dd>
+              Rewriting the solver for speed, with every piece checked against
+              Python's outputs.
+            </dd>
+          </div>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              We wanted every later idea to be cheap to add, cheap to test, and
+              safe to trust.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              The four rings above, each piece its own Rust crate, with its own
+              tests and its own reference data from Python.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              Corner moves and ruin and recreate were one new plugin each. On
+              November 13 we tested six ideas in parallel, each in its own copy
+              of the code, and the winners went in that night. Ruin and recreate
+              rebuilds torn-out areas with the same lane builder that makes the
+              first tours, and the one coverage count serves corner moves, ruin
+              and recreate and polish. The official verifier sits behind one
+              adapter, so every saved tour passes it, and the tests swap in a
+              stand-in. The best store re-reads the file on disk before
+              replacing a best, a lesson from Python, where two runs at once
+              overwrote 7 better tours.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              Every idea in the chapters that follow was a new plugin or a new
+              setting, not a rewrite. The menus, the A/B experiments and the
+              compare page came almost free, as thin apps over the same pieces.
+            </dd>
+          </div>
+        </dl>
+      </article>
+      <div class="col">
+        <p>
+          The next day we tested six ideas at once, each in its own copy of the
+          code, each with the same gate: better than the stored best on at least
+          11 of the 31 test lawns, and at least 0.05 points per CPU hour.
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Track</th>
+                <th>Idea</th>
+                <th>Result</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>A</td>
+                <td>Stop running mining rounds that no longer pay</td>
+                <td>Kept</td>
+              </tr>
+              <tr>
+                <td>B</td>
+                <td>Tighter floors (a new bound we proved)</td>
+                <td>
+                  Kept as a measurement: the X cutter's "missing" 37 points were
+                  really 27
+                </td>
+              </tr>
+              <tr>
+                <td>C</td>
+                <td><strong>Corner moves</strong> on finished tours</td>
+                <td>Passed: 31 of 31, 3.15 points per CPU hour</td>
+              </tr>
+              <tr>
+                <td>D</td>
+                <td>Lanes that hug the edge, joined lanes, spirals</td>
+                <td>Hugging only, as one more setting</td>
+              </tr>
+              <tr>
+                <td>E</td>
+                <td><strong>Ruin and recreate</strong></td>
+                <td>Passed: 31 of 31, 4.50 points per CPU hour</td>
+              </tr>
+              <tr>
+                <td>F</td>
+                <td>Split the lawn between cutters before touring</td>
+                <td>Dropped: 5 of 21</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>
+          Diagonal lanes were dropped without building them: the new bound
+          proves no drive can mow faster than straight lanes. Spirals failed
+          because their corners cost the same as lane ends.
+        </figcaption>
+      </figure>
+    </section>
+
+    <!-- ============================================================ 10 -->
+    <section class="chapter" id="turns" data-title="Corner moves">
+      <div class="chapter-head">
+        <div class="eyebrow">Chapter 10 <span>· November 13</span></div>
+        <h2>Corner moves: editing a finished tour</h2>
+      </div>
+      <div class="col">
+        <p>
+          The first search works on the corners of a finished tour, where most
+          of the waste sits. The simplest move is the <strong>slide</strong>: a
+          U-turn that overshoots the edge is slid back in, as far as it can go
+          while every square is still mowed.
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div class="pair">
+          <div
+            class="player"
+            data-tours="slide.before"
+            data-title="A turn past the edge"
+          ></div>
+          <div
+            class="player"
+            data-tours="slide.after"
+            data-title="The turn slid back in"
+          ></div>
+        </div>
+        <figcaption>
+          24 steps → 20, and the lawn is still fully mowed. The orange columns
+          past the edge disappear.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <p>
+          The corner search tries four kinds of edit everywhere on the tour:
+          slides, shortcuts across a corner, and the 2-opt and or-opt moves from
+          chapter 3, now applied to the tour's corners. Each edit is checked,
+          and kept only if the whole lawn is still mowed and the tour got
+          shorter.
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div class="pair">
+          <div
+            class="player"
+            data-tours="toy.segments-h"
+            data-title="Before: segments"
+          ></div>
+          <div
+            class="player"
+            data-tours="toy.turns"
+            data-title="After: corner moves"
+          ></div>
+        </div>
+        <figcaption>
+          194 → 180 steps on the small lawn. On the park lawn, 1,786 → 1,750.
+        </figcaption>
+      </figure>
+      <article class="notebook">
+        <h3>Corner moves <span class="tag kept">kept</span></h3>
+        <dl>
+          <div>
+            <dt>Where we were</dt>
+            <dd>
+              The waste sat at lane ends and turns, and the fast edit check was
+              new.
+            </dd>
+          </div>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              Fix the waste where it is, on the finished tour, instead of
+              rebuilding the tour.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              A search over the tour's corners with four moves, every one
+              checked.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              Shorter on all 31 test lawns. On all 250, 0.44 points per CPU
+              hour, 60 times what the exact polish paid.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              Editing finished tours worked. But each corner move is small and
+              local: the tour's overall shape never changes.
+            </dd>
+          </div>
+        </dl>
+      </article>
+    </section>
+
+    <!-- ============================================================ 11 -->
+    <section class="chapter" id="ruin" data-title="Ruin and recreate">
+      <div class="chapter-head">
+        <div class="eyebrow">
+          Chapter 11 <span>· November 13, the breakthrough</span>
+        </div>
+        <h2>Ruin and recreate</h2>
+      </div>
+      <div class="col">
+        <p>
+          This is the idea that changed the project. Instead of nudging corners,
+          take a whole area of the tour, tear it out, and rebuild it. Step
+          through it below on a 12 × 12 lawn mowed in a poor lane order.
+        </p>
+      </div>
+      <figure class="figure wide stepper" id="ruin-stepper">
+        <div
+          class="steps"
+          role="group"
+          aria-label="Ruin and recreate steps"
+        ></div>
+        <div class="player">
+          <div class="stage"><canvas></canvas></div>
+        </div>
+        <p class="say"></p>
+        <div class="legend" data-legend="ruin"></div>
+      </figure>
+      <div class="col">
+        <p>
+          That is one <strong>move</strong>. The search does it over and over:
+          pick an area, tear it out, rebuild, decide. Two ideas make it work far
+          better than plain trial and error.
+        </p>
+        <h3>1. Sometimes keep a worse tour</h3>
+        <p>
+          If you only ever keep shorter tours, you get stuck. Picture every
+          possible tour as a point on a landscape, where height is the tour's
+          length. Keeping only shorter tours means always walking downhill, and
+          you stop in the first dip you reach, even if a much deeper valley lies
+          over the next hill.
+        </p>
+        <p>
+          <strong>Simulated annealing</strong> fixes this. It sometimes accepts
+          a slightly longer tour, so the search can climb out of a shallow dip.
+          How big a climb it allows is set by the <strong>temperature</strong>.
+          A high temperature allows big climbs; as the run goes on, the
+          temperature is lowered, and the search settles into the deepest valley
+          it found. (The name comes from metalwork: cooling metal slowly lets it
+          settle into a stronger structure.)
+        </p>
+      </div>
+      <figure class="figure wide" id="landscape">
+        <div class="tabs" role="group" aria-label="Temperature">
+          <button type="button" data-t="0">Only downhill</button>
+          <button type="button" data-t="cool" aria-pressed="true">
+            Small climbs, cooling
+          </button>
+          <button type="button" data-t="hot">Big climbs, always</button>
+        </div>
+        <div class="stage"><canvas></canvas></div>
+        <div class="controls">
+          <button type="button" class="primary" data-run>Run</button
+          ><span class="caption" data-out
+            >Each run is random. Run it a few times with each setting.</span
+          >
+        </div>
+        <figcaption>
+          <span class="illus">illustration</span> Each point on the curve stands
+          for a tour, and its height is the tour's length. Only downhill stops
+          in the first dip. Small climbs with cooling usually find the deep
+          valley. Big climbs that never cool wander everywhere and end anywhere,
+          which is the bug in chapter 12.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <h3>2. Learn which moves work</h3>
+        <p>
+          There are several ways to tear out and several ways to rebuild. The
+          search keeps a score for each, and the ones that produce good tours
+          more often get picked more often. This is called
+          <strong>adaptive large neighbourhood search</strong> (ALNS): "large"
+          because one move changes a whole area, "adaptive" because it learns
+          which moves to use.
+        </p>
+        <p>
+          Here is what our solver actually did in 90 seconds on the park lawn,
+          on one core:
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div class="table-wrap"><table id="ops"></table></div>
+        <figcaption>
+          Real counts from the park run. "Kept" includes moves accepted although
+          not shorter (the annealing rule). Square windows are measured in
+          cutter widths. A "dead stop" is a cutter position that mows nothing
+          only it mows: pure waste.
+        </figcaption>
+      </figure>
+      <figure class="figure wide">
+        <div class="pair">
+          <div
+            class="player"
+            data-tours="toy.turns"
+            data-title="Before: corner moves"
+          ></div>
+          <div
+            class="player"
+            data-tours="toy.lns"
+            data-title="After: ruin and recreate"
+          ></div>
+        </div>
+        <figcaption>
+          180 → 160 steps on the small lawn, against a floor of 156. On the park
+          lawn, 1,750 → 1,634 in 90 seconds, only 0.6% above its floor.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <p>
+          With two cutters, there is one more way to tear out: take an area from
+          the longest tour and hand its squares to the nearest other cutter.
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div class="pair">
+          <div
+            class="player"
+            data-tours="toy2.segments-h"
+            data-title="Before"
+          ></div>
+          <div
+            class="player"
+            data-tours="toy2.lns"
+            data-title="After ruin and recreate"
+          ></div>
+        </div>
+        <figcaption>
+          Two cutters: 112 → 84 steps for the longer tour, floor 78.
+        </figcaption>
+      </figure>
+      <article class="notebook">
+        <h3>
+          Ruin and recreate <span class="tag kept">the breakthrough</span>
+        </h3>
+        <dl>
+          <div>
+            <dt>Where we were</dt>
+            <dd>
+              Corner moves worked, but only locally. The tours' overall shape
+              still came from the old constructions.
+            </dd>
+          </div>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              The waste is spread thinly everywhere (chapter 7), so we needed a
+              move that rebuilds whole areas, tried millions of times. Ruin and
+              recreate is a proven method for routing problems (Ropke and
+              Pisinger, 2006), and the fast edit check made it affordable.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              Six ways to tear out, five ways to rebuild, annealing to accept
+              some longer tours, and learned weights to pick among them. Every
+              tour it saves is checked by the official verifier.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              The first night: score 113.57 → <strong>132.29</strong>, plus 18.7
+              points. The first 60-second pass alone gave +9.53, paying 2.28
+              points per CPU hour, 300 times what polish paid. After that night,
+              every one of the 250 tours was shorter than anything Python had
+              found.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              From here on, the question was no longer what to try but how to
+              spend search time well.
+            </dd>
+          </div>
+        </dl>
+      </article>
+      <div class="col">
+        <p class="aside">
+          <b>Is ruin and recreate just or-opt?</b> No. Or-opt moves one piece of
+          the order. Ruin and recreate removes a whole area, leaving squares
+          unmowed, and lays new tour over them, often in a different direction.
+          That lets it make changes no single small move can reach.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ 12 -->
+    <section class="chapter" id="tuning" data-title="Tuning">
+      <div class="chapter-head">
+        <div class="eyebrow">Chapter 12 <span>· November 14 to 18</span></div>
+        <h2>Tuning the search</h2>
+      </div>
+      <div class="col">
+        <p>
+          The last week was about spending search time well. Every change had to
+          win an <strong>A/B test</strong>: the same lawns, the same starting
+          tours, the same computer time, old version against new.
+        </p>
+      </div>
+
+      <article class="notebook">
+        <h3>
+          A tournament of strategies, then restarts
+          <span class="tag kept">kept</span>
+        </h3>
+        <dl>
+          <div>
+            <dt>Where we were</dt>
+            <dd>132.29, with ruin and recreate running on every lawn.</dd>
+          </div>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              We didn't know the best way to spend a night: longer runs from the
+              best tour, a hotter search, starting over from a different tour,
+              or alternating with corner moves.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              Four strategies on 15 lawns, one per cutter shape and count, 10
+              CPU hours each.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              Starting over from the <em>other</em> construction won, even
+              though those tours began 7 to 23% longer. Then on all 149 one- and
+              two-cutter lawns it beat the best on 92: score
+              <strong>133.57</strong>. The hotter search lost.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              Our best tours sat in valleys that more time on the same tour
+              couldn't leave. A fresh start sometimes finds a deeper one.
+            </dd>
+          </div>
+        </dl>
+      </article>
+      <figure class="figure wide chart" id="chart-arms">
+        <figcaption>
+          Points gained in 10 CPU hours by each strategy on the 15 tournament
+          lawns.
+        </figcaption>
+      </figure>
+
+      <article class="notebook">
+        <h3>
+          A move aimed at the lawn's edge
+          <span class="tag dropped">a wash</span>
+        </h3>
+        <dl>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              About 20% of the length mowed past the edge. A tear-out aimed at
+              the stop hanging furthest off the lawn should go straight for it.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              +0.045 against +0.040 without it: within noise. The learned
+              weights ranked it 7th of 8: the search itself found it rarely
+              pays.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              Edge waste is set by where lanes start and stop. Rebuilding a
+              small area with the same lanes puts the ends back where they were.
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="notebook">
+        <h3>Faster moves <span class="tag kept">kept</span></h3>
+        <dl>
+          <div>
+            <dt>Why we tried it</dt>
+            <dd>
+              Profiling showed moves per second fell with the cutter's size:
+              28,000 a second on a small lawn, 13 a second on a large lawn with
+              a 60 × 60 X cutter.
+            </dd>
+          </div>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              Smarter rebuild positions that mow more missed squares each,
+              tracking only the squares a removal leaves bare, then stamping
+              whole runs of cutter positions at once.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              2.6× more moves, then up to 5× more on large cutters. The A/B:
+              +0.105 against +0.021. One pass found 187 new bests:
+              <strong>136.34</strong>. The next pass: <strong>137.66</strong>.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              For this kind of search, speed is points, as long as the search
+              can spend it.
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <article class="notebook">
+        <h3>
+          Three side tracks <span class="tag dropped">all three dropped</span>
+        </h3>
+        <dl>
+          <div>
+            <dt>Splitting cost</dt>
+            <dd>
+              How much does dividing the lawn between cutters cost? About 1.2
+              points over all 165 lawns with several cutters. Not worth a new
+              construction.
+            </dd>
+          </div>
+          <div>
+            <dt>Lane ends together</dt>
+            <dd>
+              Choosing neighbouring lanes' ends together made tours 0.3 to 0.4%
+              longer. Lanes one cutter apart mow separate strips, so moving
+              their ends sideways doesn't help.
+            </dd>
+          </div>
+          <div>
+            <dt>Time by history</dt>
+            <dd>
+              Giving more search time to lawns that had been improving tied an
+              even split.
+            </dd>
+          </div>
+        </dl>
+      </article>
+
+      <div class="col">
+        <h3>The bug: the search wandered off</h3>
+        <p>
+          A nine-hour pass on all 250 lawns gained +1.61 (score
+          <strong>139.52</strong>), but showed something wrong. On the largest
+          lawns, the tour the search was working on had drifted far above its
+          own best, up to 48% longer, and those lawns had stopped improving.
+        </p>
+        <p>
+          The cause was the temperature. It was set as a share of the
+          <strong>whole tour's</strong> length. But a move only changes a few
+          cutter widths of tour, whatever the tour's size. So on a short tour
+          the search allowed tiny climbs, and on a huge tour it allowed huge
+          ones. That's the "big climbs, always" setting from the hills picture:
+          the search wandered and never settled.
+        </p>
+      </div>
+      <figure class="figure wide chart" id="chart-temp">
+        <figcaption>
+          The largest climb the search would accept, in cutter widths, for tours
+          of different sizes, log scale. A move changes a few cutter widths, so
+          on the longest tours the old rule accepted almost any worse move. The
+          fix caps it at 0.3 cutter widths.
+        </figcaption>
+      </figure>
+      <article class="notebook">
+        <h3>
+          Drift fix and temperature cap <span class="tag kept">kept</span>
+        </h3>
+        <dl>
+          <div>
+            <dt>What we built</dt>
+            <dd>
+              First, restart from the best tour when the working tour has
+              drifted more than 0.5% above it. That alone wasn't enough: the
+              walk climbed away again within a run (pass 6: +0.53,
+              <strong>140.05</strong>). Then the real fix: cap the starting
+              temperature at 0.3 cutter widths.
+            </dd>
+          </div>
+          <div>
+            <dt>What happened</dt>
+            <dd>
+              On the 39 lawns with the hottest search: +0.58 with the cap
+              against +0.01 without, same computer time. Lawns that no pass had
+              moved got up to 6.8% shorter.
+            </dd>
+          </div>
+          <div>
+            <dt>What it changed</dt>
+            <dd class="changed">
+              The search's step should be scaled to the size of a move, not the
+              size of the problem. Two more passes with the cap:
+              <strong>141.06</strong>, then <strong>141.18</strong>.
+            </dd>
+          </div>
+        </dl>
+      </article>
+      <figure class="figure wide chart" id="chart-ab">
+        <figcaption>
+          Two A/B tests, each on the same lawns and the same computer time.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <p>
+          Along the way we also built tools to run all this: menus to start and
+          watch runs, A/B experiments between two versions of the solver,
+          merging the shorter tours of any run with an undo, and a compare page
+          for any two sets of tours.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ 13 -->
+    <section class="chapter" id="stop" data-title="When to stop">
+      <div class="chapter-head">
+        <div class="eyebrow">Chapter 13 <span>· November 18</span></div>
+        <h2>The score, and knowing when to stop</h2>
+      </div>
+      <figure class="figure wide chart" id="chart-score">
+        <figcaption>
+          The pessimistic score over the project. Python's careful work: 110 to
+          113. The rewrite: flat, as expected. Ruin and recreate: the jump.
+          Tuning: 132 to 141.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <p>
+          How did we decide when to stop? With the same number that guided every
+          decision: points per CPU hour. Each pass on the same tours paid less
+          than the one before, because the tours were getting harder to shorten.
+          Early on we had set a line at 0.002 points per CPU hour, the rate of
+          the mining rounds we had already judged not worth running. Pass 8 paid
+          0.0015.
+        </p>
+      </div>
+      <figure class="figure wide chart" id="chart-pph">
+        <figcaption>
+          Points per CPU hour for each kind of run, log scale. Under the dashed
+          line, a run isn't worth the machine.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <p>
+          So we stopped at <strong>141.18 of 250</strong>. That is pessimistic:
+          the floor is out of reach on most lawns, especially for the X cutter,
+          so the real score will be higher. One measured gain is waiting: the
+          slide move run again on the final tours shortens 46 of them, +0.067
+          points, at 0.61 points per CPU hour.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ 14 -->
+    <section class="chapter" id="lessons" data-title="What we learned">
+      <div class="chapter-head">
+        <div class="eyebrow">Chapter 14 <span>· looking back</span></div>
+        <h2>What we learned</h2>
+      </div>
+      <div class="col">
+        <p>
+          <strong>Measure before you build.</strong> A fixed test set, a
+          breakdown of where the length goes, and a gate every idea must pass.
+          Most of our ideas failed, and the gate told us within hours instead of
+          after a week.
+        </p>
+        <p>
+          <strong>Know what you're limited by.</strong> The order search was
+          already near the best (LKH). The waste was in the lanes. Lane ends
+          couldn't be fixed by moving ends (narrow lanes, joint ends, the edge
+          move) because the number of lanes sets the length.
+        </p>
+        <p>
+          <strong>Speed only pays when a method can spend it.</strong> Ten times
+          the order search bought nothing. The same rewrite made ruin and
+          recreate possible, worth +18.7 points in a night.
+        </p>
+        <p>
+          <strong
+            >Scale the search to the size of a move, not the size of the
+            problem.</strong
+          >
+          One wrong temperature rule cost the largest lawns days of search.
+        </p>
+        <p>
+          <strong>Decide by points per CPU hour.</strong> It told us when mining
+          was used up, which experiment to run next, and when to stop.
+        </p>
+        <p>
+          <strong>What's next:</strong> put the corner slide inside ruin and
+          recreate, so the two work together, and merge the 46 shorter tours it
+          already found.
+        </p>
+      </div>
+    </section>
+
+    <!-- ============================================================ glossary -->
+    <section class="chapter" id="glossary" data-title="Glossary">
+      <div class="chapter-head">
+        <div class="eyebrow">Reference</div>
+        <h2>Glossary</h2>
+      </div>
+      <dl class="glossary col" id="glossary-list"></dl>
+    </section>
+
+    <footer>
+      Tours on the small and park lawns are real results of our solver (<span
+        class="mono"
+        >mow</span
+      >), each checked by the contest's official verifier. Real-lawn numbers
+      come from the project log, October 28 to November 18, 2026. Drawings
+      marked "illustration" explain an idea and are not measurements.
+    </footer>
+  </main>
+</div>
+
+<script>
+  const D = /*DATA*/ null;
+
+  // ------------------------------------------------------------------ palette
+
+  let P = {};
+  function tok(name) {
+    return getComputedStyle(document.documentElement)
+      .getPropertyValue(name)
+      .trim();
+  }
+  function readPalette() {
+    for (const k of [
+      "surface",
+      "void",
+      "lawn",
+      "lawnline",
+      "pond",
+      "mowed",
+      "twice",
+      "out",
+      "missed",
+      "ink",
+      "ink2",
+      "faint",
+      "cutter",
+      "fg",
+      "muted",
+      "rule",
+      "accent",
+    ])
+      P[k] = tok("--" + k);
+  }
+  readPalette();
+
+  // ------------------------------------------------------------------ lawns and tours
+
+  const M = 2; // margin of cells drawn around each lawn
+  const KEY = (x, y) => (x + 64) * 8192 + (y + 64);
+  const UNKEY = (k) => [Math.floor(k / 8192) - 64, (k % 8192) - 64];
+
+  class Lawn {
+    constructor(d) {
+      Object.assign(this, d);
+    }
+    kind(x, y) {
+      return x < 0 || y < 0 || x >= this.w || y >= this.h
+        ? 0
+        : +this.rows[y][x];
+    }
+  }
+  const LAWNS = {};
+  for (const k in D.lawns) LAWNS[k] = new Lawn(D.lawns[k]);
+
+  function unitPoints(corners, open) {
+    const n = corners.length,
+      pts = [];
+    const last = open ? n - 1 : n;
+    for (let i = 0; i < last; i++) {
+      const [x0, y0] = corners[i],
+        [x1, y1] = corners[(i + 1) % n];
+      const s = Math.abs(x1 - x0) + Math.abs(y1 - y0);
+      const dx = Math.sign(x1 - x0),
+        dy = Math.sign(y1 - y0);
+      for (let k = 0; k < s; k++) pts.push([x0 + dx * k, y0 + dy * k]);
+    }
+    if (open) pts.push(corners[n - 1]);
+    return pts.length ? pts : [corners[0]];
+  }
+  function stamp(x, y) {
+    const s = [];
+    for (let dx = -1; dx <= 1; dx++)
+      for (let dy = -1; dy <= 1; dy++) s.push(KEY(x + dx, y + dy));
+    return s;
+  }
+
+  // A visit starts when a cell comes under the cutter that was not under it
+  // one step before (the same rule as the figure scripts and the solver's
+  // own counts). Events[i] are the cells whose visit starts at step i.
+  function visitEvents(pts, open) {
+    let before = new Set(open ? [] : stamp(...pts[pts.length - 1]));
+    return pts.map((p) => {
+      const now = stamp(...p);
+      const add = now.filter((c) => !before.has(c));
+      before = new Set(now);
+      return add;
+    });
+  }
+
+  function prepare(key) {
+    const t = D.tours[key];
+    if (t._ready) return t;
+    const open = key === "sweep";
+    t.open = open;
+    t.pts = t.tours.map((c) => unitPoints(c, open));
+    t.events = t.pts.map((p) => visitEvents(p, open));
+    t.steps = t.pts.map((p) => (open ? p.length - 1 : p.length));
+    t._ready = true;
+    return t;
+  }
+
+  // ------------------------------------------------------------------ drawing
+
+  function sizeCanvas(cv, lawn, maxCell) {
+    const wrap = cv.parentElement;
+    const cols = lawn.w + 2 * M,
+      rows = lawn.h + 2 * M;
+    const avail = Math.max(200, wrap.clientWidth);
+    const c = Math.max(3, Math.min(maxCell || 22, Math.floor(avail / cols)));
+    const dpr = window.devicePixelRatio || 1;
+    cv.width = cols * c * dpr;
+    cv.height = rows * c * dpr;
+    cv.style.width = cols * c + "px";
+    cv.style.height = rows * c + "px";
+    const ctx = cv.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx, c, cols, rows };
+  }
+
+  // scene: { counts: Map, missed: [[x,y]], torn: [[x,y]], paths: [{pts, colour, width, dash, close}], cutters: [[x,y]], dots: [[x,y,colour]], box, twice, out }
+  function drawScene(cv, lawn, scene, maxCell) {
+    const { ctx, c, cols, rows } = sizeCanvas(cv, lawn, maxCell);
+    const px = (x) => (x + M) * c,
+      py = (y) => (rows - 1 - (y + M)) * c;
+    ctx.fillStyle = P.void;
+    ctx.fillRect(0, 0, cols * c, rows * c);
+    for (let y = -M; y < lawn.h + M; y++)
+      for (let x = -M; x < lawn.w + M; x++) {
+        const k = lawn.kind(x, y);
+        if (k === 1) {
+          ctx.fillStyle = P.lawn;
+          ctx.fillRect(px(x), py(y), c, c);
+        } else if (k === 2) {
+          ctx.fillStyle = P.pond;
+          ctx.fillRect(px(x), py(y), c, c);
+        }
+      }
+    if (scene.counts)
+      for (const [key, n] of scene.counts) {
+        const [x, y] = UNKEY(key);
+        const k = lawn.kind(x, y);
+        if (k === 1) {
+          if (n >= 2 && scene.twice !== false) ctx.fillStyle = P.twice;
+          else ctx.fillStyle = P.mowed;
+        } else {
+          if (scene.out === false) continue;
+          ctx.fillStyle = P.out;
+        }
+        ctx.fillRect(px(x), py(y), c, c);
+      }
+    for (const [x, y] of scene.torn || []) {
+      ctx.fillStyle = P.missed;
+      ctx.fillRect(px(x), py(y), c, c);
+    }
+    for (const [x, y] of scene.missed || []) {
+      ctx.fillStyle = P.missed;
+      ctx.fillRect(px(x), py(y), c, c);
+    }
+    if (c >= 8) {
+      ctx.strokeStyle = P.lawnline;
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      for (let x = 0; x <= cols; x++) {
+        ctx.moveTo(x * c + 0.3, 0);
+        ctx.lineTo(x * c + 0.3, rows * c);
+      }
+      for (let y = 0; y <= rows; y++) {
+        ctx.moveTo(0, y * c + 0.3);
+        ctx.lineTo(cols * c, y * c + 0.3);
+      }
+      ctx.stroke();
+    }
+    if (scene.box) {
+      const b = scene.box;
+      ctx.strokeStyle = P.ink;
+      ctx.lineWidth = 2;
+      ctx.setLineDash([6, 4]);
+      ctx.strokeRect(
+        px(b[0]),
+        py(b[3]),
+        (b[2] - b[0] + 1) * c,
+        (b[3] - b[1] + 1) * c,
+      );
+      ctx.setLineDash([]);
+    }
+    for (const p of scene.paths || []) {
+      if (p.pts.length < 2) continue;
+      ctx.strokeStyle = p.colour;
+      ctx.lineWidth = p.width || Math.max(1.5, Math.min(3.2, c * 0.18));
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      ctx.setLineDash(p.dash || []);
+      ctx.beginPath();
+      p.pts.forEach(([x, y], i) => {
+        const X = px(x) + c / 2,
+          Y = py(y) + c / 2;
+        i ? ctx.lineTo(X, Y) : ctx.moveTo(X, Y);
+      });
+      if (p.close) ctx.closePath();
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+    for (const [x, y, colour] of scene.dots || []) {
+      ctx.fillStyle = colour;
+      ctx.beginPath();
+      ctx.arc(px(x) + c / 2, py(y) + c / 2, Math.max(2, c * 0.22), 0, 7);
+      ctx.fill();
+    }
+    for (const [x, y, colour] of scene.cutters || []) {
+      ctx.fillStyle = P.cutter;
+      ctx.fillRect(px(x - 1), py(y + 1), 3 * c, 3 * c);
+      ctx.strokeStyle = colour;
+      ctx.lineWidth = 2;
+      ctx.strokeRect(px(x - 1) + 1, py(y + 1) + 1, 3 * c - 2, 3 * c - 2);
+    }
+    for (const [x, y, colour] of scene.starts || []) {
+      ctx.fillStyle = colour;
+      ctx.beginPath();
+      ctx.arc(px(x) + c / 2, py(y) + c / 2, Math.max(3, c * 0.3), 0, 7);
+      ctx.fill();
+    }
+  }
+
+  const REDRAW = [];
+  function onRedraw(fn) {
+    REDRAW.push(fn);
+  }
+  function redrawAll() {
+    readPalette();
+    REDRAW.forEach((f) => f());
+  }
+  matchMedia("(prefers-color-scheme: dark)").addEventListener(
+    "change",
+    redrawAll,
+  );
+  new MutationObserver(redrawAll).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["data-theme"],
+  });
+  let resizeTimer;
+  addEventListener("resize", () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => REDRAW.forEach((f) => f()), 120);
+  });
+
+  const fmt = (n) => n.toLocaleString("en-US");
+
+  // ------------------------------------------------------------------ player
+
+  function colourOf(i) {
+    return i === 0 ? P.ink : P.ink2;
+  }
+
+  function makePlayer(el) {
+    const keys = (el.dataset.tabs || el.dataset.tours).split(",");
+    let key = el.dataset.tabs ? keys[keys.length - 1] : keys[0];
+    const speedScale = +(el.dataset.speed || 1);
+    el.innerHTML = `
+    <div class="title"><b></b><span class="len num"></span></div>
+    ${
+      el.dataset.tabs
+        ? `<div class="tabs" role="group" aria-label="Choose a tour"></div>`
+        : ""
+    }
+    <div class="stage"><canvas role="img"></canvas></div>
+    <div class="controls">
+      <button type="button" class="primary" data-act="play">Play</button>
+      <button type="button" data-act="back" aria-label="One step back">◂</button>
+      <button type="button" data-act="fwd" aria-label="One step forward">▸</button>
+      <input type="range" min="0" value="0" aria-label="Position along the tour">
+      <select aria-label="Speed"><option value="0.5">½×</option><option value="1" selected>1×</option><option value="2">2×</option><option value="4">4×</option></select>
+    </div>
+    <div class="stats"></div>`;
+    const cv = el.querySelector("canvas"),
+      range = el.querySelector("input"),
+      playBtn = el.querySelector("[data-act=play]");
+    const speedSel = el.querySelector("select"),
+      stats = el.querySelector(".stats");
+    const titleB = el.querySelector(".title b"),
+      lenS = el.querySelector(".title .len");
+    let t,
+      total,
+      playing = false,
+      last = 0,
+      acc = 0;
+
+    function load(k) {
+      key = k;
+      const tour = prepare(k);
+      total = Math.max(...tour.steps);
+      range.max = total;
+      t = total;
+      titleB.textContent =
+        el.dataset.title && !el.dataset.tabs
+          ? el.dataset.title
+          : el.dataset.title
+          ? el.dataset.title + ": " + tour.label
+          : tour.label;
+      lenS.textContent =
+        tour.lengths.length > 1
+          ? `${tour.lengths.join(" + ")} → longest ${tour.length}`
+          : `${tour.length} steps`;
+      cv.setAttribute("aria-label", `${tour.label}, ${tour.length} steps`);
+      el.querySelectorAll(".tabs button").forEach((b) =>
+        b.setAttribute("aria-pressed", b.dataset.k === k),
+      );
+      draw();
+    }
+    if (el.dataset.tabs) {
+      const tabs = el.querySelector(".tabs");
+      keys.forEach((k) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.dataset.k = k;
+        b.textContent = `${D.tours[k].label} · ${D.tours[k].length}`;
+        b.addEventListener("click", () => {
+          stop();
+          load(k);
+        });
+        tabs.appendChild(b);
+      });
+    }
+
+    function draw() {
+      const tour = D.tours[key],
+        lawn = LAWNS[tour.lawn];
+      const counts = new Map();
+      let fresh = 0,
+        again = 0,
+        out = 0;
+      const paths = [],
+        cutters = [],
+        starts = [];
+      tour.pts.forEach((pts, j) => {
+        const steps = tour.steps[j];
+        const pos = Math.min(t, steps);
+        for (let i = 0; i <= Math.min(pos, pts.length - 1); i++) {
+          for (const cell of tour.events[j][i]) {
+            const n = (counts.get(cell) || 0) + 1;
+            counts.set(cell, n);
+            const [x, y] = UNKEY(cell);
+            if (lawn.kind(x, y) === 1) {
+              if (n === 1) fresh++;
+              else again++;
+            } else out++;
+          }
+        }
+        const shown = pts.slice(0, Math.min(pos, pts.length - 1) + 1);
+        const done = !tour.open && pos >= steps;
+        if (!done && el.dataset.noroute === undefined)
+          paths.push({
+            pts: pts.concat(tour.open ? [] : [pts[0]]),
+            colour: P.faint,
+            width: 1.2,
+            dash: [3, 4],
+          });
+        paths.push({
+          pts: done ? pts : shown,
+          colour: colourOf(j),
+          close: done,
+        });
+        const here = tour.open
+          ? pts[Math.min(pos, pts.length - 1)]
+          : pts[pos % pts.length];
+        if (t < total || tour.open)
+          cutters.push([here[0], here[1], colourOf(j)]);
+        starts.push([pts[0][0], pts[0][1], colourOf(j)]);
+      });
+      const dots =
+        el.dataset.dots !== undefined
+          ? D.cover_points.map(([x, y]) => [x, y, P.ink2])
+          : [];
+      drawScene(
+        cv,
+        lawn,
+        { counts, paths, cutters, starts, dots },
+        tour.lawn === "park" ? 12 : 22,
+      );
+      range.value = t;
+      const lawnCount = lawn.count;
+      stats.innerHTML = `
+      <div>Steps<span class="num">${fmt(t)} / ${fmt(total)}</span></div>
+      <div><span><i class="sw" style="background:${
+        P.mowed
+      }"></i>Grass mowed</span><span class="num">${fmt(fresh)} / ${fmt(
+        lawnCount,
+      )}</span></div>
+      <div><span><i class="sw" style="background:${
+        P.out
+      }"></i>Off the lawn</span><span class="num">${fmt(out)}</span></div>
+      <div><span><i class="sw" style="background:${
+        P.twice
+      }"></i>Mowed again</span><span class="num">${fmt(again)}</span></div>`;
+    }
+
+    function frame(now) {
+      if (!playing) return;
+      const dt = Math.min(0.1, (now - last) / 1000);
+      last = now;
+      const base = Math.max(
+        12,
+        total / (D.tours[key].lawn === "park" ? 22 : 11),
+      );
+      acc += dt * base * +speedSel.value * speedScale;
+      const steps = Math.floor(acc);
+      if (steps) {
+        acc -= steps;
+        t = Math.min(total, t + steps);
+        draw();
+      }
+      if (t >= total) {
+        stop();
+        return;
+      }
+      requestAnimationFrame(frame);
+    }
+    function play() {
+      if (t >= total) t = 0;
+      playing = true;
+      playBtn.textContent = "Pause";
+      last = performance.now();
+      acc = 0;
+      draw();
+      requestAnimationFrame(frame);
+    }
+    function stop() {
+      playing = false;
+      playBtn.textContent = t >= total ? "Replay" : "Play";
+    }
+    playBtn.addEventListener("click", () => (playing ? stop() : play()));
+    el.querySelector("[data-act=back]").addEventListener("click", () => {
+      stop();
+      t = Math.max(0, t - 1);
+      draw();
+    });
+    el.querySelector("[data-act=fwd]").addEventListener("click", () => {
+      stop();
+      if (t >= total) t = 0;
+      else t = t + 1;
+      draw();
+    });
+    range.addEventListener("input", () => {
+      stop();
+      t = +range.value;
+      draw();
+    });
+    load(key);
+    stop();
+    onRedraw(draw);
+  }
+
+  document
+    .querySelectorAll(".player[data-tours], .player[data-tabs]")
+    .forEach(makePlayer);
+
+  // ------------------------------------------------------------------ legends
+
+  document.querySelectorAll("[data-legend]").forEach((el) => {
+    const items = [
+      ["lawn", "grass to mow", "--lawn"],
+      ["pond", "pond: no need to mow", "--pond"],
+      ["mowed", "mowed", "--mowed"],
+      ["out", "under the cutter but not lawn (waste)", "--out"],
+      ["twice", "grass mowed again (waste)", "--twice"],
+    ];
+    if (el.dataset.legend === "full" || el.dataset.legend === "ruin")
+      items.push(["missed", "grass left unmowed", "--missed"]);
+    const lines =
+      el.dataset.legend === "ruin"
+        ? [
+            ["the tour", "--ink"],
+            ["rebuilt part", "--ink2"],
+          ]
+        : [
+            ["tour of cutter 1", "--ink"],
+            ["tour of cutter 2", "--ink2"],
+          ];
+    el.innerHTML =
+      items
+        .map(([, label, v]) => `<span style="--c:var(${v})">${label}</span>`)
+        .join("") +
+      lines
+        .map(
+          ([label, v]) =>
+            `<span class="line" style="--c:var(${v})">${label}</span>`,
+        )
+        .join("");
+  });
+
+  // ------------------------------------------------------------------ ruin and recreate stepper
+
+  (function ruinStepper() {
+    const R = D.ruin,
+      lawn = LAWNS.ruin;
+    const root = document.getElementById("ruin-stepper");
+    const cv = root.querySelector("canvas"),
+      say = root.querySelector(".say"),
+      steps = root.querySelector(".steps");
+    const beforePts = unitPoints(R.before.corners, false);
+    const box = [-1, R.window[0] - 1, 12, R.window[1] + 1];
+    const torn = R.torn.length;
+    const T = R.tries;
+    const stages = [
+      {
+        name: "1 · The tour",
+        text: `A tour that mows its lanes in a poor order (bottom, third, second, top): <b class="num">${R.before.length}</b> steps. It mows every square.`,
+      },
+      {
+        name: "2 · Pick an area",
+        text: "Pick an area of the tour to rebuild. Here, a band across the middle (dashed box).",
+      },
+      {
+        name: "3 · Tear it out",
+        text: `Remove every part of the tour inside the box. <b class="num">${torn}</b> squares are now unmowed (red). The rest of the tour stays exactly as it was.`,
+      },
+      {
+        name: "4 · Rebuild, try 1",
+        text: `Lay new lanes over the red squares (red line). This rebuild is <b class="num">${T[0].length}</b> steps, but it leaves <b class="num">${T[0].missed.length}</b> squares unmowed. <span class="verdict no">Not allowed: rejected.</span>`,
+      },
+      {
+        name: "5 · Rebuild, try 2",
+        text: `Another rebuild, lanes in the right order: <b class="num">${T[1].length}</b> steps and every square mowed. Shorter than ${R.before.length}: <span class="verdict yes">kept.</span> Then the search picks another area, and does it again.`,
+      },
+    ];
+    let at = 0;
+    stages.forEach((s, i) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.textContent = s.name;
+      b.addEventListener("click", () => {
+        at = i;
+        draw();
+      });
+      steps.appendChild(b);
+    });
+    function draw() {
+      steps
+        .querySelectorAll("button")
+        .forEach((b, i) => b.setAttribute("aria-pressed", i === at));
+      say.innerHTML = stages[at].text;
+      const scene = { paths: [], starts: [] };
+      if (at === 0)
+        scene.paths.push({ pts: beforePts, colour: P.ink, close: true });
+      if (at === 1) {
+        scene.paths.push({ pts: beforePts, colour: P.ink, close: true });
+        scene.box = box;
+      }
+      if (at >= 2) {
+        scene.box = box;
+        if (at === 2) {
+          scene.torn = R.torn;
+          R.removed.forEach((p) =>
+            scene.paths.push({
+              pts: p,
+              colour: P.faint,
+              width: 1.6,
+              dash: [3, 4],
+            }),
+          );
+        }
+        R.kept.forEach((p) => scene.paths.push({ pts: p, colour: P.ink }));
+        if (at >= 3) {
+          const tr = T[at - 3];
+          scene.missed = tr.missed;
+          tr.pieces.forEach((p) =>
+            scene.paths.push({ pts: p, colour: P.ink2, width: 3.4 }),
+          );
+        }
+      }
+      scene.starts.push([beforePts[0][0], beforePts[0][1], P.ink]);
+      drawScene(cv, lawn, scene, 26);
+    }
+    draw();
+    onRedraw(draw);
+  })();
+
+  // ------------------------------------------------------------------ annealing landscape
+
+  (function landscape() {
+    const root = document.getElementById("landscape");
+    const cv = root.querySelector("canvas"),
+      out = root.querySelector("[data-out]");
+    const runBtn = root.querySelector("[data-run]");
+    let mode = "cool",
+      running = false,
+      trail = [],
+      pos = 8,
+      best = 8,
+      tick = 0;
+    const N = 200;
+    const ground = (i) => {
+      const t = i / N;
+      return (
+        0.85 -
+        0.3 * Math.exp(-(((t - 0.24) / 0.09) ** 2)) -
+        0.6 * Math.exp(-(((t - 0.72) / 0.11) ** 2))
+      );
+    };
+    const TICKS = 2400;
+    function temperature() {
+      if (mode === "0") return 0;
+      if (mode === "hot") return 1.2;
+      return 0.16 * Math.pow(0.004 / 0.16, tick / TICKS);
+    }
+    root.querySelectorAll("[data-t]").forEach((b) =>
+      b.addEventListener("click", () => {
+        mode = b.dataset.t;
+        root
+          .querySelectorAll("[data-t]")
+          .forEach((x) => x.setAttribute("aria-pressed", x === b));
+        reset();
+        draw();
+      }),
+    );
+    function reset() {
+      running = false;
+      pos = 8;
+      best = 8;
+      tick = 0;
+      trail = [8];
+      runBtn.textContent = "Run";
+    }
+    function step() {
+      const T = temperature();
+      const move =
+        (Math.random() < 0.5 ? -1 : 1) * (1 + Math.floor(Math.random() * 3));
+      const next = Math.max(0, Math.min(N, pos + move));
+      const delta = ground(next) - ground(pos);
+      if (delta <= 0 || (T > 0 && Math.random() < Math.exp(-delta / T)))
+        pos = next;
+      if (ground(pos) < ground(best)) best = pos;
+      tick++;
+    }
+    function draw() {
+      const wrap = cv.parentElement;
+      const W = Math.min(900, Math.max(280, wrap.clientWidth)),
+        H = Math.round(W * 0.36);
+      const dpr = devicePixelRatio || 1;
+      cv.width = W * dpr;
+      cv.height = H * dpr;
+      cv.style.width = W + "px";
+      cv.style.height = H + "px";
+      const ctx = cv.getContext("2d");
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const X = (i) => 16 + (i / N) * (W - 32),
+        Y = (g) => 18 + ((g - 0.2) / 0.7) * (H - 36);
+      ctx.fillStyle = P.surface;
+      ctx.fillRect(0, 0, W, H);
+      ctx.strokeStyle = P.muted;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let i = 0; i <= N; i++) {
+        const x = X(i),
+          y = Y(ground(i));
+        i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+      }
+      ctx.stroke();
+      ctx.fillStyle = P.muted;
+      ctx.font = "12px Inter, sans-serif";
+      ctx.fillText("longer tour ↑", W - 100, 14);
+      ctx.fillText("shorter tour ↓", W - 100, H - 4);
+      const recent = trail.slice(-160);
+      recent.forEach((i, k) => {
+        ctx.fillStyle = P.ink;
+        ctx.globalAlpha = 0.08 + (0.5 * k) / recent.length;
+        ctx.beginPath();
+        ctx.arc(X(i), Y(ground(i)) - 9, 3, 0, 7);
+        ctx.fill();
+      });
+      ctx.globalAlpha = 1;
+      ctx.fillStyle = P.accent;
+      ctx.beginPath();
+      ctx.arc(X(best), Y(ground(best)) + 10, 5, 0, 7);
+      ctx.fill();
+      ctx.fillStyle = P.ink;
+      ctx.beginPath();
+      ctx.arc(X(pos), Y(ground(pos)) - 9, 8, 0, 7);
+      ctx.fill();
+    }
+    function loop() {
+      if (!running) return;
+      for (let k = 0; k < 12 && tick < TICKS; k++) {
+        step();
+        trail.push(pos);
+      }
+      draw();
+      const len = (g) => Math.round(100 + g * 100);
+      out.textContent =
+        `Move ${tick} of ${TICKS} · now at length ${len(
+          ground(pos),
+        )} · shortest seen ${len(ground(best))}` +
+        (mode === "cool" ? ` · temperature ${temperature().toFixed(3)}` : "");
+      if (tick >= TICKS) {
+        running = false;
+        runBtn.textContent = "Run again";
+        const deep = best > N * 0.5;
+        out.textContent += deep
+          ? " · found the deep valley"
+          : " · stuck in the shallow valley";
+        return;
+      }
+      requestAnimationFrame(loop);
+    }
+    runBtn.addEventListener("click", () => {
+      reset();
+      running = true;
+      runBtn.textContent = "Running…";
+      requestAnimationFrame(loop);
+    });
+    reset();
+    draw();
+    onRedraw(draw);
+  })();
+
+  // ------------------------------------------------------------------ operator table
+
+  (function operators() {
+    const ops = D.operators;
+    const names = {
+      "square-2": "Tear out a square, 2 cutter widths across",
+      "square-3": "Tear out a square, 3 widths across",
+      "square-5": "Tear out a square, 5 widths across",
+      "band-h": "Tear out a flat band (a few neighbouring lanes)",
+      "band-v": "Tear out a tall band",
+      "dead-3": "Tear out a square around a dead stop",
+      anchors: "Rebuild with single cutter stops",
+      "lanes-h-gap0": "Rebuild with lanes across",
+      "lanes-v-gap0": "Rebuild with lanes up and down",
+      "lanes-h-gap2": "Rebuild with lanes across, bridging gaps",
+      "lanes-v-gap2": "Rebuild with lanes up and down, bridging gaps",
+    };
+    const rows = ops.operators.filter((o) => o.tries > 0);
+    const kept = rows
+      .filter(
+        (o) => !o.name.startsWith("anchors") && !o.name.startsWith("lanes"),
+      )
+      .reduce((a, o) => a + o.kept, 0);
+    const better = rows
+      .filter(
+        (o) => !o.name.startsWith("anchors") && !o.name.startsWith("lanes"),
+      )
+      .reduce((a, o) => a + o.better, 0);
+    const tbl = document.getElementById("ops");
+    tbl.innerHTML = `<thead><tr><th>Way to tear out or rebuild</th><th class="n">Tried</th><th class="n">Kept</th><th class="n">Shorter</th><th class="n">New best</th></tr></thead>
+    <tbody>${rows
+      .map(
+        (o) =>
+          `<tr><td>${names[o.name] || o.name}</td><td class="n">${fmt(
+            o.tries,
+          )}</td><td class="n">${fmt(o.kept)}</td><td class="n">${fmt(
+            o.better,
+          )}</td><td class="n">${fmt(o.best)}</td></tr>`,
+      )
+      .join("")}</tbody>
+    <tfoot><tr><td colspan="5">In ${Math.round(
+      ops.seconds,
+    )} seconds: <b class="num">${fmt(
+      ops.moves,
+    )}</b> moves. Each move picks one way to tear out and one way to rebuild. <b class="num">${fmt(
+      kept,
+    )}</b> were kept, <b class="num">${fmt(
+      better,
+    )}</b> of them because they were shorter. Length ${fmt(ops.start)} → ${fmt(
+      ops.best,
+    )}.</td></tr></tfoot>`;
+  })();
+
+  // ------------------------------------------------------------------ charts
+
+  const NS = "http://www.w3.org/2000/svg";
+  function svgEl(w, h) {
+    const s = document.createElementNS(NS, "svg");
+    s.setAttribute("viewBox", `0 0 ${w} ${h}`);
+    s.setAttribute("role", "img");
+    return s;
+  }
+  function put(svg, tag, attrs, text) {
+    const e = document.createElementNS(NS, tag);
+    for (const k in attrs) e.setAttribute(k, attrs[k]);
+    if (text != null) e.textContent = text;
+    svg.appendChild(e);
+    return e;
+  }
+
+  function hbars(id, rows, opt) {
+    const host = document.getElementById(id);
+    const render = () => {
+      host.querySelector("svg")?.remove();
+      const narrow = host.clientWidth < 560;
+      const W = 760,
+        labelW = narrow ? 0 : 300,
+        rowH = narrow ? 44 : 30,
+        top = 8;
+      const H = top + rows.length * rowH + (opt.line ? 26 : 8);
+      const svg = svgEl(W, H);
+      const left = labelW + 10,
+        right = W - 90;
+      const lo = opt.log ? Math.log10(opt.min) : 0,
+        hi = opt.log ? Math.log10(opt.max) : opt.max;
+      const scale = (v) =>
+        left +
+        (((opt.log ? Math.log10(Math.max(v, opt.min)) : v) - lo) / (hi - lo)) *
+          (right - left);
+      rows.forEach((r, i) => {
+        const y = top + i * rowH;
+        const barY = narrow ? y + 18 : y + 4;
+        if (narrow)
+          put(svg, "text", { x: left, y: y + 13, "font-size": 13 }, r.label);
+        else
+          put(
+            svg,
+            "text",
+            { x: labelW, y: y + 19, "font-size": 13, "text-anchor": "end" },
+            r.label,
+          );
+        put(svg, "rect", {
+          x: left,
+          y: barY,
+          width: Math.max(1, scale(r.value) - left),
+          height: 18,
+          rx: 2,
+          fill: r.colour ? P[r.colour] : P.ink,
+        });
+        put(
+          svg,
+          "text",
+          {
+            x: scale(r.value) + 6,
+            y: barY + 14,
+            "font-size": 13,
+            "font-weight": 600,
+            "font-family": "JetBrains Mono, monospace",
+          },
+          r.text || opt.fmt(r.value),
+        );
+      });
+      if (opt.line) {
+        const x = scale(opt.line.value);
+        put(svg, "line", {
+          x1: x,
+          x2: x,
+          y1: 2,
+          y2: H - 20,
+          stroke: P.ink2,
+          "stroke-dasharray": "5 4",
+          "stroke-width": 1.5,
+        });
+        put(
+          svg,
+          "text",
+          { x: x + 4, y: H - 6, "font-size": 12, fill: P.ink2 },
+          opt.line.label,
+        );
+      }
+      host.insertBefore(svg, host.firstChild);
+    };
+    render();
+    onRedraw(render);
+  }
+
+  hbars(
+    "chart-ratio",
+    [
+      { label: "exact methods stop here", value: 50, colour: "ink2" },
+      { label: "our small example lawn", value: 476 / 9 },
+      { label: "our park lawn", value: 4880 / 9 },
+      { label: "smallest contest lawn", value: 416 },
+      { label: "typical contest lawn", value: 926 },
+      { label: "largest contest lawn", value: 113657 },
+    ],
+    { log: true, min: 10, max: 200000, fmt: (v) => fmt(Math.round(v)) + "×" },
+  );
+
+  hbars(
+    "chart-rounds",
+    [
+      { label: "round 0: base settings", value: 0.706 },
+      { label: "round 1: bands for cutters", value: 0.066 },
+      { label: "round 2: gap sizes", value: 0.1 },
+      { label: "round 3: lane shifts", value: 0.024 },
+      { label: "round 4: crossed settings", value: 0.004 },
+      { label: "round 5: more random seeds", value: 0.002 },
+      { label: "round 6: annealing on the order", value: 0.002 },
+      { label: "round 7: mixed directions", value: 0.006 },
+      { label: "round 8: groups (new idea)", value: 0.073, colour: "accent" },
+      { label: "round 9: more group settings", value: 0.009 },
+    ],
+    { log: true, min: 0.001, max: 1, fmt: (v) => String(v) },
+  );
+
+  hbars(
+    "chart-arms",
+    [
+      { label: "A: longer runs from the best", value: 0.145 },
+      { label: "B: a hotter search", value: 0.13 },
+      {
+        label: "C: restart from the other construction",
+        value: 0.169,
+        colour: "accent",
+      },
+      { label: "D: alternate with corner moves", value: 0.167 },
+    ],
+    { max: 0.2, fmt: (v) => "+" + v.toFixed(3) },
+  );
+
+  hbars(
+    "chart-temp",
+    [
+      { label: "our small lawn (160 steps)", value: (160 * 0.0003) / 3 },
+      { label: "our park lawn (1,634 steps)", value: (1634 * 0.0003) / 3 },
+      { label: "shortest contest tours", value: 0.04 },
+      { label: "typical contest tour", value: 0.18 },
+      { label: "longest contest tours", value: 11, colour: "ink2" },
+    ],
+    {
+      log: true,
+      min: 0.01,
+      max: 20,
+      fmt: (v) => (v < 0.1 ? v.toFixed(3) : v.toFixed(2)) + " widths",
+      line: { value: 0.3, label: "cap: 0.3 cutter widths" },
+    },
+  );
+
+  hbars(
+    "chart-ab",
+    [
+      { label: "old moves", value: 0.0214 },
+      { label: "faster moves", value: 0.1047, colour: "accent" },
+      { label: "no temperature cap", value: 0.0111 },
+      { label: "temperature capped", value: 0.5776, colour: "accent" },
+    ],
+    { max: 0.65, fmt: (v) => "+" + v.toFixed(3) + " pts" },
+  );
+
+  hbars(
+    "chart-pph",
+    [
+      { label: "first ruin and recreate pass, 60 s", value: 2.28 },
+      { label: "mining round 0", value: 0.706 },
+      {
+        label: "slide on the final tours (not merged)",
+        value: 0.61,
+        colour: "accent",
+      },
+      { label: "corner moves, first run", value: 0.44 },
+      { label: "ruin and recreate, 300 s pass", value: 0.16 },
+      { label: "faster moves, pass 3", value: 0.12 },
+      { label: "mining round 8, groups", value: 0.073 },
+      { label: "pass 4", value: 0.06 },
+      { label: "temperature cap A/B", value: 0.055 },
+      { label: "pass 5", value: 0.012 },
+      { label: "exact polish on every lawn", value: 0.007 },
+      { label: "pass 6", value: 0.004 },
+      { label: "pass 7", value: 0.003 },
+      { label: "pass 8", value: 0.0015, colour: "faint" },
+    ],
+    {
+      log: true,
+      min: 0.001,
+      max: 3,
+      fmt: (v) => String(v),
+      line: { value: 0.002, label: "stop line 0.002" },
+    },
+  );
+
+  (function waste() {
+    const host = document.getElementById("chart-waste");
+    const shares = [
+      ["mows new grass", 75.4, "--mowed"],
+      ["mows past the edge", 11.1, "--out"],
+      ["mows grass again", 6.8, "--twice"],
+      ["drives over mowed grass", 6.7, "--faint"],
+    ];
+    const render = () => {
+      host.querySelector("svg")?.remove();
+      host.querySelector(".legend")?.remove();
+      const svg = svgEl(760, 60);
+      let x = 0;
+      shares.forEach(([, v, c]) => {
+        const w = (760 * v) / 100;
+        put(svg, "rect", { x, y: 6, width: w, height: 46, fill: tok(c) });
+        if (v > 20)
+          put(
+            svg,
+            "text",
+            {
+              x: x + w / 2,
+              y: 36,
+              "text-anchor": "middle",
+              "font-size": 18,
+              "font-weight": 600,
+              fill: P.fg,
+            },
+            v + "%",
+          );
+        x += w;
+      });
+      host.insertBefore(svg, host.firstChild);
+      const lg = document.createElement("div");
+      lg.className = "legend";
+      lg.innerHTML = shares
+        .map(
+          ([n, v, c]) =>
+            `<span style="--c:var(${c})">${n} <b class="num">${v}%</b></span>`,
+        )
+        .join("");
+      svg.after(lg);
+    };
+    render();
+    onRedraw(render);
+  })();
+
+  (function twoOpt() {
+    const host = document.getElementById("chart-2opt");
+    const pts = [
+      [60, 60],
+      [200, 40],
+      [330, 70],
+      [330, 170],
+      [200, 190],
+      [60, 160],
+    ];
+    const before = [0, 1, 3, 2, 4, 5],
+      after = [0, 1, 2, 3, 4, 5];
+    const len = (o) =>
+      o.reduce((a, v, i) => {
+        const p = pts[v],
+          q = pts[o[(i + 1) % o.length]];
+        return a + Math.hypot(p[0] - q[0], p[1] - q[1]);
+      }, 0);
+    const render = () => {
+      host.querySelector("svg")?.remove();
+      const svg = svgEl(760, 250);
+      [
+        [before, 0, "before: the links cross"],
+        [after, 380, "after reversing one stretch"],
+      ].forEach(([o, dx, label]) => {
+        const d =
+          o
+            .map((v, i) => (i ? "L" : "M") + (pts[v][0] + dx) + " " + pts[v][1])
+            .join(" ") + " Z";
+        put(svg, "path", {
+          d,
+          fill: "none",
+          stroke: dx ? P.accent : P.ink2,
+          "stroke-width": 3,
+          "stroke-linejoin": "round",
+        });
+        pts.forEach(([x, y]) =>
+          put(svg, "circle", { cx: x + dx, cy: y, r: 7, fill: P.ink }),
+        );
+        put(
+          svg,
+          "text",
+          { x: dx + 195, y: 232, "text-anchor": "middle", "font-size": 14 },
+          `${label}: ${Math.round(len(o))}`,
+        );
+      });
+      host.insertBefore(svg, host.firstChild);
+    };
+    render();
+    onRedraw(render);
+  })();
+
+  (function score() {
+    const host = document.getElementById("chart-score");
+    const pts = [
+      ["10-29", 110.0, "first mining"],
+      ["10-30", 112.17, "groups"],
+      ["10-31", 113.1, ""],
+      ["11-13", 113.57, "Rust"],
+      ["11-13", 132.29, "ruin and recreate"],
+      ["11-14", 133.57, ""],
+      ["11-14", 136.34, "faster moves"],
+      ["11-15", 137.91, ""],
+      ["11-16", 139.52, ""],
+      ["11-16", 140.05, ""],
+      ["11-17", 141.06, "temperature cap"],
+      ["11-18", 141.18, ""],
+    ];
+    const render = () => {
+      host.querySelector("svg")?.remove();
+      const W = 760,
+        H = 320,
+        L = 48,
+        R = 740,
+        T = 20,
+        B = 270,
+        lo = 105,
+        hi = 145;
+      const svg = svgEl(W, H);
+      const X = (i) => L + (i * (R - L)) / (pts.length - 1),
+        Y = (v) => B - ((v - lo) / (hi - lo)) * (B - T);
+      for (let v = lo; v <= hi; v += 10) {
+        put(svg, "line", { x1: L, x2: R, y1: Y(v), y2: Y(v), stroke: P.rule });
+        put(
+          svg,
+          "text",
+          {
+            x: L - 8,
+            y: Y(v) + 4,
+            "text-anchor": "end",
+            "font-size": 12,
+            class: "muted",
+          },
+          v,
+        );
+      }
+      put(svg, "path", {
+        d: pts.map((p, i) => (i ? "L" : "M") + X(i) + " " + Y(p[1])).join(" "),
+        fill: "none",
+        stroke: P.ink,
+        "stroke-width": 3,
+      });
+      pts.forEach((p, i) => {
+        put(svg, "circle", { cx: X(i), cy: Y(p[1]), r: 4.5, fill: P.ink });
+        if (i % 2 === 0 || i === pts.length - 1)
+          put(
+            svg,
+            "text",
+            {
+              x: X(i),
+              y: B + 22,
+              "text-anchor": "middle",
+              "font-size": 11,
+              class: "muted",
+            },
+            p[0],
+          );
+        if (p[2]) {
+          const left = i === 4;
+          put(
+            svg,
+            "text",
+            {
+              x: left ? X(i) - 10 : X(i),
+              y: left ? Y(p[1]) + 4 : i < 4 ? Y(p[1]) - 12 : Y(p[1]) + 22,
+              "text-anchor": left ? "end" : "middle",
+              "font-size": 12,
+              "font-weight": 600,
+              fill: P.ink2,
+            },
+            p[2],
+          );
+        }
+      });
+      put(
+        svg,
+        "text",
+        {
+          x: R,
+          y: Y(141.18) - 12,
+          "text-anchor": "end",
+          "font-size": 13,
+          "font-weight": 700,
+        },
+        "141.18",
+      );
+      host.insertBefore(svg, host.firstChild);
+    };
+    render();
+    onRedraw(render);
+  })();
+
+  // ------------------------------------------------------------------ glossary and navigation
+
+  const GLOSSARY = [
+    [
+      "A/B test",
+      "Run the old and new version on the same lawns with the same computer time, and compare.",
+    ],
+    [
+      "ALNS",
+      "Adaptive large neighbourhood search: ruin and recreate that learns which ways to tear out and rebuild work best, and picks those more often.",
+    ],
+    [
+      "Annealing",
+      "Simulated annealing: a search that sometimes keeps a slightly worse answer, so it can escape a shallow dip. How much worse is set by the temperature, which is lowered over the run.",
+    ],
+    [
+      "CPU hour",
+      "One processor core busy for one hour. Our 16-core machine gives about 15 a wall-clock hour.",
+    ],
+    [
+      "Cutter",
+      "The shape that mows: whatever squares are under it. Five shapes in the contest: square, clipped square, plus, diamond and X.",
+    ],
+    [
+      "Floor (lower bound)",
+      "A length no tour can beat, worked out from how many new squares one step can mow at most.",
+    ],
+    [
+      "Gate",
+      "A test an idea must pass on the 31 test lawns before it runs on all 250, such as better on 11 of 31.",
+    ],
+    [
+      "Groups",
+      "For several cutters: each cutter gets its own segments, ordered as its own closed tour.",
+    ],
+    [
+      "Iterated local search",
+      "Local search that, when stuck, scrambles part of the answer and searches again.",
+    ],
+    ["Lane", "One straight row of the drive."],
+    [
+      "Local search",
+      "Improve an answer by trying small changes and keeping those that help.",
+    ],
+    [
+      "Mining",
+      "Solving every lawn with many settings and keeping the shortest valid tour.",
+    ],
+    [
+      "NP-hard",
+      "A class of problems for which no one knows a method that finds the best answer quickly as they grow.",
+    ],
+    [
+      "Or-opt",
+      "Move one piece (or two or three in a row) to a better place in the order.",
+    ],
+    [
+      "Pessimistic score",
+      "Our score measured against the floor instead of other teams' tours. The real score can only be higher.",
+    ],
+    [
+      "Points per CPU hour",
+      "Score gained divided by computer time used. How we chose what to run and when to stop.",
+    ],
+    [
+      "Polish",
+      "Re-solving small windows of a tour exactly with CP-SAT, an exact solver.",
+    ],
+    [
+      "Ruin and recreate",
+      "Tear out an area of the tour, rebuild it, keep the result if it's good enough.",
+    ],
+    ["Segment", "A piece of a lane that lies on grass, with the gaps cut out."],
+    [
+      "Slide",
+      "A corner move: pull a U-turn back from past the edge while every square stays mowed.",
+    ],
+    [
+      "Step",
+      "One move of the cutter by one square. Tour length is counted in steps.",
+    ],
+    [
+      "Temperature",
+      "How big a worsening the annealing search will accept. Our bug: it grew with the tour's size.",
+    ],
+    [
+      "Tour",
+      "A closed drive that mows every square of grass and returns to its start.",
+    ],
+    [
+      "TSP",
+      "The travelling salesman problem: the shortest round trip through a set of places.",
+    ],
+    ["2-opt", "Reverse a stretch of the order; it removes crossings."],
+    [
+      "Verifier",
+      "The organisers' program that checks a tour mows everything and measures its length.",
+    ],
+  ];
+  document.getElementById("glossary-list").innerHTML = GLOSSARY.map(
+    ([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`,
+  ).join("");
+
+  (function nav() {
+    const chapters = [...document.querySelectorAll("section.chapter")];
+    const rail = document.getElementById("rail"),
+      toc = document.getElementById("toc");
+    chapters.forEach((s, i) => {
+      const label = s.dataset.title;
+      rail.insertAdjacentHTML(
+        "beforeend",
+        `<li><a href="#${s.id}" data-id="${s.id}">${
+          i < chapters.length - 1 ? i + 1 + ". " : ""
+        }${label}</a></li>`,
+      );
+      toc.insertAdjacentHTML(
+        "beforeend",
+        `<li><a href="#${s.id}">${label}</a></li>`,
+      );
+    });
+    const links = rail.querySelectorAll("a");
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting)
+            links.forEach((a) =>
+              a.classList.toggle("on", a.dataset.id === e.target.id),
+            );
+        });
+      },
+      { rootMargin: "-30% 0px -60% 0px" },
+    );
+    chapters.forEach((s) => io.observe(s));
+  })();
+</script>

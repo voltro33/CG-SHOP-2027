@@ -19,7 +19,7 @@ struct Entry {
     about: &'static str,
 }
 
-const ENTRIES: [Entry; 8] = [
+const ENTRIES: [Entry; 9] = [
     Entry {
         name: "Dashboard",
         about: "the score, by k and by cutter family, and the gaps to the bounds",
@@ -47,6 +47,10 @@ const ENTRIES: [Entry; 8] = [
     Entry {
         name: "Submission",
         about: "pack and verify a zip; never uploads",
+    },
+    Entry {
+        name: "Story",
+        about: "the whole project, chapter by chapter, animated in the browser",
     },
     Entry {
         name: "Quit",
@@ -84,6 +88,7 @@ impl Menu {
             4 => Nav::Run(Task::OpenBests),
             5 => Nav::Push(Screen::Compare(Compare::new(ctx))),
             6 => Nav::Push(Screen::Submission(Submission::new(ctx))),
+            7 => Nav::Run(Task::OpenStory),
             QUIT => Nav::Quit,
             _ => Nav::Stay,
         }

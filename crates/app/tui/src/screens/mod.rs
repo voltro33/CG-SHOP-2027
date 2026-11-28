@@ -97,6 +97,8 @@ pub enum Task {
         a: PathBuf,
         b: PathBuf,
     },
+    /// Build the story page and open it in the browser.
+    OpenStory,
 }
 
 impl Task {
@@ -125,6 +127,7 @@ impl Task {
             Self::MergeExperiment(_) => "merging both arms…".to_owned(),
             Self::Pick { .. } => "…".to_owned(),
             Self::StartCompare { .. } => "starting the comparison…".to_owned(),
+            Self::OpenStory => "building the story page…".to_owned(),
         }
     }
 }

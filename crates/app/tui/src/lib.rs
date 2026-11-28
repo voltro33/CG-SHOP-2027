@@ -17,6 +17,7 @@ pub mod preview;
 pub mod recipes;
 pub mod runs;
 pub mod screens;
+pub mod story;
 pub mod summary;
 pub mod viewer;
 mod work;
