@@ -581,6 +581,20 @@
     fill: var(--fg);
     font-family: var(--body);
   }
+  #moves .stage svg {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  #moves .moves-say {
+    margin: 0;
+    min-height: 3em;
+    max-width: 700px;
+  }
+  #moves button:disabled {
+    opacity: 0.4;
+    cursor: default;
+  }
   .chart .muted {
     fill: var(--muted);
   }
@@ -705,6 +719,235 @@
     color: var(--muted);
     font-size: 0.85rem;
     max-width: 700px;
+  }
+  /* Code boxes: the file tree, grown chapter by chapter. New entries are
+     tinted and explained; older ones stay quiet until asked. */
+  .codebox .cb-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 6px 16px;
+  }
+  .codebox .cb-title {
+    font: 600 0.95rem var(--display);
+  }
+  .codebox .cb-count {
+    font: 0.8rem var(--mono);
+    color: var(--muted);
+  }
+  .codebox label {
+    font-size: 0.85rem;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tree,
+  .tree ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .tree ul {
+    margin-left: 10px;
+    padding-left: 14px;
+    border-left: 1px solid var(--rule);
+  }
+  .tree li {
+    padding: 2px 0;
+    min-width: 0;
+  }
+  .tree summary {
+    cursor: pointer;
+    list-style-position: outside;
+  }
+  .tree .name {
+    font: 0.86rem var(--mono);
+    overflow-wrap: anywhere;
+  }
+  .tree .dir > .name {
+    font-weight: 600;
+  }
+  .tree .size {
+    font: 0.75rem var(--mono);
+    color: var(--muted);
+    margin-left: 8px;
+    white-space: nowrap;
+  }
+  .tree .note {
+    display: none;
+    font-size: 0.86rem;
+    color: var(--muted);
+    margin: 1px 0 4px;
+    max-width: 640px;
+  }
+  .tree .today {
+    font: 0.75rem var(--mono);
+    color: var(--accent);
+    overflow-wrap: anywhere;
+  }
+  .tree .new > .row,
+  .tree .new > details > summary {
+    background: var(--accent-soft);
+    border-radius: 6px;
+    padding: 1px 6px;
+    margin-left: -6px;
+  }
+  .tree .new > .row .note,
+  .tree .new > details > summary .note,
+  .codebox.all-notes .tree .note {
+    display: block;
+  }
+  .tree .old > .row .name,
+  .tree .old > details > summary .name {
+    color: var(--muted);
+  }
+  .tree .badge {
+    font: 600 0.68rem var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--accent);
+    margin-left: 8px;
+  }
+  .ring-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 6px;
+    vertical-align: 0;
+    border: 2px solid var(--ink);
+  }
+  .ring-dot.domain {
+    background: var(--ink);
+  }
+  .ring-dot.plugins {
+    background: var(--surface);
+  }
+  .ring-dot.adapters {
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .ring-dot.app {
+    background: color-mix(in srgb, var(--ink) 25%, var(--surface));
+  }
+
+  /* Crate cards */
+  .crates {
+    display: grid;
+    gap: 10px;
+    margin-inline: 40px;
+  }
+  @media (max-width: 600px) {
+    .figure,
+    .crates {
+      margin-inline: 0;
+    }
+  }
+  .crate {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-radius: 10px;
+    padding: 10px 14px;
+  }
+  .crate summary {
+    cursor: pointer;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 4px 10px;
+  }
+  .crate summary b {
+    font: 600 0.95rem var(--mono);
+  }
+  .crate summary span {
+    font-size: 0.88rem;
+    color: var(--muted);
+  }
+  .crate dl {
+    display: grid;
+    gap: 8px;
+    margin: 10px 0 2px;
+  }
+  .crate dt {
+    font: 600 0.75rem var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+  }
+  .crate dd {
+    margin: 0;
+  }
+  .crate .mono {
+    font-size: 0.85rem;
+  }
+  .ringhead {
+    font: 600 0.8rem var(--mono);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+    margin-top: 8px;
+  }
+
+  /* Contracts and the run flow */
+  .contracts {
+    display: grid;
+    gap: 16px;
+  }
+  @media (min-width: 760px) {
+    .contracts {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .contracts h4,
+  .flow h4 {
+    font: 600 0.9rem var(--display);
+    margin: 0 0 6px;
+  }
+  .contracts ul {
+    margin: 0;
+    padding-left: 18px;
+    display: grid;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+  .contracts code,
+  .flow code {
+    font: 600 0.82rem var(--mono);
+    color: var(--ink);
+  }
+  .flow ol {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+    display: grid;
+    gap: 8px;
+  }
+  .flow li {
+    counter-increment: step;
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr);
+    gap: 10px;
+    font-size: 0.92rem;
+  }
+  .flow li::before {
+    content: counter(step);
+    font: 600 0.8rem var(--mono);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    background: var(--accent-soft);
+    color: var(--accent);
+  }
+  .flow .where {
+    font: 0.78rem var(--mono);
+    color: var(--muted);
+    display: block;
+  }
+  .rings-table td:first-child {
+    white-space: nowrap;
   }
 </style>
 
@@ -906,6 +1149,14 @@
           floor.
         </p>
       </div>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="problem">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust, today</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
     </section>
 
     <!-- ============================================================ 2 -->
@@ -982,6 +1233,14 @@
           </div>
         </dl>
       </article>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="lanes">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust, today</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
     </section>
 
     <!-- ============================================================ 3 -->
@@ -1041,13 +1300,47 @@
           <strong>iterated local search</strong>.
         </p>
       </div>
-      <figure class="figure wide chart" id="chart-2opt">
+      <figure class="figure wide chart" id="moves">
+        <div class="tabs" role="group" aria-label="Move">
+          <button type="button" data-m="two" aria-pressed="true">2-opt</button>
+          <button type="button" data-m="or">Or-opt</button>
+          <button type="button" data-m="search">
+            Local search, start to finish
+          </button>
+        </div>
+        <div class="stage"></div>
+        <p class="moves-say" aria-live="polite"></p>
+        <div class="controls">
+          <button type="button" data-back>Back</button>
+          <button type="button" class="primary" data-next>Next</button>
+          <button type="button" data-play>Play all</button>
+          <button type="button" data-new hidden>New points</button>
+          <span class="caption" data-step></span>
+        </div>
         <figcaption>
-          <span class="illus">illustration</span> 2-opt: reversing the stretch
-          between the two crossing links removes the crossing and shortens the
-          route.
+          <span class="illus">illustration</span> Each dot stands for one
+          segment, and the row of letters underneath is the order they are
+          driven in. Red links are about to go; green links are new. In the real
+          search, reversing a stretch also drives each segment in it the other
+          way.
         </figcaption>
       </figure>
+      <div class="col">
+        <p>
+          <b>Is the kick simulated annealing?</b> No, they are two different
+          ideas, and both can show up in one search. The
+          <strong>kick</strong> is a <i>move</i>: a deliberate scramble that
+          local search would never pick by itself, followed by a fresh round of
+          2-opt and Or-opt. <strong>Simulated annealing</strong> is a
+          <i>rule for keeping</i> a result: if the order after the kick and the
+          new search is longer than before, plain iterated local search goes
+          back to the old order, while annealing sometimes keeps the longer one,
+          less and less often as the temperature falls. The order search can do
+          both (the <code>anneal</code> setting, tried in mining round 6, where
+          it rarely won), but by default it only kicks. Annealing does its real
+          work later, in ruin and recreate (chapter 11).
+        </p>
+      </div>
       <figure class="figure wide">
         <div
           class="player"
@@ -1139,6 +1432,14 @@
           </div>
         </dl>
       </article>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="segments">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust, today</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
     </section>
 
     <!-- ============================================================ 4 -->
@@ -1180,7 +1481,144 @@
           by the computer time it used. (A <span class="term">CPU hour</span> is
           one processor core busy for one hour; a 15-core night is about 115.)
         </p>
+        <p>
+          A <strong>setting</strong> is one way to build a tour plus a few
+          knobs. The ways: <code>lanes</code> (plain lanes),
+          <code>segments</code> (lanes that skip gaps, in a searched order),
+          <code>segments-mixed</code> (across in some tiles, up and down in
+          others) and <code>groups</code> (one tour per cutter straight from the
+          segments, chapter 5), each across (<code>-h</code>) or up and down
+          (<code>-v</code>). The knobs: <code>gap_factor</code>, how big a gap
+          must be before a lane skips it; <code>shift</code>, where the first
+          lane starts, as a fraction of a lane; <code>seed</code>, a different
+          random start for the order search; <code>kick_seconds</code>, how long
+          it keeps kicking (3 by default); <code>anneal</code>, simulated
+          annealing on the order; <code>bands</code>, the lawn cut into one band
+          per cutter first; and <code>hug</code>, lanes moved flush with the
+          edges. The settings came in rounds, each a new question:
+        </p>
       </div>
+      <figure class="figure wide">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Round</th>
+                <th>What it tries</th>
+                <th class="n">1 cutter</th>
+                <th class="n">2 or 3</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>0</td>
+                <td>
+                  <code>segments</code> across and up and down, nothing changed
+                </td>
+                <td class="n">2</td>
+                <td class="n">2</td>
+              </tr>
+              <tr>
+                <td>1</td>
+                <td>
+                  plain <code>lanes</code>; for several cutters, segments in
+                  bands across or up and down
+                </td>
+                <td class="n">2</td>
+                <td class="n">6</td>
+              </tr>
+              <tr>
+                <td>2</td>
+                <td>segments with <code>gap_factor</code> 0, 1, 4 and 8</td>
+                <td class="n">8</td>
+                <td class="n">8</td>
+              </tr>
+              <tr>
+                <td>3</td>
+                <td>segments with <code>shift</code> 0.25, 0.5 and 0.75</td>
+                <td class="n">6</td>
+                <td class="n">6</td>
+              </tr>
+              <tr>
+                <td>4</td>
+                <td>
+                  bands crossed with <code>gap_factor</code> 0 or 4 and
+                  <code>shift</code> 0 or 0.5
+                </td>
+                <td class="n">–</td>
+                <td class="n">16</td>
+              </tr>
+              <tr>
+                <td>5</td>
+                <td>
+                  segments with <code>seed</code> 1, 2 and 3, 30 seconds of
+                  kicks
+                </td>
+                <td class="n">6</td>
+                <td class="n">6</td>
+              </tr>
+              <tr>
+                <td>6</td>
+                <td>
+                  segments with <code>seed</code> 1 and 2, 30 seconds of kicks,
+                  and annealing
+                </td>
+                <td class="n">4</td>
+                <td class="n">4</td>
+              </tr>
+              <tr>
+                <td>7</td>
+                <td>
+                  <code>segments-mixed</code>, four tile variants, plus bands
+                  for several cutters
+                </td>
+                <td class="n">4</td>
+                <td class="n">6</td>
+              </tr>
+              <tr>
+                <td>8</td>
+                <td>
+                  <code>groups</code> with <code>gap_factor</code> 0 or 1 and
+                  <code>seed</code> 0 or 1
+                </td>
+                <td class="n">–</td>
+                <td class="n">8</td>
+              </tr>
+              <tr>
+                <td>9</td>
+                <td>
+                  more groups: <code>seed</code> 2 and 3,
+                  <code>shift</code> 0.25 and 0.5, <code>gap_factor</code> 0.5
+                </td>
+                <td class="n">–</td>
+                <td class="n">10</td>
+              </tr>
+              <tr>
+                <td>10</td>
+                <td>
+                  segments, or groups for several cutters, with
+                  <code>gap_factor</code> 0 and <code>hug</code> (added in Rust)
+                </td>
+                <td class="n">2</td>
+                <td class="n">2</td>
+              </tr>
+              <tr>
+                <td><strong>All</strong></td>
+                <td></td>
+                <td class="n"><strong>34</strong></td>
+                <td class="n"><strong>74</strong></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>
+          The settings per lawn, by round. Each one gets 2 minutes on a lawn (10
+          on lawns over a million cells). Every lawn finishes a round before the
+          next starts, biggest lawns first. Today <code>mow mine</code> runs
+          only the rounds that paid, 0, 1, 2, 8 and 10: 14 settings for one
+          cutter, 26 for several.
+        </figcaption>
+      </figure>
       <figure class="figure wide chart" id="chart-rounds">
         <figcaption>
           Points per CPU hour for each mining round, log scale. The first round
@@ -1231,6 +1669,14 @@
           </div>
         </dl>
       </article>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="mining">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust, today</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
     </section>
 
     <!-- ============================================================ 5 -->
@@ -1337,6 +1783,14 @@
           it wasn't worth more work.
         </p>
       </div>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="cutters">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust, today</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
     </section>
 
     <!-- ============================================================ 6 -->
@@ -1431,6 +1885,14 @@
           </div>
         </dl>
       </article>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="waste">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust, today</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
     </section>
 
     <!-- ============================================================ 7 -->
@@ -1663,6 +2125,14 @@
           the best had been used up.
         </p>
       </div>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="wall">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust, today</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
     </section>
 
     <!-- ============================================================ 8 -->
@@ -1975,6 +2445,248 @@
         </dl>
       </article>
       <div class="col">
+        <h3>From one folder to four rings</h3>
+        <p>
+          The Python solver had grown the way most research code grows: one
+          folder, <span class="js-pyfiles"></span> modules, each importing
+          whichever others it needed, 61 links in all. Nothing was wrong with
+          any one file, but every new idea touched several of them, and testing
+          one piece meant running the others. The boxes in chapters 1 to 7 show
+          where each of those ideas lives in Rust today, with the Python file it
+          came from in the notes.
+        </p>
+        <p>
+          In Rust the same pieces were sorted into rings. Each piece is a
+          <span class="term">crate</span>, Rust's word for a package that is
+          compiled and tested on its own. One rule holds them in place:
+          <strong
+            >a crate may only use crates in its own ring or further in</strong
+          >. The compiler enforces it, because a crate can only use what its
+          manifest lists.
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div class="table-wrap">
+          <table class="rings-table" id="rings-table"></table>
+        </div>
+        <figcaption>
+          The four rings as they stand today, with what each crate is allowed to
+          use. Read down the last column: every arrow points inward. The plugins
+          for corner moves and ruin and recreate came a day later, in the next
+          two chapters.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <h3>The contracts at the core</h3>
+        <p>
+          If the core may not know about files or Python, how does anything
+          reach it? Through <span class="term">contracts</span> (in Rust,
+          traits): the core says what a step must do, and anything that does it
+          can plug in. There are two kinds. <strong>Steps</strong> are the parts
+          of building a tour; each plugin implements one or more.
+          <strong>Ports</strong> are the doors to the outside world; each
+          adapter implements one.
+        </p>
+      </div>
+      <figure class="figure wide contracts">
+        <div>
+          <h4>Steps, in core/plugin.rs</h4>
+          <ul>
+            <li>
+              <code>Decomposer</code>: cut the lawn into segments.
+              <i>Plain lanes, lane segments, mixed, hugged.</i>
+            </li>
+            <li>
+              <code>Orderer</code>: put the segments in a short order.
+              <i>Snake, nearest neighbour, iterated local search.</i>
+            </li>
+            <li><code>Splitter</code>: cut one walk into k pieces.</li>
+            <li>
+              <code>Assigner</code>: k tours straight from the segments
+              (groups).
+            </li>
+            <li><code>Partitioner</code>: a band of the lawn per cutter.</li>
+            <li>
+              <code>Repairer</code>: make a tour mow everything it missed.
+            </li>
+            <li>
+              <code>Improver</code>: shorten a tour without un-mowing anything.
+            </li>
+          </ul>
+        </div>
+        <div>
+          <h4>Ports, in core/port.rs, cp.rs and observe.rs</h4>
+          <ul>
+            <li>
+              <code>InstanceSource</code>: where lawns come from.
+              <i>A folder of JSON files.</i>
+            </li>
+            <li>
+              <code>Verifier</code>: is this tour valid?
+              <i>The organisers' Python checker; a stand-in in tests.</i>
+            </li>
+            <li>
+              <code>SolutionStore</code>: keep a tour if it is a new best.
+              <i>The best/ and candidates/ folders.</i>
+            </li>
+            <li>
+              <code>CpSolver</code>: solve an exact model.
+              <i>Google's CP-SAT, in Python.</i>
+            </li>
+            <li>
+              <code>Observer</code>: watch a run without changing it.
+              <i>The picture drawer, or nothing.</i>
+            </li>
+          </ul>
+        </div>
+      </figure>
+      <div class="col">
+        <p>
+          This is what made the following weeks fast. Corner moves and ruin and
+          recreate were new plugins, so nothing else had to change. And the
+          pipeline's tests run every path with stand-in plugins on tiny
+          rectangles in a fraction of a second, because the pipeline only ever
+          sees the contracts.
+        </p>
+        <h3>One run, from command to saved tour</h3>
+        <p>
+          Here is everything that happens when we ask for one tour of one lawn
+          with one setting, and which ring does each part. The dot is the ring's
+          colour from the drawing above.
+        </p>
+      </div>
+      <figure class="figure wide flow">
+        <h4><code>mow solve lawn.instance.json segments-h --verify</code></h4>
+        <ol>
+          <li>
+            <span
+              ><span class="ring-dot app"></span>The command reads the setting's
+              name. The <b>registry</b> turns <code>segments-h</code> into
+              concrete plugins: lane segments, iterated local search, split
+              walk, detours, corner cut.<span class="where"
+                >app/cli: main.rs, solve_cmd.rs, registry.rs</span
+              ></span
+            >
+          </li>
+          <li>
+            <span
+              ><span class="ring-dot adapters"></span>The lawn file is read and
+              its polygon turned into cells, exactly as the organisers' code
+              does it.<span class="where"
+                >adapters/io: instance.rs, raster.rs</span
+              ></span
+            >
+          </li>
+          <li>
+            <span
+              ><span class="ring-dot app"></span>The <b>pipeline</b> starts.
+              From here on it only sees contracts; it never learns which plugins
+              it was given.<span class="where"
+                >app/pipeline: solve.rs, strategy.rs</span
+              ></span
+            >
+          </li>
+          <li>
+            <span
+              ><span class="ring-dot plugins"></span><code>Decomposer</code>:
+              the lawn becomes lane segments.<span class="where"
+                >plugins/decompose: segments.rs</span
+              ></span
+            >
+          </li>
+          <li>
+            <span
+              ><span class="ring-dot plugins"></span><code>Orderer</code>: the
+              segments get an order and become one open walk.<span class="where"
+                >plugins/order: search.rs</span
+              ></span
+            >
+          </li>
+          <li>
+            <span
+              ><span class="ring-dot plugins"></span><code>Repairer</code>, then
+              <code>Improver</code>: detours to anything missed, then corners
+              cut while every cell stays mowed.<span class="where"
+                >plugins/improve: repair.rs, prune.rs, both counting with
+                domain/coverage</span
+              ></span
+            >
+          </li>
+          <li>
+            <span
+              ><span class="ring-dot plugins"></span><code>Splitter</code>: the
+              walk is cut into k pieces, each closed into a tour and improved
+              until the time is up.<span class="where"
+                >plugins/assign: split.rs</span
+              ></span
+            >
+          </li>
+          <li>
+            <span
+              ><span class="ring-dot domain"></span>A fast coverage check, the
+              same rule the verifier uses, catches a bug before Python is even
+              asked.<span class="where">domain/coverage: full.rs</span></span
+            >
+          </li>
+          <li>
+            <span
+              ><span class="ring-dot adapters"></span><code>Verifier</code>: the
+              organisers' checker, running in Python, gives the verdict.<span
+                class="where"
+                >adapters/verify: verifier.rs, with tools/verify/verify.py</span
+              ></span
+            >
+          </li>
+          <li>
+            <span
+              ><span class="ring-dot adapters"></span
+              ><code>SolutionStore</code>: a new best replaces the old one,
+              written whole or not at all.<span class="where"
+                >adapters/store: dir_store.rs, atomic.rs</span
+              ></span
+            >
+          </li>
+        </ol>
+      </figure>
+      <div class="col">
+        <p>
+          Mining is this run thousands of times on 15 threads. The searches of
+          the next chapters replace steps 3 to 7: they start from the stored
+          best instead of from nothing, and use the same doors at the end.
+        </p>
+        <h3>How we knew the port was right</h3>
+        <p>
+          Before retiring the Python solver we ran it one last time on purpose:
+          small scripts (<span class="mono">tools/golden/</span>) fed it chosen
+          inputs and saved exactly what it produced. Each Rust crate's tests
+          load those saved answers and must match them, square for square and
+          step for step. Only then was a piece timed; that is where the table
+          above comes from.
+        </p>
+        <h3>The code after the port</h3>
+        <p>
+          Here is the Rust code at the end of the port, ring by ring. Every
+          crate is folded: open one to see its main files. Below the tree, each
+          crate in a few sentences, what it does and how.
+        </p>
+      </div>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="rust">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust, after the port</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
+      <div class="col">
+        <h3>Inside each crate</h3>
+        <p>
+          Open any crate for what it does, how it does it, and what it is
+          allowed to use.
+        </p>
+      </div>
+      <div class="wide crates" data-crates="rust"></div>
+      <div class="col">
         <p>
           The next day we tested six ideas at once, each in its own copy of the
           code, each with the same gate: better than the stored best on at least
@@ -2134,6 +2846,15 @@
           </div>
         </dl>
       </article>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="turns">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
+      <div class="wide crates" data-crates="turns"></div>
     </section>
 
     <!-- ============================================================ 11 -->
@@ -2331,6 +3052,15 @@
           That lets it make changes no single small move can reach.
         </p>
       </div>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="ruin">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
+      <div class="wide crates" data-crates="ruin"></div>
     </section>
 
     <!-- ============================================================ 12 -->
@@ -2567,6 +3297,15 @@
           for any two sets of tours.
         </p>
       </div>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="tuning">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
+      <div class="wide crates" data-crates="tuning"></div>
     </section>
 
     <!-- ============================================================ 13 -->
@@ -2607,6 +3346,14 @@
           points, at 0.61 points per CPU hour.
         </p>
       </div>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="stop">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
     </section>
 
     <!-- ============================================================ 14 -->
@@ -2650,6 +3397,14 @@
           already found.
         </p>
       </div>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="all">
+        <div class="cb-head">
+          <span class="cb-title">The whole codebase</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
     </section>
 
     <!-- ============================================================ glossary -->
@@ -3684,56 +4439,478 @@
     onRedraw(render);
   })();
 
-  (function twoOpt() {
-    const host = document.getElementById("chart-2opt");
-    const pts = [
-      [60, 60],
-      [200, 40],
-      [330, 70],
-      [330, 170],
-      [200, 190],
-      [60, 160],
-    ];
-    const before = [0, 1, 3, 2, 4, 5],
-      after = [0, 1, 2, 3, 4, 5];
-    const len = (o) =>
-      o.reduce((a, v, i) => {
-        const p = pts[v],
-          q = pts[o[(i + 1) % o.length]];
-        return a + Math.hypot(p[0] - q[0], p[1] - q[1]);
-      }, 0);
-    const render = () => {
-      host.querySelector("svg")?.remove();
-      const svg = svgEl(760, 250);
-      [
-        [before, 0, "before: the links cross"],
-        [after, 380, "after reversing one stretch"],
-      ].forEach(([o, dx, label]) => {
-        const d =
-          o
-            .map((v, i) => (i ? "L" : "M") + (pts[v][0] + dx) + " " + pts[v][1])
-            .join(" ") + " Z";
-        put(svg, "path", {
-          d,
-          fill: "none",
-          stroke: dx ? P.accent : P.ink2,
-          "stroke-width": 3,
-          "stroke-linejoin": "round",
-        });
-        pts.forEach(([x, y]) =>
-          put(svg, "circle", { cx: x + dx, cy: y, r: 7, fill: P.ink }),
+  // ------------------------------------------------- 2-opt and or-opt, step by step
+  // A scenario is a list of frames. A frame is an order of lettered points,
+  // maybe with some points lifted out (float) or picked out (mark). Links the
+  // next frame drops are drawn red; links new since the last frame green.
+
+  (function moves() {
+    const host = document.getElementById("moves");
+    const stage = host.querySelector(".stage");
+    const say = host.querySelector(".moves-say");
+    const stepOut = host.querySelector("[data-step]");
+    const backBtn = host.querySelector("[data-back]");
+    const nextBtn = host.querySelector("[data-next]");
+    const playBtn = host.querySelector("[data-play]");
+    const newBtn = host.querySelector("[data-new]");
+
+    const W = 760,
+      H = 320,
+      OX = 150,
+      OY = 34,
+      STRIP_Y = 290,
+      PITCH = 44;
+    const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const TWEEN_MS = still ? 0 : 750,
+      DWELL_MS = 2200;
+
+    const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]);
+    const keyOf = (a, b) => (a < b ? a + b : b + a);
+    const visited = (f) => f.order.filter((v) => !(f.float || "").includes(v));
+    const links = (f) => {
+      const o = visited(f);
+      return o.map((v, i) => [v, o[(i + 1) % o.length]]);
+    };
+    const keys = (f) => new Set(links(f).map(([a, b]) => keyOf(a, b)));
+    const length = (pts, f) =>
+      links(f).reduce((s, [a, b]) => s + dist(pts[a], pts[b]), 0);
+    const frame = (order, rest = {}) => ({ ...rest, order: [...order] });
+
+    const TWO = {
+      pts: {
+        A: [40, 70],
+        B: [160, 30],
+        C: [290, 40],
+        D: [420, 110],
+        E: [300, 200],
+        F: [160, 210],
+        G: [40, 170],
+      },
+      frames: [
+        frame("ABEDCFG", {
+          warn: ["BE", "CF"],
+          say: "The order is A B E D C F G. The links B→E and C→F cross, so the route goes over itself.",
+        }),
+        frame("ABEDCFG", {
+          mark: "EDC",
+          say: "Take the stretch between the two crossing links: E D C. Reversing it replaces only the two links at its ends (red). The links inside stay, driven the other way.",
+        }),
+        frame("ABCDEFG", {
+          mark: "CDE",
+          say: "Reversed: A B C D E F G. B→E and C→F are gone, B→C and E→F (green) are new, and the route no longer crosses itself.",
+        }),
+        frame("ABCDEFG", {
+          say: "2-opt tries this for pairs of links and keeps any reversal that makes the route shorter. Undoing a crossing always does.",
+        }),
+      ],
+    };
+
+    const OR = {
+      pts: {
+        A: [40, 80],
+        B: [160, 30],
+        C: [300, 30],
+        D: [420, 100],
+        E: [330, 200],
+        F: [200, 214],
+        P: [128, 206],
+        G: [50, 186],
+      },
+      frames: [
+        frame("ABPCDEFG", {
+          mark: "P",
+          say: "P lies down by F and G, but the order visits it between B and C: two long links (red) just to reach it.",
+        }),
+        frame("ABPCDEFG", {
+          float: "P",
+          say: "Lift P out of the order. B now goes straight to C.",
+        }),
+        frame("ABCDEFPG", {
+          float: "P",
+          say: "Try every gap in the order and find where P is cheapest to add back: between F and G, right next to where it lies.",
+        }),
+        frame("ABCDEFPG", {
+          say: "Drop it in: F→P→G. Or-opt does the same with runs of two or three neighbours in the order, which may also go back in reversed.",
+        }),
+      ],
+    };
+
+    // ----- a real descent on random points: best 2-opt, else best or-opt
+
+    function seeded(seed) {
+      return () => {
+        seed = (seed + 0x6d2b79f5) | 0;
+        let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+        t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+        return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      };
+    }
+
+    function randomPoints(rand, n) {
+      const pts = {};
+      for (const name of "ABCDEFGHIJKL".slice(0, n)) {
+        for (let tries = 0; tries < 400 && !pts[name]; tries++) {
+          const p = [20 + rand() * 440, 20 + rand() * 190];
+          if (Object.values(pts).every((q) => dist(p, q) > 52)) pts[name] = p;
+        }
+        pts[name] ??= [20 + rand() * 440, 20 + rand() * 190];
+      }
+      return pts;
+    }
+
+    function shuffled(rand, list) {
+      const out = [...list];
+      for (let i = out.length - 1; i > 0; i--) {
+        const j = Math.floor(rand() * (i + 1));
+        [out[i], out[j]] = [out[j], out[i]];
+      }
+      return out;
+    }
+
+    const cost = (pts, order) => length(pts, { order });
+
+    function bestTwoOpt(pts, order) {
+      let best = null;
+      for (let i = 0; i < order.length - 1; i++)
+        for (let j = i + 2; j < order.length; j++) {
+          const next = [
+            ...order.slice(0, i + 1),
+            ...order.slice(i + 1, j + 1).reverse(),
+            ...order.slice(j + 1),
+          ];
+          const gain = cost(pts, order) - cost(pts, next);
+          if (gain > 0.5 && (!best || gain > best.gain))
+            best = {
+              next,
+              gain,
+              moved: order.slice(i + 1, j + 1),
+              kind: "2-opt",
+            };
+        }
+      return best;
+    }
+
+    function bestOrOpt(pts, order) {
+      let best = null;
+      for (let run = 1; run <= 3; run++)
+        for (let i = 0; i + run <= order.length; i++) {
+          const piece = order.slice(i, i + run);
+          const rest = [...order.slice(0, i), ...order.slice(i + run)];
+          for (let at = 1; at <= rest.length; at++) {
+            const next = [...rest.slice(0, at), ...piece, ...rest.slice(at)];
+            const gain = cost(pts, order) - cost(pts, next);
+            if (gain > 0.5 && (!best || gain > best.gain))
+              best = { next, gain, moved: piece, kind: "Or-opt" };
+          }
+        }
+      return best;
+    }
+
+    function descent(seed) {
+      const rand = seeded(seed);
+      const pts = randomPoints(rand, 10);
+      let order = shuffled(rand, Object.keys(pts));
+      const frames = [
+        frame(order, {
+          say: `A random order of 10 segments, length ${Math.round(
+            cost(pts, order),
+          )}. Each step makes the best 2-opt move, or the best Or-opt move when no 2-opt move helps.`,
+        }),
+      ];
+      for (let n = 1; n <= 30; n++) {
+        const move = bestTwoOpt(pts, order) || bestOrOpt(pts, order);
+        if (!move) break;
+        const what =
+          move.kind === "2-opt"
+            ? `reverse the stretch ${move.moved.join(" ")}`
+            : `move ${move.moved.join(" ")} to a cheaper place`;
+        frames.push(
+          frame(order, {
+            mark: move.moved.join(""),
+            say: `Move ${n}, ${move.kind}: ${what}. The red links go.`,
+          }),
         );
+        order = move.next;
+        frames.push(
+          frame(order, {
+            mark: move.moved.join(""),
+            say: `Move ${n} done: ${Math.round(
+              move.gain,
+            )} shorter, now ${Math.round(
+              cost(pts, order),
+            )}. The green links are new.`,
+          }),
+        );
+      }
+      frames.push(
+        frame(order, {
+          say: `No 2-opt or Or-opt move shortens it any more: a local optimum at ${Math.round(
+            cost(pts, order),
+          )}. A better order may still exist, but no single small change reaches it. This is where the real search kicks.`,
+        }),
+      );
+      return { pts, frames };
+    }
+
+    // ----- drawing
+
+    let scenario = TWO,
+      seed = 7,
+      at = 0,
+      from = 0,
+      p = 1,
+      timer = null;
+
+    const isIn = (f, field, v) => (f[field] || "").includes(v);
+
+    function warned(i) {
+      const f = scenario.frames[i],
+        next = scenario.frames[i + 1];
+      const out = new Set((f.warn || []).map((k) => keyOf(k[0], k[1])));
+      if (next) {
+        const kept = keys(next);
+        for (const k of keys(f)) if (!kept.has(k)) out.add(k);
+      }
+      return out;
+    }
+
+    function stripX(f, v) {
+      const n = f.order.length;
+      return W / 2 - ((n - 1) * PITCH) / 2 + f.order.indexOf(v) * PITCH;
+    }
+
+    function drawLinks(svg, XY, a, b) {
+      const ease = smooth(p);
+      const ka = keys(a),
+        kb = keys(b),
+        warn = warned(at);
+      const prev = scenario.frames[at - 1];
+      const kprev = prev ? keys(prev) : kb;
+      const line = (u, v, attrs) => {
+        const [x1, y1] = XY(u),
+          [x2, y2] = XY(v);
+        return put(svg, "line", {
+          x1,
+          y1,
+          x2,
+          y2,
+          "stroke-width": 3.5,
+          "stroke-linecap": "round",
+          ...attrs,
+        });
+      };
+      for (const [u, v] of links(a))
+        if (!kb.has(keyOf(u, v)))
+          line(u, v, {
+            stroke: P.missed,
+            "stroke-dasharray": "7 6",
+            opacity: 1 - ease,
+          });
+      for (const [u, v] of links(b)) {
+        const k = keyOf(u, v);
+        const arriving = !ka.has(k);
+        const colour =
+          warn.has(k) && !arriving
+            ? P.missed
+            : !kprev.has(k)
+            ? P.accent
+            : P.muted;
+        const el = line(u, v, { stroke: colour });
+        if (arriving) {
+          el.setAttribute("pathLength", "1");
+          el.setAttribute("stroke-dasharray", "1 1");
+          el.setAttribute("stroke-dashoffset", String(1 - ease));
+        }
+      }
+    }
+
+    function drawPoints(svg, XY, b) {
+      for (const v of Object.keys(scenario.pts)) {
+        const [x, y] = XY(v);
+        const floating = isIn(b, "float", v);
+        const picked = floating || isIn(b, "mark", v);
+        if (floating)
+          put(svg, "circle", {
+            cx: x,
+            cy: y,
+            r: 17,
+            fill: "none",
+            stroke: P.accent,
+            "stroke-width": 2,
+            "stroke-dasharray": "4 4",
+          });
+        put(svg, "circle", {
+          cx: x,
+          cy: y,
+          r: 12,
+          fill: picked ? P.accent : P.ink,
+        });
         put(
           svg,
           "text",
-          { x: dx + 195, y: 232, "text-anchor": "middle", "font-size": 14 },
-          `${label}: ${Math.round(len(o))}`,
+          {
+            x,
+            y: y + 4.5,
+            "text-anchor": "middle",
+            "font-size": 13,
+            "font-weight": 700,
+            fill: P.surface,
+          },
+          v,
         );
-      });
-      host.insertBefore(svg, host.firstChild);
-    };
-    render();
-    onRedraw(render);
+      }
+    }
+
+    function drawStrip(svg, a, b) {
+      const ease = smooth(p);
+      put(
+        svg,
+        "text",
+        { x: 8, y: STRIP_Y + 5, "font-size": 13, class: "muted" },
+        "order",
+      );
+      for (const v of b.order) {
+        const x0 = a.order.includes(v) ? stripX(a, v) : stripX(b, v);
+        const x = x0 + (stripX(b, v) - x0) * ease;
+        const lift = (f) => (isIn(f, "float", v) ? -26 : 0);
+        const y = STRIP_Y + lift(a) + (lift(b) - lift(a)) * ease;
+        const picked = isIn(b, "float", v) || isIn(b, "mark", v);
+        put(svg, "rect", {
+          x: x - 16,
+          y: y - 14,
+          width: 32,
+          height: 28,
+          rx: 6,
+          fill: picked ? P.accent : P.surface,
+          stroke: picked ? P.accent : P.rule,
+          "stroke-width": 1.5,
+        });
+        put(
+          svg,
+          "text",
+          {
+            x,
+            y: y + 5,
+            "text-anchor": "middle",
+            "font-size": 14,
+            "font-weight": 700,
+            fill: picked ? P.surface : P.fg,
+          },
+          v,
+        );
+      }
+    }
+
+    function drawLength(svg, a, b) {
+      const { pts, frames } = scenario;
+      // a lifted point still counts where the order holds it, so the length
+      // only drops once a move is complete
+      const la = cost(pts, a.order),
+        lb = cost(pts, b.order),
+        l0 = cost(pts, frames[0].order);
+      const now = la + (lb - la) * smooth(p);
+      const change = Math.round(now - l0);
+      const sign = change > 0 ? "+" : "−";
+      put(
+        svg,
+        "text",
+        {
+          x: 8,
+          y: 22,
+          "font-size": 15,
+          "font-weight": 600,
+          "font-family": "JetBrains Mono, monospace",
+        },
+        `length ${Math.round(now)}` +
+          (change ? ` (${sign}${Math.abs(change)})` : ""),
+      );
+    }
+
+    const smooth = (t) => (t < 0.5 ? 2 * t * t : 1 - (-2 * t + 2) ** 2 / 2);
+
+    function draw() {
+      stage.querySelector("svg")?.remove();
+      const svg = svgEl(W, H);
+      const { pts, frames } = scenario;
+      const a = frames[from],
+        b = frames[at];
+      const XY = (v) => [pts[v][0] + OX, pts[v][1] + OY];
+
+      drawLinks(svg, XY, a, b);
+      drawPoints(svg, XY, b);
+      drawStrip(svg, a, b);
+      drawLength(svg, a, b);
+
+      stage.appendChild(svg);
+      say.textContent = b.say;
+      stepOut.textContent = `step ${at + 1} of ${frames.length}`;
+      backBtn.disabled = at === 0;
+      nextBtn.disabled = at === frames.length - 1;
+    }
+
+    function go(i) {
+      from = at;
+      at = Math.max(0, Math.min(scenario.frames.length - 1, i));
+      if (TWEEN_MS === 0 || from === at) {
+        p = 1;
+        draw();
+        return;
+      }
+      const t0 = performance.now();
+      const tick = (now) => {
+        p = Math.min(1, (now - t0) / TWEEN_MS);
+        draw();
+        if (p < 1) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    }
+
+    function stopPlay() {
+      clearTimeout(timer);
+      timer = null;
+      playBtn.textContent = "Play all";
+    }
+
+    function play() {
+      if (timer) return stopPlay();
+      if (at === scenario.frames.length - 1) {
+        from = at = 0;
+        p = 1;
+        draw();
+      }
+      playBtn.textContent = "Pause";
+      const advance = () => {
+        if (at >= scenario.frames.length - 1) return stopPlay();
+        go(at + 1);
+        timer = setTimeout(advance, DWELL_MS);
+      };
+      timer = setTimeout(advance, 600);
+    }
+
+    function choose(m) {
+      stopPlay();
+      for (const b of host.querySelectorAll("[data-m]"))
+        b.setAttribute("aria-pressed", String(b.dataset.m === m));
+      scenario = m === "two" ? TWO : m === "or" ? OR : descent(seed);
+      newBtn.hidden = m !== "search";
+      from = at = 0;
+      p = 1;
+      draw();
+    }
+
+    host
+      .querySelectorAll("[data-m]")
+      .forEach((b) => b.addEventListener("click", () => choose(b.dataset.m)));
+    backBtn.addEventListener("click", () => (stopPlay(), go(at - 1)));
+    nextBtn.addEventListener("click", () => (stopPlay(), go(at + 1)));
+    playBtn.addEventListener("click", play);
+    newBtn.addEventListener("click", () => {
+      seed += 1;
+      choose("search");
+    });
+
+    draw();
+    onRedraw(draw);
   })();
 
   (function score() {
@@ -3838,7 +5015,290 @@
 
   // ------------------------------------------------------------------ glossary and navigation
 
+  // -------------------------------------------------------------- code tour
+  // The file tree grows chapter by chapter: each box shows what exists by its
+  // chapter, tints what is new there and explains it. Data: code.json,
+  // checked against the repository by build.py.
+
+  (function codeTour() {
+    const C = D.code;
+    const order = [...document.querySelectorAll("section.chapter")].map(
+      (s) => s.id,
+    );
+    const at = (ch) => (ch === "all" ? Infinity : order.indexOf(ch));
+    const RINGS = ["domain", "plugins", "adapters", "app"];
+    const RING_NAME = {
+      domain: "domain: the words of the problem",
+      plugins: "plugins: the steps and the searches",
+      adapters: "adapters: doors to the outside world",
+      app: "app: what we run",
+    };
+    const fmt = (n) => n.toLocaleString("en-US");
+    const esc = (t) =>
+      String(t)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;");
+    const crateName = (path) => path.split("/").pop();
+    const firstSentence = (t) => t.split(/(?<=\.)\s/)[0];
+    const crateByName = Object.fromEntries(
+      C.crates.map((c) => ["mow-" + crateName(c.path), c]),
+    );
+
+    document
+      .querySelectorAll(".js-pyfiles")
+      .forEach(
+        (el) =>
+          (el.textContent = C.python.filter(
+            (e) => !e.path.endsWith("__init__.py"),
+          ).length),
+      );
+
+    // Every box shows the Rust code as it is today. An entry's `first` is the
+    // chapter its idea first appears in: for a Rust file that holds what a
+    // Python module did, that module's chapter; otherwise the entry's own.
+    const firstOf = (path, ch) =>
+      Math.min(
+        at(ch),
+        ...C.python
+          .filter((p) => p.today === path || p.today.startsWith(path + "/"))
+          .map((p) => at(p.ch)),
+      );
+    const wasOf = Object.fromEntries(C.python.map((p) => [p.today, p.path]));
+    const known = new Set(C.rust.map((e) => e.path));
+    const ENTRIES = [
+      ...C.crates.map((c) => ({ ...c, first: firstOf(c.path, c.ch) })),
+      ...C.rust.map((e) => ({
+        ...e,
+        first: firstOf(e.path, e.ch),
+        was: wasOf[e.path],
+      })),
+      ...C.python
+        .filter((p) => !known.has(p.today))
+        .map((p) => ({
+          path: p.today,
+          ch: p.ch,
+          first: at(p.ch),
+          note: p.note,
+          was: p.path,
+          ...p.today_size,
+        })),
+    ];
+
+    function grow(entries) {
+      const root = { kids: new Map() };
+      for (const e of entries) {
+        const parts = e.path
+          .replace("/src/", "/")
+          .replace(/\/src$/, "")
+          .split("/");
+        let node = root;
+        parts.forEach((p, i) => {
+          if (!node.kids) node.kids = new Map();
+          if (!node.kids.has(p)) node.kids.set(p, { name: p });
+          node = node.kids.get(p);
+        });
+        Object.assign(node, e);
+      }
+      return root;
+    }
+
+    function hasNew(node, cur) {
+      if (node.first === cur) return true;
+      return node.kids
+        ? [...node.kids.values()].some((k) => hasNew(k, cur))
+        : false;
+    }
+
+    function sorted(node) {
+      const kids = [...node.kids.values()];
+      const rank = (k) => {
+        const r = RINGS.indexOf(k.name);
+        return [k.kids ? 0 : 1, r < 0 ? 9 : r, k.name];
+      };
+      return kids.sort((a, b) => {
+        const [x, y] = [rank(a), rank(b)];
+        return x[0] - y[0] || x[1] - y[1] || x[2].localeCompare(y[2]);
+      });
+    }
+
+    function sizeText(n) {
+      if (n.files !== undefined && (n.kids || n.files > 1))
+        return `${n.files} files · ${fmt(n.lines)} lines`;
+      return n.lines !== undefined ? `${fmt(n.lines)} lines` : "";
+    }
+
+    function label(n, cur) {
+      const isNew = n.first === cur;
+      const dot = n.ring ? `<span class="ring-dot ${n.ring}"></span>` : "";
+      const name = n.kids || !n.name.includes(".") ? n.name + "/" : n.name;
+      const size = sizeText(n);
+      const ringNote =
+        RING_NAME[n.name] && n.first === undefined
+          ? RING_NAME[n.name].split(": ")[1]
+          : "";
+      const note = n.note || (n.what ? firstSentence(n.what) : "") || ringNote;
+      const today = n.was
+        ? `<span class="today">in Python: ${esc(n.was)}</span>`
+        : "";
+      return (
+        `${dot}<span class="name">${esc(name)}</span>` +
+        (size ? `<span class="size">${size}</span>` : "") +
+        (isNew ? `<span class="badge">new</span>` : "") +
+        (note || today
+          ? `<div class="note">${esc(note)}${
+              note && today ? " " : ""
+            }${today}</div>`
+          : "")
+      );
+    }
+
+    function render(node, cur, mode, depth) {
+      return sorted(node)
+        .map((n) => {
+          const isNew = n.first === cur;
+          const cls = isNew ? "new" : n.first !== undefined ? "old" : "";
+          if (!n.kids)
+            return `<li class="${cls}"><div class="row">${label(
+              n,
+              cur,
+            )}</div></li>`;
+          const isCrate = !!n.ring;
+          const frame = n.name === "crates" || RINGS.includes(n.name);
+          const open =
+            (frame && !isCrate) || (mode === "grow" && hasNew(n, cur));
+          return (
+            `<li class="dir ${cls}"><details${open ? " open" : ""}>` +
+            `<summary>${label(n, cur)}</summary>` +
+            `<ul>${render(n, cur, mode, depth + 1)}</ul></details></li>`
+          );
+        })
+        .join("");
+    }
+
+    for (const box of document.querySelectorAll(".codebox")) {
+      const ch = box.dataset.ch,
+        cur = at(ch);
+      const shown = ENTRIES.filter((e) => e.first <= cur);
+      const crates = shown.filter((e) => e.ring);
+      const mode = ch === "rust" || ch === "all" ? "fold" : "grow";
+      const tree = render(grow(shown), cur, mode, 0);
+      let count;
+      if (cur < at("rust")) {
+        const files = shown.filter((e) => !e.ring);
+        const fresh = files.filter((e) => e.first === cur).length;
+        const plural = crates.length === 1 ? "crate" : "crates";
+        count = `${files.length} files in ${crates.length} ${plural} so far · ${fresh} new here`;
+      } else {
+        const lines = crates.reduce((a, c) => a + c.lines, 0);
+        const nfiles = crates.reduce((a, c) => a + c.files, 0);
+        count = `${crates.length} crates · ${fmt(nfiles)} files · ${fmt(
+          lines,
+        )} lines`;
+      }
+      box.querySelector(".tree").innerHTML = tree;
+      box.querySelector(".cb-count").textContent = count;
+      box
+        .querySelector(".cb-all")
+        .addEventListener("change", (e) =>
+          box.classList.toggle("all-notes", e.target.checked),
+        );
+    }
+
+    const usedBy = (c) =>
+      C.crates
+        .filter((o) => o.uses.includes("mow-" + crateName(c.path)))
+        .map((o) => crateName(o.path));
+
+    function card(c) {
+      const uses = c.uses.map((u) => u.replace(/^mow-/, ""));
+      const by = usedBy(c);
+      return (
+        `<details class="crate"><summary><span class="ring-dot ${c.ring}"></span>` +
+        `<b>${crateName(c.path)}</b><span>${esc(
+          firstSentence(c.what),
+        )}</span></summary>` +
+        `<dl><div><dt>Where</dt><dd class="mono">${esc(c.path)}/ · ${
+          c.files
+        } files · ${fmt(c.lines)} lines</dd></div>` +
+        `<div><dt>What it does</dt><dd>${esc(c.what)}</dd></div>` +
+        `<div><dt>How</dt><dd>${esc(c.how)}</dd></div>` +
+        `<div><dt>Uses</dt><dd>${
+          uses.length ? esc(uses.join(", ")) : "nothing: it is the centre"
+        }</dd></div>` +
+        `<div><dt>Used by</dt><dd>${
+          by.length ? esc(by.join(", ")) : "nothing: it is the outside"
+        }</dd></div></dl></details>`
+      );
+    }
+
+    for (const host of document.querySelectorAll("[data-crates]")) {
+      const ch = host.dataset.crates;
+      const mine = C.crates.filter((c) => c.ch === ch);
+      host.innerHTML = RINGS.map((r) => {
+        const group = mine.filter((c) => c.ring === r);
+        if (!group.length) return "";
+        const head =
+          ch === "rust" ? `<div class="ringhead">${RING_NAME[r]}</div>` : "";
+        return head + group.map(card).join("");
+      }).join("");
+    }
+
+    const table = document.getElementById("rings-table");
+    if (table) {
+      const rows = RINGS.flatMap((r) => {
+        const group = C.crates.filter((c) => c.ring === r);
+        return group.map(
+          (c, i) =>
+            `<tr>${
+              i === 0
+                ? `<td rowspan="${group.length}"><span class="ring-dot ${r}"></span>${r}</td>`
+                : ""
+            }` +
+            `<td class="mono">${crateName(c.path)}</td>` +
+            `<td>${esc(firstSentence(c.what))}</td>` +
+            `<td class="mono">${
+              c.uses.length
+                ? esc(c.uses.map((u) => u.replace(/^mow-/, "")).join(", "))
+                : "(nothing)"
+            }</td></tr>`,
+        );
+      });
+      table.innerHTML =
+        "<thead><tr><th>Ring</th><th>Crate</th><th>What it is</th><th>Uses</th></tr></thead>" +
+        `<tbody>${rows.join("")}</tbody>`;
+    }
+  })();
+
   const GLOSSARY = [
+    [
+      "Adapter",
+      "The code behind a port: the real thing that reads files, runs the Python verifier or keeps the bests. Swappable, for example for a stand-in in tests.",
+    ],
+    [
+      "Contract (trait)",
+      "What a piece must do, written in the core, without saying how. Any code that does it can plug in.",
+    ],
+    [
+      "Crate",
+      "Rust's word for a package: compiled and tested on its own, and only allowed to use the crates its manifest lists.",
+    ],
+    [
+      "Hexagonal (ports and adapters)",
+      "A layout where the core knows nothing about files, screens or other programs; everything outside reaches it through ports.",
+    ],
+    [
+      "Plugin",
+      "One way of doing one step, such as lane segments for cutting the lawn. Picked by name for each run.",
+    ],
+    [
+      "Port",
+      "A door from the core to the outside world, such as 'verify this tour'. The core names the door, an adapter stands behind it.",
+    ],
+    [
+      "Workspace",
+      "The set of all 18 crates, built and tested together with one command.",
+    ],
     [
       "A/B test",
       "Run the old and new version on the same lawns with the same computer time, and compare.",
@@ -3935,9 +5395,10 @@
       "The organisers' program that checks a tour mows everything and measures its length.",
     ],
   ];
-  document.getElementById("glossary-list").innerHTML = GLOSSARY.map(
-    ([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`,
-  ).join("");
+  document.getElementById("glossary-list").innerHTML = [...GLOSSARY]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`)
+    .join("");
 
   (function nav() {
     const chapters = [...document.querySelectorAll("section.chapter")];

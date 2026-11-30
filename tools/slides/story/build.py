@@ -14,6 +14,7 @@ their whole lawn, except the one rebuild meant to show a miss.
 """
 
 import json
+import re
 import sys
 from itertools import pairwise
 from pathlib import Path
@@ -308,6 +309,7 @@ def main(out, standalone=False):
         "ruin": ruin,
         "cover_points": [list(p) for p in cover_points],
         "operators": operators,
+        "code": code_tour(),
     }
 
     for name, t in tours.items():
@@ -323,7 +325,11 @@ def main(out, standalone=False):
     )
 
     page = (HERE / "template.html").read_text(encoding="utf-8")
-    page = page.replace("/*DATA*/null", json.dumps(data, separators=(",", ":")))
+    # the formatter may put a space after the marker, so match either way
+    payload = json.dumps(data, separators=(",", ":"))
+    page, found = re.subn(r"/\*DATA\*/\s*null", lambda _: payload, page)
+    if found != 1:
+        sys.exit(f"template.html must hold the data marker once, found {found}")
     if standalone:
         head = (
             '<!doctype html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n'
@@ -333,6 +339,66 @@ def main(out, standalone=False):
         page = head + page + "\n</body>\n</html>\n"
     Path(out).write_text(page, encoding="utf-8")
     print("wrote", out, len(page) // 1024, "KB")
+
+
+# ---------------------------------------------------------------- code tour
+
+ROOT = HERE.parents[2]
+SOURCE = (".rs", ".py")
+
+
+def source_files(path: Path) -> list[Path]:
+    """The source files at `path`: the file itself, or every one below it."""
+    if path.is_file():
+        return [path]
+    return sorted(
+        p for p in path.rglob("*") if p.suffix in SOURCE and "target" not in p.parts
+    )
+
+
+def size(rel: str) -> dict:
+    """Files and lines at a repository path; a missing path stops the build,
+    so the page never describes code that is gone."""
+    path = ROOT / rel
+    if not path.exists():
+        sys.exit(f"code.json names {rel}, which does not exist")
+    files = source_files(path)
+    lines = sum(len(f.read_text(encoding="utf-8").splitlines()) for f in files)
+    return {"files": len(files), "lines": lines}
+
+
+def code_tour() -> dict:
+    """The code boxes: code.json with every Rust path checked and measured."""
+    spec = json.loads((HERE / "code.json").read_text(encoding="utf-8"))
+
+    crates = []
+    for crate in spec["crates"]:
+        manifest = (ROOT / crate["path"] / "Cargo.toml").read_text(encoding="utf-8")
+        dependencies = manifest.split("[dependencies]")[1].split("\n[")[0]
+        uses = sorted(
+            {
+                re.match(r"mow-[a-z]+", line)[0]
+                for line in dependencies.splitlines()
+                if line.startswith("mow-")
+            }
+        )
+        crates.append({**crate, **size(crate["path"] + "/src"), "uses": uses})
+
+    rust = [{**entry, **size(entry["path"])} for entry in spec["rust"]]
+    # each Python module's Rust home today, measured, so chapters 1 to 7 can
+    # show the Rust files that hold the ideas they tell
+    python = [{**entry, "today_size": size(entry["today"])} for entry in spec["python"]]
+
+    every = [p for c in crates for p in source_files(ROOT / c["path"] / "src")]
+    totals = {
+        "crates": len(crates),
+        "files": len(every),
+        "lines": sum(len(p.read_text(encoding="utf-8").splitlines()) for p in every),
+        "python_files": len(spec["python"]),
+        "python_lines": sum(e["lines"] for e in spec["python"]),
+    }
+    print("code tour:", totals)
+    return {"python": python, "crates": crates, "rust": rust, "totals": totals}
 
 
 if __name__ == "__main__":
