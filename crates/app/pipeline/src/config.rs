@@ -7,7 +7,7 @@ use crate::number::format_g;
 
 /// The methods the Python pipeline knows (`CONSTRUCTORS` plus
 /// `GROUP_CONSTRUCTORS` in `construct/__init__.py`).
-pub const METHODS: [&str; 7] = [
+pub const METHODS: [&str; 9] = [
     "lanes-h",
     "lanes-v",
     "segments-h",
@@ -15,6 +15,8 @@ pub const METHODS: [&str; 7] = [
     "segments-mixed",
     "groups-h",
     "groups-v",
+    "stc",
+    "contour",
 ];
 
 /// Rebalancing rounds of a partitioned run, as `SolveConfig` defaults.

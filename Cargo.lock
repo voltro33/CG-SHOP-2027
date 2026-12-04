@@ -324,6 +324,7 @@ name = "mow-decompose"
 version = "0.1.0"
 dependencies = [
  "mow-core",
+ "rand",
 ]
 
 [[package]]

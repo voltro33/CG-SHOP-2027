@@ -7,9 +7,9 @@
 
 use mow_assign::{rebalanced, Bands, Groups, SplitWalk};
 use mow_core::{Assigner, Axis, Budget, Decomposer, Observer, Orderer, Problem, Route, Segment, SolveError};
-use mow_decompose::{LaneSegments, Lanes, MixedLanes};
+use mow_decompose::{ContourPeel, LaneSegments, Lanes, MixedLanes, SpanningTree};
 use mow_improve::{CornerCut, Detours};
-use mow_order::{IteratedLocalSearch, Snake};
+use mow_order::{Fixed, IteratedLocalSearch, Snake};
 use mow_pipeline::{auto_kick_seconds, Partition, Partitioning, Plugins, SolveConfig, Strategy};
 
 use crate::patterns::{self, PATTERN_PARAMS};
@@ -19,6 +19,7 @@ const ORDER_PARAMS: [&str; 4] = ["kick_seconds", "seed", "anneal", "time_limit"]
 
 const SEGMENT_PARAMS: [&str; 4] = ["max_gap", "offset", "gap_factor", "shift"];
 const MIXED_PARAMS: [&str; 5] = ["tile_lanes", "segment_cost", "gap_factor", "shift", "flip_rounds"];
+const STC_PARAMS: [&str; 2] = ["phases", "seed"];
 const GROUP_PARAMS: [&str; 5] = ["gap_factor", "shift", "kick_seconds", "seed", "time_limit"];
 
 type Factory = dyn Fn(usize) -> Box<dyn Orderer> + Send + Sync;
@@ -115,6 +116,7 @@ fn allowed_params(method: &str) -> Vec<&'static str> {
         "lanes-h" | "lanes-v" => Vec::new(),
         "segments-h" | "segments-v" => [&SEGMENT_PARAMS[..], &ORDER_PARAMS[..], &PATTERN_PARAMS[..]].concat(),
         "segments-mixed" => [&MIXED_PARAMS[..], &ORDER_PARAMS[..]].concat(),
+        "stc" | "contour" => STC_PARAMS.to_vec(),
         _ => [&GROUP_PARAMS[..], &PATTERN_PARAMS[..]].concat(),
     }
 }
@@ -139,7 +141,8 @@ fn decomposer(config: &SolveConfig) -> Result<Box<dyn Decomposer>, String> {
     let shift = config.param_or("shift", 0.0);
 
     // a lane pattern param on a lane method replaces its lane segments
-    if !config.method.starts_with("lanes-") && config.method != "segments-mixed" {
+    let own_walk = ["segments-mixed", "stc", "contour"].contains(&config.method.as_str());
+    if !config.method.starts_with("lanes-") && !own_walk {
         let gap_factor = if config.is_grouped() { 0.0 } else { 2.0 };
         if let Some(pattern) = patterns::decomposer(config, axis, gap_factor)? {
             return Ok(pattern);
@@ -156,6 +159,14 @@ fn decomposer(config: &SolveConfig) -> Result<Box<dyn Decomposer>, String> {
             shift,
         }),
         "segments-mixed" => Box::new(mixed(config)?),
+        "stc" => Box::new(spanning_tree(config)?),
+        "contour" => {
+            let stc = spanning_tree(config)?;
+            Box::new(ContourPeel {
+                phases: stc.phases,
+                seed: stc.seed,
+            })
+        }
         _ => Box::new(LaneSegments {
             gap_factor: config.param_or("gap_factor", 0.0),
             shift,
@@ -184,6 +195,21 @@ fn mixed(config: &SolveConfig) -> Result<MixedLanes, String> {
     })
 }
 
+fn spanning_tree(config: &SolveConfig) -> Result<SpanningTree, String> {
+    let phases = match whole(config, "phases")? {
+        None => SpanningTree::new().phases,
+        Some(value) => u32::try_from(value)
+            .ok()
+            .filter(|&p| p > 0)
+            .ok_or("phases must be at least 1")?,
+    };
+
+    Ok(SpanningTree {
+        phases,
+        seed: config.seed(),
+    })
+}
+
 /// An integer param; `2.0` reads as 2, `2.5` is refused.
 fn whole(config: &SolveConfig, name: &str) -> Result<Option<i32>, String> {
     let Some(value) = config.param(name) else {
@@ -203,6 +229,9 @@ fn whole(config: &SolveConfig, name: &str) -> Result<Option<i32>, String> {
 fn orderer(config: &SolveConfig, scale: f64) -> Box<Factory> {
     if config.method.starts_with("lanes-") {
         return Box::new(|_| Box::new(Snake));
+    }
+    if ["stc", "contour"].contains(&config.method.as_str()) {
+        return Box::new(|_| Box::new(Fixed));
     }
 
     let kick = config.param("kick_seconds");
