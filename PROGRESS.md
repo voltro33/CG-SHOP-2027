@@ -1141,3 +1141,76 @@ under 0.15%). The stuck large instances move again: `smo64863_1931k_2s3` 6.8%,
 `isoa22945_6183k_3l3` 4.6%, `iso252735_2982k_2l4` 4.0%, `octa20637_1732k_2l5`
 3.5%, `iso5009_524k_1d4` 3.4%, `iso2071_2273k_2l3` 1.2%, which no pass had
 moved. Eight large instances moved in neither arm. Output in `data/rust-cap/`.
+
+## 2026-11-28: wider turns windows, then lns on what they changed
+
+`mow turns --all` with windows 8, 10 and 14 (window 6 was already logged for all
+250), 14 threads: 59, 23 and 18 new bests in 3.5, 5.1 and 5.6 min, 141.183 ->
+141.255 (+0.072, about 0.05 points per cpu h). Then
+`mow lns --pass 9 --seconds 300 --temperature-cap 0.3` on the 59 instances turns
+changed: 8 new bests, -> 141.271 (+0.016, 0.003 points per cpu h). Output and
+the bests before in `data/rust-run9/`, zip
+`data/rust/submission-2026-11-28.zip`.
+
+## 2026-12-02: where the points are left
+
+Score 141.272 against the area bound, 154.6 against the hull bound. The 25 lawns
+furthest from the bound are sparse (fill under 0.35) with big cutters: 30% of
+their length is overshoot, against 9% elsewhere. Under 50k cells there are 93
+lawns with 37.7 hull points left, 16.7% of their length at inner lane ends.
+
+Ideas are now tested per category, not against one gate:
+`tools/bench/categories.py pick` sorts the lawns into nine categories (fill
+sparse / mid / dense by size small / medium / large) and draws a test set (34
+lawns) and a holdout (27); `categories.py report AFTER [BEFORE]` scores by
+category, k and cutter. An idea rolls out only where it won and the holdout
+agrees.
+
+## 2026-12-03: lns pass 10, and crossover
+
+`mow lns` pass 10 on all 250, 8 h: 67 new bests, 141.272 -> 141.465. Points per
+cpu hour by category: large lawns 0.0023-0.0033, small mid and small sparse
+0.0004. Output in `data/rust-pass10/`.
+
+**Crossover** (one window of a hybrid genetic search): `mow lns` takes a donor
+from `<out>/donors/<uid>.solution.json` and, inside the ruined window, sweeps
+the hole the way the donor swept it. 10 lawns, 300 s: with our best as the
+parent it tied the control; with our best as the donor it beat the control on 5,
+lost 1, but closed only 0.1-0.5% of a 2-5% gap. It works but needs diverse
+parents of about equal quality, which we do not have. Kept, off unless a donor
+is given.
+
+**Fresh starts, then 600 s lns**, on the category test set: greedy cover
+positions (66 small sparse and mid lawns) +0.2% to +5%, 8 wins; spanning tree
+coverage 3 / 34 wins, median +2.04%; lane direction per region 4 / 34, median
++1.30%. 12 tours merged: 141.587. Three lawns won by both starts: their bests
+were stuck, so a fresh start can move them.
+
+## 2026-12-04: spanning tree coverage and contour peeling in Rust, restart scans
+
+New constructions are Rust only. Both build one closed walk over blocks (the
+largest rectangle inside the cutter), splice separate pieces, drop stops that
+mow nothing on their own, and keep the walk's order with the `Fixed` orderer,
+which picks each run's direction by a dynamic program.
+
+- `stc`: around a random spanning tree of 2 x 2 block mega cells (Gabriel and
+  Rimon). On the 34 test lawns 1.6% shorter than the Python version, 0.01-2.4 s
+  each.
+- `contour`: rings peeled from the edge inwards, one depth pass, Moore tracing
+  per contour; blocks a trace skips on a staircase ride along as detours. Raw
+  tours 2.0-2.4x the best on the 10 worst-waste lawns, shorter than stc raw on 7
+  / 10, but after 600 s lns only level with it (1 / 10 new best).
+
+Overnight restart scans on the 216 lawns outside the test set, a fresh start
+then 600 s lns each:
+
+| start                     | wins / 216 | median vs best | where it wins                   |
+| ------------------------- | ---------- | -------------- | ------------------------------- |
+| lane direction per region | 11         | +1.31%         | spread; biggest on k = 3        |
+| spanning tree coverage    | 22         | +1.58%         | 11 sparse small, 16 k = 1, 11 X |
+
+28 lawns merged (with contour's one win): 141.587 -> **141.756**, all verified,
+about 0.0023 points per cpu h. On lawns over 900k cells 600 s of lns from any
+fresh start stays 1-10% behind the best; fresh starts pay on small and medium
+lawns. Next: three starts per lawn (stc seeds 1 and 2, contour) on the 112 lawns
+under 100k cells, in `data/rust-multi-scan/`.
