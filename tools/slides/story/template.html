@@ -949,6 +949,113 @@
   .rings-table td:first-child {
     white-space: nowrap;
   }
+
+  /* how it works panels */
+  .deep {
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    border-left: 4px solid var(--ink);
+    border-radius: 12px;
+    max-width: 760px;
+    min-width: 0;
+  }
+  .deep > summary {
+    cursor: pointer;
+    padding: 12px 18px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: baseline;
+  }
+  .deep > summary b {
+    font-family: var(--display);
+    font-weight: 600;
+  }
+  .deep-k {
+    font: 600 0.72rem var(--mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .deep-o {
+    font: 0.82rem var(--mono);
+    color: var(--muted);
+    margin-left: auto;
+  }
+  .deep-body {
+    padding: 4px 18px 16px;
+    display: grid;
+    gap: 12px;
+    border-top: 1px solid var(--rule);
+  }
+  .deep-body h4 {
+    margin: 6px 0 0;
+    font: 600 0.74rem var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+  .deep-facts {
+    margin: 0;
+    display: grid;
+  }
+  .deep-facts > div {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 2px 18px;
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--rule);
+  }
+  @media (min-width: 640px) {
+    .deep-facts > div {
+      grid-template-columns: 120px minmax(0, 1fr);
+    }
+  }
+  .deep-facts dt {
+    font: 600 0.74rem var(--mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 3px;
+  }
+  .deep-facts dd {
+    margin: 0;
+  }
+  .deep-steps {
+    margin: 0;
+    padding-left: 22px;
+    display: grid;
+    gap: 6px;
+  }
+  .deep-code {
+    margin: 0;
+    padding: 12px 14px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font: 0.82rem/1.5 var(--mono);
+    overflow-x: auto;
+  }
+  .deep-why {
+    margin: 0;
+    padding: 4px 0 4px 14px;
+    border-left: 3px solid var(--accent);
+  }
+  a.ref {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px dotted var(--ink);
+  }
+  .refs {
+    padding-left: 22px;
+    display: grid;
+    gap: 8px;
+    font-size: 0.92rem;
+  }
+  .refs li:target {
+    background: var(--accent-soft);
+    border-radius: 4px;
+  }
 </style>
 
 <div class="shell">
@@ -991,6 +1098,11 @@
       <summary>Contents</summary>
       <ol id="toc"></ol>
     </details>
+    <p class="deep-toggle">
+      <button type="button" id="deep-all">
+        Open every "How it works" panel
+      </button>
+    </p>
 
     <div class="col">
       <p class="aside">
@@ -1149,6 +1261,103 @@
           floor.
         </p>
       </div>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>The floor: the area bound</b><code class="deep-o">O(C) once</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                A counting lower bound: how many new squares one step can
+                possibly mow. For one cutter, also the extent bound: the drive
+                out to the lawn's far edges and back. The floor is the larger of
+                the two.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                The counting argument behind lower bounds for lawn mowing (<a
+                  class="ref"
+                  href="#ref-arkin2000"
+                  >Arkin, Fekete & Mitchell 2000</a
+                >). Why the problem is hard: TSP is NP-hard (<a
+                  class="ref"
+                  href="#ref-karp1972"
+                  >Karp 1972</a
+                >;
+                <a class="ref" href="#ref-garey1979">Garey & Johnson 1979</a>);
+                Hamilton paths are NP-complete even in grid graphs (<a
+                  class="ref"
+                  href="#ref-itai1982"
+                  >Itai, Papadimitriou & Szwarcfiter 1982</a
+                >), which is how mowing a lawn with holes is shown NP-hard (<a
+                  class="ref"
+                  href="#ref-arkin2000"
+                  >Arkin, Fekete & Mitchell 2000</a
+                >).
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                O(C) to count the C lawn squares, then a formula. Computed once
+                per lawn.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>Count the lawn squares: <i>C</i>. Our toy lawn has 476.</li>
+            <li>
+              The cutter's first position mows its whole footprint, |<i>K</i>|
+              squares (9 for 3 × 3).
+            </li>
+            <li>
+              Every later step can bring at most <i>g</i> new squares under the
+              cutter, the <i>step gain</i>: for a <i>w</i> × <i>w</i> square,
+              one new column of <i>w</i>.
+            </li>
+            <li>
+              So after <i>L</i> steps, <i>k</i> cutters have mowed at most
+              <i>k</i>|<i>K</i>| + <i>k L g</i> squares. That has to reach
+              <i>C</i>, which gives <i>L</i> ≥ (<i>C</i> − <i>k</i>|<i>K</i>|) ÷
+              (<i>k g</i>).
+            </li>
+            <li>
+              A closed walk on a grid always has an even number of steps, so
+              round up to even. Toy lawn: (476 − 9) ÷ 3 = 155.7, so 156.
+            </li>
+            <li>
+              For one cutter, also take 2 × (the lawn's width + height the
+              cutter's centre must cross): it has to reach both extremes and
+              come back. The floor is the larger bound.
+            </li>
+          </ol>
+          <h4>In pseudocode</h4>
+          <pre class="deep-code">
+floor(C, K, g, k):
+    area  = ceil((C - k*|K|) / (k*g))     # new squares per step, at most g
+    area  = round_up_to_even(area)        # closed grid walks are even
+    if k == 1:
+        extent = 2 * (span_x + span_y)    # out to the far edges and back
+        return max(area, extent)
+    return area</pre
+          >
+          <p class="deep-why">
+            <b>Where it is loose.</b> It assumes every step mows
+            <i>g</i> brand-new squares, which no tour manages at lane ends and
+            turns. For the X cutter it is far too low: the X's step gain is 32,
+            but its trailing arm re-mows what the leading arm just mowed. The
+            <b>hull bound</b> fixes that by using the cutter's orthogonal hull
+            (one run per row and column), whose gain is max(width, height), 20
+            for the 20-high X. That is why X lawns look far from their floor.
+          </p>
+        </div>
+      </details>
       <figure class="figure wide codebox" data-tree="rust" data-ch="problem">
         <div class="cb-head">
           <span class="cb-title">In the code: Rust, today</span
@@ -1233,6 +1442,72 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Plain lanes: a boustrophedon sweep</b
+          ><code class="deep-o">O(R + H/h)</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Boustrophedon ("ox-turning") coverage: parallel lanes one cutter
+                height apart, driven back and forth.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                Boustrophedon coverage in robotics (<a
+                  class="ref"
+                  href="#ref-choset1997"
+                  >Choset & Pignon 1997</a
+                >).
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                O(R + H/h): read the lawn's <i>R</i> row runs once, then one
+                lane per cutter height <i>h</i> over the lawn's height <i>H</i>.
+                Instant even on 8.7 million squares.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              Take the cutter's height <i>h</i> (3 for 3 × 3). Lane centres sit
+              every <i>h</i> rows, so the lanes' swaths tile the lawn with no
+              overlap.
+            </li>
+            <li>
+              Each lane runs from the lawn's leftmost square to its rightmost,
+              whatever is in between.
+            </li>
+            <li>
+              Drive lane 1 left to right, step up <i>h</i>, drive lane 2 right
+              to left, and so on.
+            </li>
+            <li>
+              From the last lane, drive back to the start to close the tour.
+            </li>
+            <li>
+              Vertical lanes are the same thing on the lawn turned 90°; we try
+              both.
+            </li>
+          </ol>
+          <p class="deep-why">
+            <b>Why it is a good start.</b> Straight lanes mow <i>h</i> new
+            squares every step, the best a square cutter can do, so the only
+            waste is at the ends. <b>Where it loses.</b> It drives across ponds
+            and gaps, and the drive home re-mows grass.
+          </p>
+        </div>
+      </details>
+
       <figure class="figure wide codebox" data-tree="rust" data-ch="lanes">
         <div class="cb-head">
           <span class="cb-title">In the code: Rust, today</span
@@ -1391,6 +1666,206 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Lane segments: cut lanes at the gaps</b
+          ><code class="deep-o">O(R log R)</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Interval merging per lane: the stretches of each lane that must
+                be driven, joined when the gap between them is short.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                Milling a region in strips (<a class="ref" href="#ref-arkin2000"
+                  >Arkin, Fekete & Mitchell 2000</a
+                >), on top of boustrophedon lanes (<a
+                  class="ref"
+                  href="#ref-choset1997"
+                  >Choset & Pignon 1997</a
+                >).
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                O(R log R): every row run produces one interval, the intervals
+                of each lane are sorted and merged in one pass.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              For each lane, look at the <i>h</i> grid rows its swath covers,
+              and every run of lawn squares in them.
+            </li>
+            <li>
+              A run from square <i>s</i> to <i>e</i> in a given cutter row needs
+              the cutter's centre from <i>s</i> − low to <i>e</i> − high, where
+              low and high are how far that cutter row reaches left and right.
+              (This is what makes diamond, plus and X cutters work.) If the run
+              is shorter than the cutter row, any one centre in between will do;
+              we take the middle.
+            </li>
+            <li>
+              Sort the lane's intervals and merge any two that overlap, or whose
+              gap is at most <i>gap_factor</i> × <i>h</i> (2 by default).
+            </li>
+            <li>
+              Each merged interval is one <b>segment</b>: drive it end to end.
+            </li>
+          </ol>
+          <h4>In pseudocode</h4>
+          <pre class="deep-code">
+for lane y in 0, h, 2h, ...:
+    intervals = [ (s - low[dy], e - high[dy])  for each run s..e in row y+dy ]
+    sort intervals by start
+    merged = []
+    for iv in intervals:
+        if merged and iv.start - merged[-1].end &lt;= max_gap:
+            merged[-1].end = max(merged[-1].end, iv.end)   # bridge the gap
+        else:
+            merged.append(iv)
+    segments += merged</pre
+          >
+          <p class="deep-why">
+            <b>Why bridge small gaps?</b> Skipping a gap saves its width, but
+            costs two extra lane ends and a link between them. Below about two
+            lane heights, driving straight across is cheaper. The mining knob
+            <code>gap_factor</code> tunes this per lawn.
+          </p>
+        </div>
+      </details>
+
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Ordering the segments: iterated local search</b
+          ><code class="deep-o">O(n·m) a pass</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                A TSP over the segments. Start with <b>nearest neighbour</b>,
+                improve with <b>2-opt</b> and <b>Or-opt</b> on neighbour lists,
+                and escape dead ends with random <b>kicks</b>: iterated local
+                search.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                Nearest neighbour:
+                <a class="ref" href="#ref-rosenkrantz1977"
+                  >Rosenkrantz, Stearns & Lewis 1977</a
+                >. 2-opt: <a class="ref" href="#ref-croes1958">Croes 1958</a>.
+                Or-opt: <a class="ref" href="#ref-or1976">Or 1976</a>. Neighbour
+                lists and re-checking only what changed:
+                <a class="ref" href="#ref-bentley1992">Bentley 1992</a>.
+                Double-bridge kicks:
+                <a class="ref" href="#ref-martin1991"
+                  >Martin, Otto & Felten 1991</a
+                >. Iterated local search:
+                <a class="ref" href="#ref-lourenco2003"
+                  >Lourenço, Martin & Stützle 2003</a
+                >.
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                With <i>n</i> segments and <i>m</i> = 8 neighbours each: nearest
+                neighbour O(<i>n</i>²) worst case, close to O(<i>n</i>) in
+                practice with a bucket grid. Neighbour lists about
+                O(<i>n·m</i>). One descent pass checks <i>n·m</i> candidate
+                moves, O(<i>n·m</i>); applying a 2-opt reverses the shorter side
+                of the cycle, O(<i>n</i>) at worst. Then kicks until the time is
+                up (3 s by default).
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              <b>What is being minimised.</b> Only the <i>links</i>: the drives
+              from one segment's exit to the next one's entry, in taxicab
+              distance. The segments' own lengths are fixed. Each segment may be
+              driven either way, so a visit is (segment, direction).
+            </li>
+            <li>
+              <b>Start: nearest neighbour.</b> From where you are, drive to the
+              closest free segment end, cross that segment, repeat. A grid of
+              buckets finds the closest end without looking at all of them.
+            </li>
+            <li>
+              <b>Neighbour lists.</b> For each segment, its 8 nearest by
+              end-to-end distance. Moves only ever pair a segment with these,
+              since links to far segments are never good.
+            </li>
+            <li>
+              <b>2-opt.</b> For segment <i>a</i> and neighbour <i>b</i>: reverse
+              the block between them so that <i>a</i>'s exit links to <i>b</i>'s
+              exit (or entry to entry). Every segment in the block flips
+              direction. Keep it if the links got shorter. Geometrically, this
+              removes a crossing.
+            </li>
+            <li>
+              <b>Or-opt.</b> Take one segment out, close the gap, and put it
+              back just before or after a neighbour, driven whichever way is
+              shorter.
+            </li>
+            <li>
+              <b>Descent.</b> A stack holds segments to look at. Pop one, try
+              2-opt then Or-opt, apply the first that pays, and push back every
+              segment whose links changed. Stop when the stack is empty: a local
+              optimum.
+            </li>
+            <li>
+              <b>Kick.</b> Half the time reverse the block between a random
+              segment and one of its neighbours; half the time a
+              <i>double bridge</i>: swap two neighbouring blocks (..B C.. → ..C
+              B..) within 30 positions. No single 2-opt or Or-opt can undo a
+              double bridge, so the descent lands somewhere new.
+            </li>
+            <li>
+              <b>Accept.</b> Descend again. If the order is not longer, keep it;
+              otherwise undo the kick from a journal of the positions it changed
+              (no copy of the whole order). An optional annealing setting
+              sometimes keeps a longer one; it is off by default.
+            </li>
+          </ol>
+          <h4>In pseudocode</h4>
+          <pre class="deep-code">
+order = nearest_neighbour(segments)
+descend(order)                         # 2-opt + Or-opt until nothing pays
+best = order
+until time is up:
+    kick(order)                        # random reversal or double bridge
+    descend(order)                     # only around what the kick touched
+    if cost(order) &lt;= cost(best):  best = order
+    else:                          undo(order)     # back to best
+return best</pre
+          >
+          <p class="deep-why">
+            <b>How good is it?</b> We gave the same orders to LKH, the strongest
+            TSP heuristic: it was 0 to 2.6% better on the links, about 1% of a
+            tour at most. <b>The catch:</b> the order only controls the links,
+            14 to 44% of a tour. The rest is lanes, and no order can shorten
+            those.
+          </p>
+        </div>
+      </details>
+
       <article class="notebook">
         <h3>
           Checking the order against the best TSP solver
@@ -1432,6 +1907,62 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>LKH: Lin–Kernighan, the benchmark</b
+          ><code class="deep-o">about O(n^2.2), reported</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Lin–Kernighan local search with deep variable-depth k-opt moves,
+                in Helsgaun's LKH implementation.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                <a class="ref" href="#ref-lin1973">Lin & Kernighan 1973</a>;
+                <a class="ref" href="#ref-helsgaun2000">Helsgaun 2000</a>.
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                No proven bound. Helsgaun reports average run time growing
+                roughly as <i>n</i><sup>2.2</sup>. We only used it as a
+                yardstick, not in the solver.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              Where 2-opt swaps 2 links, Lin–Kernighan builds a chain of swaps
+              of variable depth, and keeps the chain only if the whole chain
+              shortens the tour. One move can change many links at once.
+            </li>
+            <li>
+              LKH uses 5-opt steps as its basic move and restricts candidates to
+              the 5 "α-nearest" neighbours, computed from minimum 1-trees (a
+              relaxation of the TSP). That candidate set is much better than
+              plain nearest neighbours.
+            </li>
+            <li>
+              We handed it the same segment instances and compared link lengths
+              with ours.
+            </li>
+          </ol>
+          <p class="deep-why">
+            <b>What it told us.</b> A far stronger order search would gain at
+            most about 1%. Our effort had to go into the lanes.
+          </p>
+        </div>
+      </details>
+
       <figure class="figure wide codebox" data-tree="rust" data-ch="segments">
         <div class="cb-head">
           <span class="cb-title">In the code: Rust, today</span
@@ -1669,6 +2200,79 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>The miner: a portfolio of settings</b
+          ><code class="deep-o">S × 250 jobs</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Per-lawn algorithm selection by brute force: run every setting
+                on every lawn, keep the shortest verified tour. A portfolio of
+                algorithms.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                The algorithm selection problem (<a
+                  class="ref"
+                  href="#ref-rice1976"
+                  >Rice 1976</a
+                >); algorithm portfolios (<a class="ref" href="#ref-gomes2001"
+                  >Gomes & Selman 2001</a
+                >).
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                <i>S</i> settings × 250 lawns jobs, each capped at 2 minutes (10
+                above a million squares), spread over every core. The first
+                night: 8,003 jobs, 7.7 hours on 15 cores.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              A <b>setting</b> = one construction (lanes, segments, mixed,
+              groups) plus its knobs (direction, gap_factor, shift, seed,
+              kick_seconds, anneal, bands, hug).
+            </li>
+            <li>
+              A <b>round</b> adds one family of settings. Every lawn finishes a
+              round before the next begins, largest lawns first so the slowest
+              jobs never hold up the end.
+            </li>
+            <li>
+              Each job builds a tour within its time limit and hands it to the
+              official verifier.
+            </li>
+            <li>
+              The <b>best store</b> replaces a lawn's tour only if the new one
+              is valid and shorter, written atomically so a crash can never
+              leave a broken file. A job log lets a killed run pick up where it
+              stopped.
+            </li>
+            <li>
+              The <b>report</b> credits each round with the score it added and
+              divides by the CPU hours it used: <i>points per CPU hour</i>.
+            </li>
+          </ol>
+          <p class="deep-why">
+            <b>Why returns fall.</b> Every setting is a variation of the same
+            construction, so later rounds mostly rediscover tours already found:
+            rounds 3 to 6 bought 0.4 points for 64 CPU hours. Only a new
+            construction (round 8, groups) paid again.
+          </p>
+        </div>
+      </details>
+
       <figure class="figure wide codebox" data-tree="rust" data-ch="mining">
         <div class="cb-head">
           <span class="cb-title">In the code: Rust, today</span
@@ -1774,6 +2378,161 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Splitting one tour for k cutters</b
+          ><code class="deep-o">O(k log³ L)</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Min-max tour splitting: cut one walk into at most
+                <i>k</i> consecutive pieces so that the longest piece, closed
+                back to its start, is as short as possible. Binary search on the
+                answer plus a greedy check.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                The tour-splitting heuristic for min-max <i>k</i>-TSP (<a
+                  class="ref"
+                  href="#ref-frederickson1978"
+                  >Frederickson, Hecht & Kim 1978</a
+                >).
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                O(<i>k</i> log³ <i>L</i>) for a walk of length <i>L</i>: a
+                binary search over the target length (log <i>L</i>) × a greedy
+                that makes at most <i>k</i> pieces, each found by a binary
+                search for its farthest end (log <i>L</i>), each probe locating
+                a position on the walk by another binary search (log <i>L</i>).
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              A piece from position <i>i</i> to <i>j</i> of the walk costs (<i
+                >j</i
+              >
+              − <i>i</i>) to drive plus |<i>P<sub>j</sub></i> −
+              <i>P<sub>i</sub></i
+              >|₁ to drive home.
+            </li>
+            <li>
+              Guess a target <i>T</i>. Greedily make each piece as long as
+              possible while its cost stays ≤ <i>T</i>.
+            </li>
+            <li>
+              If that needs at most <i>k</i> pieces, <i>T</i> is achievable: try
+              smaller. Otherwise try larger.
+            </li>
+            <li>The smallest achievable <i>T</i> gives the split.</li>
+          </ol>
+          <h4>In pseudocode</h4>
+          <pre class="deep-code">
+lo, hi = 0, closed_length(walk)
+while lo &lt; hi:
+    T = (lo + hi) // 2
+    if pieces_needed(walk, T) &lt;= k:  hi = T
+    else:                            lo = T + 1
+return greedy_pieces(walk, lo)</pre
+          >
+          <p class="deep-why">
+            <b>The flaw we measured.</b> The order was searched as one long open
+            walk, so it never saw the drives home that the split adds
+            afterwards: 3.3 to 13.1% of the tour. Groups (below) price those in.
+          </p>
+        </div>
+      </details>
+
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Groups: route first, cut, then rebalance</b
+          ><code class="deep-o">O(n²) a rebalance move</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Route first, cluster second: order all segments, cut the order
+                into <i>k</i> groups priced with their way home, re-order each
+                group as a closed tour, then move single segments from the
+                longest tour to others. The alternative, <b>bands</b>, is
+                cluster first, route second: cut the lawn into one band per
+                cutter.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                Route first – cluster second (<a
+                  class="ref"
+                  href="#ref-beasley1983"
+                  >Beasley 1983</a
+                >); cluster first by sweeping the area (<a
+                  class="ref"
+                  href="#ref-gillett1974"
+                  >Gillett & Miller 1974</a
+                >); moving one stop between routes, the relocate move (<a
+                  class="ref"
+                  href="#ref-savelsbergh1992"
+                  >Savelsbergh 1992</a
+                >); the min-max split (<a
+                  class="ref"
+                  href="#ref-frederickson1978"
+                  >Frederickson, Hecht & Kim 1978</a
+                >).
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                Ordering as in chapter 3. Cutting: a binary search on the target
+                × an O(<i>kn</i>) greedy over <i>n</i> segments. Rebalancing:
+                each move tries every segment of the longest group in every slot
+                of the others, O(<i>n</i>²), repeated while it helps, up to a
+                cap.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>Order all segments as one walk (open when <i>k</i> &gt; 1).</li>
+            <li>
+              Cut the order into ≤ <i>k</i> consecutive groups, where each group
+              costs its drive <b>plus its drive home</b>; binary search on the
+              longest allowed cost, as in the split.
+            </li>
+            <li>
+              Order each group again, this time as its own <b>closed</b> tour,
+              so the search sees the trip home.
+            </li>
+            <li>
+              <b>Rebalance:</b> find the single segment whose move from the
+              longest group into some slot of another group, either way round,
+              shortens the longest tour most. Apply it and repeat while it
+              helps.
+            </li>
+            <li>Order each group once more.</li>
+          </ol>
+          <p class="deep-why">
+            <b>Why it beats splitting.</b> The way home is in the cost from the
+            start, so the search optimises what is actually scored: the longest
+            closed tour.
+          </p>
+        </div>
+      </details>
+
       <div class="col">
         <p>
           Two more measurements from this time are worth knowing. Balance was
@@ -1885,6 +2644,60 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span><b>The waste breakdown</b
+          ><code class="deep-o">O(L·A)</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Replay a tour step by step with the cutter's footprint, and
+                label each step by what it mowed.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>Our own measurement tool, no outside method.</dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                O(<i>L·A</i>): <i>L</i> steps, each stamping the cutter's
+                <i>A</i> squares.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              Keep a count of how often each square has been under the cutter.
+            </li>
+            <li>
+              Walk the tour one step at a time. For each step, look at the
+              squares that come under the cutter.
+            </li>
+            <li>
+              Label the step: <b>useful</b> if it mows new lawn; otherwise
+              <b>off the lawn</b>, <b>mowed again</b>, or <b>dead</b> (a
+              position that mows nothing no other position mows).
+            </li>
+            <li>
+              Also tag where the step is: lane middle, lane end, turn, or a link
+              between segments.
+            </li>
+            <li>Sum the labels over the whole tour and over all lawns.</li>
+          </ol>
+          <p class="deep-why">
+            <b>What it decided.</b> Lane spacing (~1%) and order (~10%) were
+            fine; lane ends and turns held most of the waste. Every later idea
+            aimed there.
+          </p>
+        </div>
+      </details>
+
       <figure class="figure wide codebox" data-tree="rust" data-ch="waste">
         <div class="cb-head">
           <span class="cb-title">In the code: Rust, today</span
@@ -1948,6 +2761,73 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Cover then tour: set cover, then TSP</b
+          ><code class="deep-o">O(P·A log P) + TSP</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Two textbook steps: a <b>greedy set cover</b> picks cutter
+                positions whose footprints cover the lawn, then a TSP orders
+                them (nearest neighbour + 2-opt).
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                Greedy set cover (<a class="ref" href="#ref-johnson1974"
+                  >Johnson 1974</a
+                >; <a class="ref" href="#ref-chvatal1979">Chvátal 1979</a>),
+                with lazy re-evaluation (<a class="ref" href="#ref-minoux1978"
+                  >Minoux 1978</a
+                >); then
+                <a class="ref" href="#ref-rosenkrantz1977"
+                  >Rosenkrantz, Stearns & Lewis 1977</a
+                >
+                and <a class="ref" href="#ref-croes1958">Croes 1958</a>.
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                Greedy cover over <i>P</i> candidate positions, each covering up
+                to <i>A</i> squares: about O(<i>P·A</i> log <i>P</i>) with a
+                lazy heap. Then the TSP over the chosen positions.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              Every cutter position is a set: the squares its footprint covers.
+            </li>
+            <li>
+              Repeatedly take the position covering the most still-uncovered
+              squares. A heap holds possibly stale counts; pop the top, recount
+              it, and take it only if it is still the best (lazy greedy).
+            </li>
+            <li>
+              Greedy is within a factor ln <i>A</i> + 1 of the fewest positions
+              possible.
+            </li>
+            <li>
+              Order the chosen positions by nearest neighbour, then 2-opt;
+              connect them with shortest grid paths.
+            </li>
+          </ol>
+          <p class="deep-why">
+            <b>Why it failed.</b> It minimises the number of <i>stops</i>, but
+            we pay for <i>steps</i>. Every hop between stops is a jog with a
+            turn, while a lane mows <i>h</i> new squares every step. 222 steps
+            on the toy lawn, worse than plain lanes.
+          </p>
+        </div>
+      </details>
 
       <figure class="figure wide">
         <div class="pair">
@@ -1998,6 +2878,52 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Narrow lanes: the arithmetic</b
+          ><code class="deep-o">same as segments</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>Lane segments with lane spacing below the cutter height.</dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>No outside method: a parameter test.</dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>The same as lane segments.</dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              A lawn <i>H</i> rows tall needs about <i>H</i> / <i>s</i> lanes at
+              spacing <i>s</i>.
+            </li>
+            <li>
+              Total lane length ≈ (number of lanes) × (lane length). Going from
+              <i>s</i> = 3 to <i>s</i> = 2 drives 1.5 × as many lanes.
+            </li>
+            <li>
+              The saving is only at the ends: a pointy cutter overshoots the
+              border a little less on each lane.
+            </li>
+            <li>
+              So length grows by about 50% of the lane length and shrinks by a
+              few squares per lane end.
+            </li>
+          </ol>
+          <p class="deep-why">
+            <b>The lesson.</b> The number of lanes sets the length. Anything
+            that adds lanes to trim ends loses.
+          </p>
+        </div>
+      </details>
 
       <article class="notebook">
         <h3>
@@ -2044,6 +2970,82 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>An exact solver on small windows (CP-SAT)</b
+          ><code class="deep-o">exponential, worst case</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Exact optimisation of one square window of a finished tour: an
+                integer model solved by CP-SAT, a constraint solver that
+                combines SAT search, constraint propagation and linear
+                relaxations.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                CP-SAT (<a class="ref" href="#ref-perron"
+                  >Perron & Didier, CP-SAT</a
+                >); the flow model for keeping a tour connected (<a
+                  class="ref"
+                  href="#ref-gavish1978"
+                  >Gavish & Graves 1978</a
+                >); exact lawn mowing by integer programming (<a
+                  class="ref"
+                  href="#ref-fekete2023"
+                  >Fekete et al. 2023</a
+                >).
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                NP-hard in general, so exponential in the worst case. The model
+                has about 4 variables per cutter position in the window; at
+                thousands of positions it timed out.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              Cut the tour where it crosses a window's border. Inside are
+              pieces, each from an entry to an exit; outside stays fixed.
+            </li>
+            <li>
+              One integer per directed unit step inside the window: how many
+              times the new walk takes it (0, 1 or 2).
+            </li>
+            <li>
+              <b>Balance:</b> every position has as many steps in as out, so the
+              steps form closed walks.
+            </li>
+            <li>
+              <b>Connected:</b> a flow from the first entry must reach every
+              position the walk uses, so it is one tour, not several loops.
+            </li>
+            <li>
+              <b>Coverage:</b> every square that only this window mows has a
+              used position under the cutter.
+            </li>
+            <li>
+              <b>Minimise</b> the number of steps inside, never more than
+              before.
+            </li>
+          </ol>
+          <p class="deep-why">
+            <b>What it showed.</b> Where windows were small enough to solve, our
+            tours were already optimal there (median saving 0%). The waste was
+            spread thinly, everywhere.
+          </p>
+        </div>
+      </details>
 
       <article class="notebook">
         <h3>
@@ -2087,6 +3089,73 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Cells shaped to the lawn, and tiles</b
+          ><code class="deep-o">a hill climb over tiles</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Boustrophedon cellular decomposition: split the lawn into cells,
+                sweep each in its own direction. The crude version, mixed tiles:
+                square tiles on the lane grid, each across or up and down,
+                chosen by a hill climb.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                <a class="ref" href="#ref-choset1997">Choset & Pignon 1997</a>;
+                choosing each cell's sweep direction (<a
+                  class="ref"
+                  href="#ref-huang2001"
+                  >Huang 2001</a
+                >).
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                Each tile flip re-cuts the segments of one tile row and one tile
+                column; the climb repeats over all tiles until no flip helps.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              <b>Cells:</b> sweep a line across the lawn; wherever it meets a
+              pond or a bend in the border, start a new cell.
+            </li>
+            <li>
+              In each cell, choose the lane direction and offset that need the
+              fewest, longest lanes.
+            </li>
+            <li>
+              <b>Tiles:</b> cut the lawn into squares a few lanes wide, aligned
+              with the lane grid.
+            </li>
+            <li>
+              Cost of a choice: total segment length + a fixed price per segment
+              end.
+            </li>
+            <li>
+              Flip one tile's direction if it lowers the cost; repeat until no
+              flip helps.
+            </li>
+          </ol>
+          <p class="deep-why">
+            <b>Why cells lost.</b> At every cell border both cells' lanes
+            overlap, which cost 5% more lane than the directions saved. The
+            papers' gains come from free angles in open space; on a grid with
+            straight lanes one global sweep is already close.
+          </p>
+        </div>
+      </details>
 
       <article class="notebook">
         <h3>A faster order search <span class="tag dropped">dropped</span></h3>
@@ -2115,6 +3184,45 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span><b>A faster order search</b
+          ><code class="deep-o">10 × the kicks</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                The same iterated local search as chapter 3, given ten times the
+                search time.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>As in chapter 3.</dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>As in chapter 3; only the time limit changed.</dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>Run the order search with ten times as many kicks.</li>
+            <li>
+              Measure the final tour length, not just the link length the search
+              optimises.
+            </li>
+          </ol>
+          <p class="deep-why">
+            <b>Why it bought nothing.</b> The search's objective (links) is not
+            the final objective. After the order come repair and corner cutting,
+            which reshuffle the lengths, so a better order by the search's
+            measure did not reliably give a shorter tour.
+          </p>
+        </div>
+      </details>
 
       <div class="col">
         <p class="aside">
@@ -2292,6 +3400,67 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Coverage: the full check and the incremental check</b
+          ><code class="deep-o">O(e·A) an edit</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Two coverage checks. <b>Full:</b> mark every position the tour
+                passes, then take the Minkowski sum with the cutter, 64 squares
+                at a time with bit operations. <b>Incremental:</b> keep
+                per-square counts and update only what an edit touches.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                The official verifier's method for the full check; counting and
+                bit-parallel rows are standard techniques.
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                Full check: O(positions + <i>rows</i> × <i>runs</i> ×
+                <i>W</i>/64). An edit that takes out or puts in
+                <i>e</i> positions: O(<i>e·A</i>), independent of the lawn's
+                size.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              <b>visits[p]</b>: how often the tour stands on position <i>p</i>.
+            </li>
+            <li>
+              <b>cover[c]</b>: how many visited positions have square
+              <i>c</i> under the cutter.
+            </li>
+            <li>
+              To take a position out: decrement visits; if it reaches 0,
+              decrement cover for its <i>A</i> squares. Any lawn square whose
+              cover drops to 0 is now bare.
+            </li>
+            <li>Putting a position in is the reverse.</li>
+            <li>
+              An edit is legal if no lawn square ends at 0. Otherwise revert it.
+            </li>
+          </ol>
+          <p class="deep-why">
+            <b>Why it mattered.</b> 2.25 checks a second in Python became 78,000
+            in Rust. That is what made searches that edit a finished tour
+            possible.
+          </p>
+        </div>
+      </details>
+
       <div class="col">
         <h3>How the new solver is built</h3>
         <p>
@@ -2846,6 +4015,84 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Corner moves: local search on the tour's corners</b
+          ><code class="deep-o">O(e·A) a check</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                First-improvement local search over the corners of the longest
+                tour, with four moves (slide, shortcut, 2-opt, Or-opt), plus
+                transfer between tours when there are several cutters.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                2-opt (<a class="ref" href="#ref-croes1958">Croes 1958</a>) and
+                Or-opt (<a class="ref" href="#ref-or1976">Or 1976</a>), applied
+                to corners; the slide's doubling is unbounded (galloping) search
+                (<a class="ref" href="#ref-bentley1976">Bentley & Yao 1976</a>);
+                transfer is the relocate move between routes (<a
+                  class="ref"
+                  href="#ref-savelsbergh1992"
+                  >Savelsbergh 1992</a
+                >).
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                Each try costs O(<i>e·A</i>) for the <i>e</i> positions it
+                changes. A slide pulled <i>d</i> steps needs only O(log
+                <i>d</i>) checks thanks to doubling. Passes repeat until one
+                saves nothing or time runs out.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              <b>Slide:</b> a U-turn whose two neighbours leave on the same side
+              moves inward; each step saves 2. The pull doubles while it is kept
+              and halves when it is not.
+            </li>
+            <li>
+              <b>Shortcut:</b> replace the way from corner <i>i</i> to corner
+              <i>i</i> + <i>w</i> by a shortest L or Z. With <i>w</i> = 2 this
+              is a corner cut; longer windows drop detours and lanes another
+              lane already mows.
+            </li>
+            <li>
+              <b>2-opt:</b> drive a run of corners the other way, entering a
+              lane from its other end.
+            </li>
+            <li>
+              <b>Or-opt:</b> move a block of 1 to 3 corners (a detour tip, a
+              lane, a lane and its turn) elsewhere, either way round.
+            </li>
+            <li>
+              <b>Transfer</b> (<i>k</i> &gt; 1): a block leaves the longest tour
+              for another, if both end shorter than the longest was.
+            </li>
+            <li>
+              Every candidate is checked by the incremental counts: kept only if
+              the tour got shorter and nothing is bare.
+            </li>
+          </ol>
+          <p class="deep-why">
+            <b>Where it stops.</b> Every move is local: it shortens what is
+            there but never changes the tour's overall shape. That is what ruin
+            and recreate does.
+          </p>
+        </div>
+      </details>
+
       <figure class="figure wide codebox" data-tree="rust" data-ch="turns">
         <div class="cb-head">
           <span class="cb-title">In the code: Rust</span
@@ -3044,6 +4291,135 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Ruin and recreate: adaptive large neighbourhood search</b
+          ><code class="deep-o">O(e·A) a move</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Adaptive large neighbourhood search (ALNS) with a simulated
+                annealing acceptance rule. Each move destroys a window of the
+                tour and rebuilds it; operators are drawn by weights that learn
+                which ones pay.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                Large neighbourhood search (<a class="ref" href="#ref-shaw1998"
+                  >Shaw 1998</a
+                >); ruin and recreate (<a class="ref" href="#ref-schrimpf2000"
+                  >Schrimpf et al. 2000</a
+                >); adaptive weights (<a class="ref" href="#ref-ropke2006"
+                  >Ropke & Pisinger 2006</a
+                >); simulated annealing (<a
+                  class="ref"
+                  href="#ref-kirkpatrick1983"
+                  >Kirkpatrick, Gelatt & Vecchi 1983</a
+                >) with the Metropolis rule (<a
+                  class="ref"
+                  href="#ref-metropolis1953"
+                  >Metropolis et al. 1953</a
+                >); cheapest insertion (<a
+                  class="ref"
+                  href="#ref-rosenkrantz1977"
+                  >Rosenkrantz, Stearns & Lewis 1977</a
+                >); 2-opt and Or-opt (<a class="ref" href="#ref-croes1958"
+                  >Croes 1958</a
+                >; <a class="ref" href="#ref-or1976">Or 1976</a>).
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                Each move costs O(<i>e·A</i>): <i>e</i> positions taken out or
+                put in, <i>A</i> squares under the cutter (9 for 3 × 3, up to
+                1,872 for the largest X). The tour's total length never appears,
+                so a move on the 8.7-million-square lawn costs about the same as
+                on the toy lawn.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              <b>Destroy.</b> Pick a window and take out every cutter position
+              of the tour inside it, leaving loose chains. Windows: squares of
+              2, 3 and 5 cutter widths around a random position; bands 6 wide
+              and 1.5 high (a few neighbouring lanes), across or up and down; a
+              3-wide square around a <i>dead</i> position (one that mows nothing
+              only it mows); and with several cutters, <i>transfer</i>: a square
+              of the longest tour whose squares go to the nearest other tour.
+            </li>
+            <li>
+              <b>Recreate.</b> The squares left bare become a small lawn of
+              their own. Re-cover it one of five ways: lane segments across or
+              down, with gap 0 or 2 (the same builder as chapter 3), or
+              <i>anchors</i>: single positions, each placed to cover as many
+              bare squares as it can.
+            </li>
+            <li>
+              <b>Reconnect.</b> Join the chains and new pieces into one closed
+              tour by cheapest insertion, then 2-opt and Or-opt.
+            </li>
+            <li>
+              <b>Repair and tidy.</b> Anything still bare gets anchors (up to 3
+              rounds), then corner cuts on the new parts only.
+            </li>
+            <li>
+              <b>Accept or reject.</b> Cost = longest tour + 0.1 × the others.
+              Draw a threshold −<i>T</i> ln <i>U</i>, <i>U</i> uniform in (0,
+              1). Keep the new tour if it is longer by less than that. This is
+              the Metropolis rule: a climb of Δ passes with probability e<sup
+                >−Δ/<i>T</i></sup
+              >, so small climbs pass often and big ones rarely.
+            </li>
+            <li>
+              <b>Cool.</b> <i>T</i> falls geometrically with the time used, to a
+              hundredth of its start. It starts at 0.0003 × the tour's cost,
+              capped at 0.3 cutter widths (chapter 12).
+            </li>
+            <li>
+              <b>Learn.</b> Destroy and recreate are drawn separately by
+              roulette on their weights. A move scores 33 for a new best, 9 for
+              better than the current tour, 13 for accepted though worse. Every
+              100 moves each weight moves 10% toward its operator's mean score,
+              never below 0.02.
+            </li>
+          </ol>
+          <h4>In pseudocode</h4>
+          <pre class="deep-code">
+T = min(0.0003 * cost(tour), 0.3 * cutter_width)
+best = tour
+repeat until time is up:
+    d = roulette(destroy_weights);  r = roulette(recreate_weights)
+    new = tour.copy_out(window = d.pick(tour))      # bare squares left
+    r.cover(new, bare_squares)                      # lanes or anchors
+    reconnect(new)                                  # insertion, 2-opt, Or-opt
+    repair(new); cut_corners(new)
+    if cost(new) - cost(tour) &lt; -T * ln(random()):
+        tour = new
+    if cost(tour) &lt; cost(best): best = tour
+    score(d, r);  every 100 moves: update weights
+    T = T_start * 0.01 ** (time_used / time_limit)
+return best</pre
+          >
+          <p class="deep-why">
+            <b>Why it works here.</b> The waste is spread thinly over the whole
+            tour. One move rebuilds a whole area, often with lanes in a new
+            direction, which no sequence of small moves reaches; annealing lets
+            it cross worse tours to get there; and O(<i>e·A</i>) checks let it
+            try millions of moves. First 60-second pass: +9.53 points at 2.28
+            points per CPU hour.
+          </p>
+        </div>
+      </details>
+
       <div class="col">
         <p class="aside">
           <b>Is ruin and recreate just or-opt?</b> No. Or-opt moves one piece of
@@ -3120,6 +4496,59 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Restarts from a different construction</b
+          ><code class="deep-o">a strategy, not a new move</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Multi-start: run the same search from several different starting
+                tours and keep the best.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                Multi-start methods (<a class="ref" href="#ref-marti2003"
+                  >Martí 2003</a
+                >); restarts in iterated local search (<a
+                  class="ref"
+                  href="#ref-lourenco2003"
+                  >Lourenço, Martin & Stützle 2003</a
+                >).
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                The same search; only the starting tour changes. Paid for in CPU
+                hours like any run.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              Take the best tour and the best tour from the
+              <i>other</i> construction (for example lanes across vs up and
+              down).
+            </li>
+            <li>Run ruin and recreate on both for the same time.</li>
+            <li>Keep whichever ends shorter.</li>
+          </ol>
+          <p class="deep-why">
+            <b>Why it helps.</b> Annealing at our low temperatures rarely leaves
+            the valley it started in. A start 7 to 23% worse but in a different
+            valley sometimes ends deeper.
+          </p>
+        </div>
+      </details>
+
       <figure class="figure wide chart" id="chart-arms">
         <figcaption>
           Points gained in 10 CPU hours by each strategy on the 15 tournament
@@ -3194,6 +4623,70 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Faster moves: stamping runs of positions</b
+          ><code class="deep-o">O(n + r) a strip</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Two speed-ups to the move: update coverage a whole straight run
+                at a time, and place repair positions greedily where they cover
+                the most bare squares.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                Greedy covering, as in set cover (<a
+                  class="ref"
+                  href="#ref-johnson1974"
+                  >Johnson 1974</a
+                >).
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>
+                A straight run of <i>n</i> positions used to cost <i>n·A</i>.
+                Cut the footprint into strips along the run (its rows, for a run
+                along a row): <i>n</i> copies of one strip of <i>r</i> squares
+                cover <i>n</i> + <i>r</i> − 1 squares, each with a count known
+                from its place. So the run costs about (<i>n</i> + <i>r</i>) per
+                strip.
+              </dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              Neighbouring positions on a lane share almost all their footprint,
+              so stamping them one by one touches the same squares again and
+              again.
+            </li>
+            <li>
+              Instead, for each strip of the footprint, add 1, 2, …, <i>r</i>,
+              …, <i>r</i>, …, 2, 1 along the run in one sweep.
+            </li>
+            <li>
+              Track only the squares a removal actually leaves bare, not the
+              whole window.
+            </li>
+            <li>
+              Repair anchors: of 32 candidate positions, take the one covering
+              the most bare squares.
+            </li>
+          </ol>
+          <p class="deep-why">
+            <b>Effect.</b> 2.6× more moves per second, up to 5× on large
+            cutters. A/B: +0.105 against +0.021.
+          </p>
+        </div>
+      </details>
 
       <article class="notebook">
         <h3>
@@ -3284,6 +4777,63 @@
           </div>
         </dl>
       </article>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span
+          ><b>Drift fix and temperature cap</b
+          ><code class="deep-o">O(1) a move</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Two changes to the annealing schedule: return to the best tour
+                when the working tour drifts more than 0.5% above it, and cap
+                the start temperature at 0.3 cutter widths.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                Restarting from the best is a standard acceptance rule in
+                iterated local search (<a class="ref" href="#ref-lourenco2003"
+                  >Lourenço, Martin & Stützle 2003</a
+                >); temperature schedules in
+                <a class="ref" href="#ref-kirkpatrick1983"
+                  >Kirkpatrick, Gelatt & Vecchi 1983</a
+                >.
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>Constant extra work per move.</dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              <b>Old rule:</b> <i>T</i>₀ = 0.0003 × the tour's cost. A tour of a
+              million steps got <i>T</i>₀ = 300 steps, but a move changes only a
+              few cutter widths, so almost every worse move passed.
+            </li>
+            <li>
+              <b>Cap:</b> <i>T</i>₀ = min(0.0003 × cost, 0.3 × cutter width).
+              The accepted climb now matches the size of a move.
+            </li>
+            <li>
+              <b>Drift:</b> at the start of a run, if the saved working tour is
+              more than 0.5% longer than the best, start from the best instead.
+            </li>
+          </ol>
+          <p class="deep-why">
+            <b>The lesson.</b> Scale the temperature to the size of a move, not
+            the size of the problem. On the 39 hottest lawns: +0.58 with the cap
+            against +0.01 without.
+          </p>
+        </div>
+      </details>
+
       <figure class="figure wide chart" id="chart-ab">
         <figcaption>
           Two A/B tests, each on the same lawns and the same computer time.
@@ -3346,6 +4896,42 @@
           points, at 0.61 points per CPU hour.
         </p>
       </div>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span><b>The stopping rule</b
+          ><code class="deep-o">points ÷ CPU hours</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Marginal returns: stop running a kind of search when its points
+                per CPU hour fall below a fixed line.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>Our own rule.</dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>One division per run.</dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>For each run: points gained ÷ CPU hours used.</li>
+            <li>
+              The line: 0.002 points per CPU hour, the rate of the mining rounds
+              we had already judged not worth running.
+            </li>
+            <li>
+              Pass 8 paid 0.0015, under the line, so we stopped at 141.18.
+            </li>
+          </ol>
+        </div>
+      </details>
       <figure class="figure wide codebox" data-tree="rust" data-ch="stop">
         <div class="cb-head">
           <span class="cb-title">In the code: Rust</span
@@ -3414,6 +5000,170 @@
         <h2>Glossary</h2>
       </div>
       <dl class="glossary col" id="glossary-list"></dl>
+    </section>
+
+    <!-- ============================================================ references -->
+    <section class="chapter" id="references" data-title="References">
+      <div class="chapter-head">
+        <div class="eyebrow">Reference</div>
+        <h2>References</h2>
+      </div>
+      <div class="col">
+        <p>
+          Every method in a "How it works" panel, and where it comes from. The
+          links in the panels jump here.
+        </p>
+        <ol class="refs">
+          <li id="ref-itai1982">
+            A. Itai, C. H. Papadimitriou, J. L. Szwarcfiter. Hamilton paths in
+            grid graphs. <i>SIAM J. Computing</i> 11(4), 1982.
+          </li>
+          <li id="ref-gillett1974">
+            B. E. Gillett, L. R. Miller. A heuristic algorithm for the
+            vehicle-dispatch problem. <i>Operations Research</i> 22(2), 1974.
+          </li>
+          <li id="ref-gavish1978">
+            B. Gavish, S. C. Graves. The travelling salesman problem and related
+            problems. Working paper OR 078-78, MIT Operations Research Center,
+            1978.
+          </li>
+          <li id="ref-gomes2001">
+            C. P. Gomes, B. Selman. Algorithm portfolios.
+            <i>Artificial Intelligence</i> 126(1–2), 2001.
+          </li>
+          <li id="ref-rosenkrantz1977">
+            D. J. Rosenkrantz, R. E. Stearns, P. M. Lewis II. An analysis of
+            several heuristics for the traveling salesman problem.
+            <i>SIAM J. Computing</i> 6(3), 1977.
+          </li>
+          <li id="ref-johnson1974">
+            D. S. Johnson. Approximation algorithms for combinatorial problems.
+            <i>J. Computer and System Sciences</i> 9(3), 1974.
+          </li>
+          <li id="ref-arkin2000">
+            E. M. Arkin, S. P. Fekete, J. S. B. Mitchell. Approximation
+            algorithms for lawn mowing and milling.
+            <i>Computational Geometry</i> 17(1–2), 2000.
+          </li>
+          <li id="ref-croes1958">
+            G. A. Croes. A method for solving traveling-salesman problems.
+            <i>Operations Research</i> 6(6), 1958.
+          </li>
+          <li id="ref-frederickson1978">
+            G. N. Frederickson, M. S. Hecht, C. E. Kim. Approximation algorithms
+            for some routing problems. <i>SIAM J. Computing</i> 7(2), 1978
+            (first at FOCS 1976).
+          </li>
+          <li id="ref-schrimpf2000">
+            G. Schrimpf, J. Schneider, H. Stamm-Wilbrandt, G. Dueck. Record
+            breaking optimization results using the ruin and recreate principle.
+            <i>J. Computational Physics</i> 159(2), 2000.
+          </li>
+          <li id="ref-choset1997">
+            H. Choset, P. Pignon. Coverage path planning: the boustrophedon
+            cellular decomposition. <i>Field and Service Robotics</i>, 1997
+            (Springer, 1998).
+          </li>
+          <li id="ref-lourenco2003">
+            H. R. Lourenço, O. C. Martin, T. Stützle. Iterated local search. In
+            <i>Handbook of Metaheuristics</i>, 2003.
+          </li>
+          <li id="ref-or1976">
+            I. Or.
+            <i
+              >Traveling salesman-type combinatorial problems and their relation
+              to the logistics of regional blood banking</i
+            >. PhD thesis, Northwestern University, 1976.
+          </li>
+          <li id="ref-beasley1983">
+            J. E. Beasley. Route first – cluster second methods for vehicle
+            routing. <i>Omega</i> 11(4), 1983.
+          </li>
+          <li id="ref-bentley1976">
+            J. L. Bentley, A. C.-C. Yao. An almost optimal algorithm for
+            unbounded searching. <i>Information Processing Letters</i> 5(3),
+            1976.
+          </li>
+          <li id="ref-bentley1992">
+            J. L. Bentley. Fast algorithms for geometric traveling salesman
+            problems. <i>ORSA J. Computing</i> 4(4), 1992.
+          </li>
+          <li id="ref-rice1976">
+            J. R. Rice. The algorithm selection problem.
+            <i>Advances in Computers</i> 15, 1976.
+          </li>
+          <li id="ref-helsgaun2000">
+            K. Helsgaun. An effective implementation of the Lin–Kernighan
+            traveling salesman heuristic.
+            <i>European J. Operational Research</i> 126(1), 2000.
+          </li>
+          <li id="ref-perron">
+            L. Perron, F. Didier. CP-SAT, the constraint solver of Google
+            OR-Tools. Software, developers.google.com/optimization.
+          </li>
+          <li id="ref-minoux1978">
+            M. Minoux. Accelerated greedy algorithms for maximizing submodular
+            set functions. <i>Optimization Techniques</i>, LNCS 7, 1978.
+          </li>
+          <li id="ref-garey1979">
+            M. R. Garey, D. S. Johnson.
+            <i
+              >Computers and Intractability: A Guide to the Theory of
+              NP-Completeness</i
+            >. Freeman, 1979.
+          </li>
+          <li id="ref-savelsbergh1992">
+            M. W. P. Savelsbergh. The vehicle routing problem with time windows:
+            minimizing route duration. <i>ORSA J. Computing</i> 4(2), 1992.
+          </li>
+          <li id="ref-metropolis1953">
+            N. Metropolis, A. W. Rosenbluth, M. N. Rosenbluth, A. H. Teller, E.
+            Teller. Equation of state calculations by fast computing machines.
+            <i>J. Chemical Physics</i> 21(6), 1953.
+          </li>
+          <li id="ref-martin1991">
+            O. Martin, S. W. Otto, E. W. Felten. Large-step Markov chains for
+            the traveling salesman problem. <i>Complex Systems</i> 5(3), 1991.
+          </li>
+          <li id="ref-shaw1998">
+            P. Shaw. Using constraint programming and local search methods to
+            solve vehicle routing problems. <i>CP</i>, 1998.
+          </li>
+          <li id="ref-karp1972">
+            R. M. Karp. Reducibility among combinatorial problems. In
+            <i>Complexity of Computer Computations</i>, 1972.
+          </li>
+          <li id="ref-marti2003">
+            R. Martí. Multi-start methods. In <i>Handbook of Metaheuristics</i>,
+            2003.
+          </li>
+          <li id="ref-kirkpatrick1983">
+            S. Kirkpatrick, C. D. Gelatt, M. P. Vecchi. Optimization by
+            simulated annealing. <i>Science</i> 220(4598), 1983.
+          </li>
+          <li id="ref-lin1973">
+            S. Lin, B. W. Kernighan. An effective heuristic algorithm for the
+            traveling-salesman problem. <i>Operations Research</i> 21(2), 1973.
+          </li>
+          <li id="ref-fekete2023">
+            S. P. Fekete et al. A Closer Cut: computing near-optimal lawn mowing
+            tours. <i>ALENEX</i>, 2023.
+          </li>
+          <li id="ref-ropke2006">
+            S. Ropke, D. Pisinger. An adaptive large neighborhood search
+            heuristic for the pickup and delivery problem with time windows.
+            <i>Transportation Science</i> 40(4), 2006.
+          </li>
+          <li id="ref-chvatal1979">
+            V. Chvátal. A greedy heuristic for the set-covering problem.
+            <i>Mathematics of Operations Research</i> 4(3), 1979.
+          </li>
+          <li id="ref-huang2001">
+            W. H. Huang. Optimal line-sweep-based decompositions for coverage
+            algorithms. <i>ICRA</i>, 2001.
+          </li>
+        </ol>
+      </div>
     </section>
 
     <footer>
@@ -5395,6 +7145,19 @@
       "The organisers' program that checks a tour mows everything and measures its length.",
     ],
   ];
+  (function deepToggle() {
+    const button = document.getElementById("deep-all");
+    if (!button) return;
+    button.addEventListener("click", () => {
+      const panels = [...document.querySelectorAll("details.deep")];
+      const open = !panels.every((p) => p.open);
+      panels.forEach((p) => (p.open = open));
+      button.textContent = open
+        ? 'Close every "How it works" panel'
+        : 'Open every "How it works" panel';
+    });
+  })();
+
   document.getElementById("glossary-list").innerHTML = [...GLOSSARY]
     .sort((a, b) => a[0].localeCompare(b[0]))
     .map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`)
