@@ -92,8 +92,23 @@ pub fn search(
     options: &LnsOptions,
     wheels: (Wheel, Wheel),
 ) -> Result<LnsOutcome, LnsError> {
+    search_with_donor(problem, routes, &[], deadline, options, wheels)
+}
+
+/// [`search`], with `donor` (another solution of the same instance, or
+/// none) lending its pieces to the `donor` recreate.
+pub fn search_with_donor(
+    problem: &Problem,
+    routes: &[Route],
+    donor: &[Route],
+    deadline: Instant,
+    options: &LnsOptions,
+    wheels: (Wheel, Wheel),
+) -> Result<LnsOutcome, LnsError> {
     let started = Instant::now();
     let mut tours = Tours::new(problem, routes)?;
+    tours.donor = donor.iter().map(|r| r.positions().collect()).collect();
+    let lending = !tours.donor.is_empty();
     let mut rng = SmallRng::seed_from_u64(options.seed);
     let (mut destroy, mut recreate) = wheels;
 
@@ -119,7 +134,7 @@ pub fn search(
         let threshold = -temperature * (1.0 - rng.gen::<f64>()).ln();
 
         let d = destroy.draw(rng.gen(), |i| several || Destroy::ALL[i] != Destroy::Transfer);
-        let r = recreate.draw(rng.gen(), |_| true);
+        let r = recreate.draw(rng.gen(), |i| lending || Recreate::ALL[i] != Recreate::Donor);
         let tried = tours.try_move(Destroy::ALL[d], Recreate::ALL[r], threshold, deadline, &mut rng)?;
 
         let verdict = match tried {

@@ -19,6 +19,9 @@ pub struct Tours<'p> {
     pub scratch: Scratch,
     /// The cutter's span in anchors, the unit of every window.
     pub span: i32,
+    /// A second solution's dense tours, lent by the `donor` recreate; empty
+    /// for none.
+    pub donor: Vec<Vec<Point>>,
 }
 
 impl<'p> Tours<'p> {
@@ -40,6 +43,7 @@ impl<'p> Tours<'p> {
             counts,
             tours,
             span: cutter_span(problem),
+            donor: Vec::new(),
         })
     }
 

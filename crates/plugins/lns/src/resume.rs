@@ -8,7 +8,7 @@ use mow_core::{Problem, Route};
 
 use crate::error::LnsError;
 use crate::saved::{same_shape, Saved};
-use crate::search::{default_wheels, search, LnsOptions, LnsOutcome};
+use crate::search::{default_wheels, search_with_donor, LnsOptions, LnsOutcome};
 use crate::weights::Wheel;
 
 /// How far above the stored best a saved walk may end and still be
@@ -34,6 +34,19 @@ pub fn resume(
     deadline: Instant,
     options: &LnsOptions,
 ) -> Result<LnsOutcome, LnsError> {
+    resume_with_donor(problem, best, stored_best, &[], dir, deadline, options)
+}
+
+/// [`resume`], with `donor` lending its pieces to the `donor` recreate.
+pub fn resume_with_donor(
+    problem: &Problem,
+    best: &[Route],
+    stored_best: u64,
+    donor: &[Route],
+    dir: &Path,
+    deadline: Instant,
+    options: &LnsOptions,
+) -> Result<LnsOutcome, LnsError> {
     let saved = Saved::load(dir, problem.uid())?;
     let wheels = wheels_for(problem.uid(), saved.as_ref(), dir);
 
@@ -43,10 +56,12 @@ pub fn resume(
         _ => best.to_vec(),
     };
 
-    let outcome = match search(problem, &start, deadline, options, wheels.clone()) {
+    let outcome = match search_with_donor(problem, &start, donor, deadline, options, wheels.clone()) {
         Ok(outcome) => outcome,
         // a saved walk that no longer covers falls back to the best
-        Err(LnsError::NotCovered(_)) if fresh.is_some() => search(problem, best, deadline, options, wheels)?,
+        Err(LnsError::NotCovered(_)) if fresh.is_some() => {
+            search_with_donor(problem, best, donor, deadline, options, wheels)?
+        }
         Err(error) => return Err(error),
     };
 

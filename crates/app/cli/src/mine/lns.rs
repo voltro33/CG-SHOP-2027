@@ -2,6 +2,9 @@
 //! and recreate search of `mow-lns` on the stored best of its instance,
 //! continuing from `<out>/state/<uid>.json`.
 //!
+//! A donor solution at `<out>/donors/<uid>.solution.json`, if there is one,
+//! lends its pieces to the `donor` recreate: crossover, one window at a time.
+//!
 //! A shorter result goes through the official verifier and the store like
 //! any mined one; its `meta.polished_from` names the job of the best it
 //! started from. What every operator did goes to `<out>/state/operators.jsonl`.
@@ -12,7 +15,7 @@ use std::time::Instant;
 
 use mow_core::{Offer, Problem, Solution};
 use mow_coverage::is_covered;
-use mow_lns::{resume, LnsOptions, LnsOutcome, Wheel};
+use mow_lns::{resume_with_donor, LnsOptions, LnsOutcome, Wheel};
 use mow_pipeline::SolveConfig;
 use mow_store::JobRecord;
 
@@ -31,6 +34,7 @@ pub const LNS_ROUND: i32 = -3;
 /// Where the per instance states and the operator log live, under `<out>`.
 pub const STATE_DIR: &str = "state";
 pub const OPERATOR_LOG: &str = "operators.jsonl";
+pub const DONOR_DIR: &str = "donors";
 
 /// `lns/temperature=T[/pass=N][/seed=N]`. Each pass is a new job id, so a
 /// later run of the same search is never skipped as done.
@@ -105,10 +109,15 @@ pub(super) fn run(job: &Job, context: &Context, problem: &Problem) -> (JobRecord
         temperature_cap: job.config.param("cap"),
     };
     let deadline = started + duration(time_limit);
-    let searched = resume(
+    let donor = match donor_of(&state, problem) {
+        Ok(donor) => donor,
+        Err(error) => return failed(0.0, error),
+    };
+    let searched = resume_with_donor(
         problem,
         best.routes(),
         best.objective(),
+        &donor,
         &state,
         deadline,
         &options,
@@ -147,6 +156,25 @@ pub(super) fn run(job: &Job, context: &Context, problem: &Problem) -> (JobRecord
         Ok(_) => (record, Outcome::Done),
         Err(error) => failed(seconds, error),
     }
+}
+
+/// The tours of `<out>/donors/<uid>.solution.json`, none if there is no
+/// such file. A donor for another instance is an error, not ignored.
+fn donor_of(state: &Path, problem: &Problem) -> Result<Vec<mow_core::Route>, String> {
+    let out = state.parent().unwrap_or(Path::new("."));
+    let path = out
+        .join(DONOR_DIR)
+        .join(format!("{}.solution.json", problem.uid()));
+    if !path.exists() {
+        return Ok(Vec::new());
+    }
+
+    let donor = mow_io::load_solution(&path).map_err(|e| format!("donor {}: {e}", path.display()))?;
+    if donor.uid() != problem.uid() {
+        return Err(format!("donor {} is for {}", path.display(), donor.uid()));
+    }
+
+    Ok(donor.routes().to_vec())
 }
 
 /// `<out>/state`, found next to the store's `best/` folder.

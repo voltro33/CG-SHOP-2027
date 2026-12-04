@@ -15,6 +15,7 @@ use crate::anchors::anchors_for;
 use crate::chains::{cut, Chain, Cut};
 use crate::cycle::Stop;
 use crate::destroy::Destroy;
+use crate::donor::donor_stops;
 use crate::edit::Edit;
 use crate::error::LnsError;
 use crate::recreate::Recreate;
@@ -62,9 +63,21 @@ impl Tours<'_> {
             return Ok(Tried::Skipped);
         };
 
+        // the donor lends nothing where none of its tours pass
+        let lent = match recreate {
+            Recreate::Donor => donor_stops(&self.donor, window),
+            _ => Vec::new(),
+        };
+        if recreate == Recreate::Donor && lent.is_empty() {
+            return Ok(Tried::Skipped);
+        }
+
         let bare = self.counts.remove_positions_baring(removed.iter().copied())?;
         let offset = rng.gen_range(0..self.span.max(1));
-        let stops = recreate.stops(self.problem, &bare, offset)?;
+        let stops = match recreate {
+            Recreate::Donor => lent,
+            _ => recreate.stops(self.problem, &bare, offset)?,
+        };
 
         let center = Point::new((window.x0 + window.x1) / 2, (window.y0 + window.y1) / 2);
         let mut edits = self.plan(tour, chains, stops, destroy == Destroy::Transfer, center);

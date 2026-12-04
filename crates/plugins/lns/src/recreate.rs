@@ -15,10 +15,13 @@ pub enum Recreate {
     Anchors,
     /// Lanes along `axis`, gaps bridged up to `gap` lane heights.
     Lanes { axis: Axis, gap: u8 },
+    /// The donor solution's pieces inside the window ([`crate::donor`]);
+    /// drawn only when the search has a donor.
+    Donor,
 }
 
 impl Recreate {
-    pub const ALL: [Self; 5] = [
+    pub const ALL: [Self; 6] = [
         Self::Anchors,
         Self::Lanes {
             axis: Axis::Horizontal,
@@ -36,11 +39,13 @@ impl Recreate {
             axis: Axis::Vertical,
             gap: 2,
         },
+        Self::Donor,
     ];
 
     pub fn name(self) -> String {
         match self {
             Self::Anchors => "anchors".to_owned(),
+            Self::Donor => "donor".to_owned(),
             Self::Lanes { axis, gap } => {
                 let axis = if axis == Axis::Horizontal { "h" } else { "v" };
                 format!("lanes-{axis}-gap{gap}")

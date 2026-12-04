@@ -5,7 +5,7 @@ use std::time::{Duration, Instant};
 
 use mow_core::{BitGrid, Bounds, Cutter, Point, Problem, Route};
 use mow_coverage::is_covered;
-use mow_lns::{default_wheels, resume, search, LnsOptions};
+use mow_lns::{default_wheels, resume, search, search_with_donor, LnsOptions};
 
 fn square_cutter(side: i32) -> Cutter {
     let half = side / 2;
@@ -89,6 +89,74 @@ fn a_search_shortens_a_wasteful_tour() {
     let outcome = search(&problem, &start, deadline, &options(7), default_wheels()).unwrap();
 
     assert!(outcome.stats.best_objective < start[0].length());
+}
+
+/// The snake turned on its side: horizontal lanes three apart, a donor
+/// that sweeps every window differently from the start.
+fn side_snake(width: i32, height: i32) -> Route {
+    let mut corners = Vec::new();
+    let mut y = 1;
+    let mut right = true;
+    while y < height + 1 {
+        let y_lane = y.min(height - 2);
+        let (a, b) = if right { (1, width - 2) } else { (width - 2, 1) };
+        corners.push(Point::new(a, y_lane));
+        corners.push(Point::new(b, y_lane));
+        y += 3;
+        right = !right;
+    }
+
+    Route::through(&corners).unwrap()
+}
+
+#[test]
+fn a_donor_lends_pieces_and_coverage_holds() {
+    let problem = holed("holed_1k_1s3", 30, 21, 1);
+    let start = vec![snake(30, 21)];
+    let donor = vec![side_snake(30, 21)];
+    assert!(is_covered(&problem, &donor).unwrap());
+
+    for seed in 0..4 {
+        let deadline = Instant::now() + Duration::from_millis(400);
+        let outcome = search_with_donor(
+            &problem,
+            &start,
+            &donor,
+            deadline,
+            &options(seed),
+            default_wheels(),
+        )
+        .unwrap();
+
+        assert!(is_covered(&problem, &outcome.best).unwrap(), "seed {seed}");
+        assert!(is_covered(&problem, &outcome.current).unwrap(), "seed {seed}");
+        assert!(outcome.stats.best_objective <= start[0].length());
+
+        let lent = outcome
+            .recreate
+            .operators
+            .iter()
+            .find(|o| o.name == "donor")
+            .unwrap();
+        assert!(lent.tally.tries > 0, "seed {seed}");
+    }
+}
+
+#[test]
+fn without_a_donor_the_donor_recreate_is_never_drawn() {
+    let problem = holed("holed_1k_1s3", 30, 21, 1);
+    let start = vec![snake(30, 21)];
+
+    let deadline = Instant::now() + Duration::from_millis(300);
+    let outcome = search(&problem, &start, deadline, &options(5), default_wheels()).unwrap();
+
+    let lent = outcome
+        .recreate
+        .operators
+        .iter()
+        .find(|o| o.name == "donor")
+        .unwrap();
+    assert_eq!(lent.tally.tries, 0);
 }
 
 #[test]
