@@ -29,18 +29,32 @@ const AROUND: [Cell; 8] = [
 
 /// The contour cycles of every ring, outermost ring first.
 pub(crate) fn rings(set: HashSet<Cell>) -> Vec<Vec<Cell>> {
-    let Some(depths) = Depths::new(&set) else {
-        return Vec::new();
+    peel(&set, u32::MAX).0
+}
+
+/// The contour cycles of the outer `laps` rings, outermost first, and the
+/// blocks left inside them, sorted.
+pub(crate) fn peel(set: &HashSet<Cell>, laps: u32) -> (Vec<Vec<Cell>>, Vec<Cell>) {
+    let Some(depths) = Depths::new(set) else {
+        return (Vec::new(), Vec::new());
     };
 
     let mut by_depth: Vec<Vec<Cell>> = Vec::new();
-    for &c in &set {
-        let d = depths.get(c) as usize;
+    let mut inner: Vec<Cell> = Vec::new();
+    for &c in set {
+        let d = depths.get(c);
+        if d > laps {
+            inner.push(c);
+            continue;
+        }
+
+        let d = d as usize;
         if by_depth.len() < d {
             by_depth.resize(d, Vec::new());
         }
         by_depth[d - 1].push(c);
     }
+    inner.sort_unstable();
 
     let mut cycles = Vec::new();
     for (i, ring) in by_depth.iter_mut().enumerate() {
@@ -52,7 +66,7 @@ pub(crate) fn rings(set: HashSet<Cell>) -> Vec<Vec<Cell>> {
         cycles.extend(contours(&inside, ring));
     }
 
-    cycles
+    (cycles, inner)
 }
 
 /// The traced contours of one ring. Tracing cuts across a staircase's
@@ -283,6 +297,20 @@ mod tests {
         // rings of 6 x 8, 4 x 6 and 2 x 4: perimeters 24, 16 and 8
         let lengths: Vec<usize> = cycles.iter().map(Vec::len).collect();
         assert_eq!(lengths, vec![24, 16, 8]);
+    }
+
+    #[test]
+    fn peeling_some_laps_leaves_the_inside() {
+        let set = rect(6, 8);
+
+        let (cycles, inner) = peel(&set, 1);
+        assert_eq!(cycles.iter().map(Vec::len).collect::<Vec<_>>(), vec![24]);
+        assert_eq!(inner.len(), 4 * 6);
+        assert_eq!(inner[0], (1, 1));
+
+        let (none, all) = peel(&set, 0);
+        assert!(none.is_empty());
+        assert_eq!(all.len(), set.len());
     }
 
     #[test]

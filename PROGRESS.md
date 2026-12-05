@@ -1214,3 +1214,30 @@ about 0.0023 points per cpu h. On lawns over 900k cells 600 s of lns from any
 fresh start stays 1-10% behind the best; fresh starts pay on small and medium
 lawns. Next: three starts per lawn (stc seeds 1 and 2, contour) on the 112 lawns
 under 100k cells, in `data/rust-multi-scan/`.
+
+## 2026-12-05: multi-start scan, boundary laps (parked), trial submission
+
+Three fresh starts per lawn (stc seeds 1 and 2, contour), then 600 s lns, on the
+112 lawns under 100k cells:
+
+| start      | wins / 112 | median vs best |
+| ---------- | ---------- | -------------- |
+| stc seed 1 | 10         | +0.66%         |
+| stc seed 2 | 11         | +0.53%         |
+| contour    | 14         | +0.88%         |
+
+23 lawns merged, all verified: 141.756 -> **141.842**. Contour gave 12 of them
+and the biggest single gains (octa14582 -1.3%). A fresh start still beats about
+one small best in five.
+
+`laps` (parked): the outer rings of blocks traced as in contour, then what they
+leave unmowed cut into lanes a whole cutter apart (row, column or mixed lanes,
+cheapest by an estimate), so the lanes end at the rings instead of past the
+lawn's edge. Raw on the 34 test lawns: median 0.7% behind segments-mixed on
+square cutters and 6% on the others, shorter on 3 / 34. The rings step block by
+block, and for X, l and p cutters the block is much smaller than the lane band.
+Kept for a possible lns test on square cutters.
+
+Trial submission: `tools/pack/pack.py` packs all 250 bests, every one verified,
+4.2 MB, read back intact. Local transfers (`mow turns`) evened out only 1 of the
+8 k = 3 lawns whose tours are 2.5-5% apart; those need a re-split.

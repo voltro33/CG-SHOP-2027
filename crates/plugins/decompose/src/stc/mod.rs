@@ -179,7 +179,7 @@ fn direction(a: Point, b: Point) -> Option<(i32, i32)> {
     }
 }
 
-fn segment(a: Point, b: Point) -> Result<Segment, SolveError> {
+pub(crate) fn segment(a: Point, b: Point) -> Result<Segment, SolveError> {
     let segment = match a.y == b.y {
         true => Segment::new(Axis::Horizontal, a.y, a.x.min(b.x), a.x.max(b.x)),
         false => Segment::new(Axis::Vertical, a.x, a.y.min(b.y), a.y.max(b.y)),

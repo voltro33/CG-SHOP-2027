@@ -13,7 +13,7 @@
 //! Several grid phases (and both block shapes of a cutter like the plus)
 //! are tried; the shortest closed walk wins.
 
-mod trace;
+pub(crate) mod trace;
 
 use std::collections::HashSet;
 
@@ -107,33 +107,62 @@ impl Decomposer for ContourPeel {
 }
 
 /// The anchors of every needed block, ring by ring, spliced into one walk.
-fn peeled(problem: &Problem, block: Block, (px, py): (i32, i32)) -> Vec<Point> {
-    let (bw, bh) = (block.width, block.height);
-    let r = problem.region_bounds();
-    let (x0, y0) = (r.x_min - px, r.y_min - py);
+fn peeled(problem: &Problem, block: Block, shift: (i32, i32)) -> Vec<Point> {
+    let grid = Grid::new(problem, block, shift);
 
-    let needed: HashSet<Cell> = problem
-        .region()
-        .runs()
-        .flat_map(|run| {
-            let row = (run.y - y0).div_euclid(bh);
-            let first = (run.x_min - x0).div_euclid(bw);
-            let last = (run.x_max - x0).div_euclid(bw);
-            (first..=last).map(move |col| (row, col))
-        })
-        .collect();
-
-    // a block (row, col) starts at (x0 + bw col, y0 + bh row); its anchor
-    // puts the cutter's block rectangle on it
-    let anchor =
-        |(row, col): Cell| Point::new(x0 + bw * col - block.corner.x, y0 + bh * row - block.corner.y);
-
-    let cycles: Vec<Vec<Point>> = rings(needed)
+    let cycles: Vec<Vec<Point>> = rings(grid.needed(problem))
         .into_iter()
-        .map(|cycle| cycle.into_iter().map(anchor).collect())
+        .map(|cycle| cycle.into_iter().map(|c| grid.anchor(c)).collect())
         .collect();
 
-    join(cycles, bw.max(bh))
+    join(cycles, block.width.max(block.height))
+}
+
+/// Blocks laid on the lawn from its lower left corner, moved back by a
+/// phase shift.
+#[derive(Debug, Clone, Copy)]
+pub(crate) struct Grid {
+    pub block: Block,
+    x0: i32,
+    y0: i32,
+}
+
+impl Grid {
+    pub fn new(problem: &Problem, block: Block, (px, py): (i32, i32)) -> Self {
+        let r = problem.region_bounds();
+        Self {
+            block,
+            x0: r.x_min - px,
+            y0: r.y_min - py,
+        }
+    }
+
+    /// Every block that holds lawn, as `(row, col)`.
+    pub fn needed(&self, problem: &Problem) -> HashSet<Cell> {
+        let (bw, bh) = (self.block.width, self.block.height);
+        let (x0, y0) = (self.x0, self.y0);
+
+        problem
+            .region()
+            .runs()
+            .flat_map(|run| {
+                let row = (run.y - y0).div_euclid(bh);
+                let first = (run.x_min - x0).div_euclid(bw);
+                let last = (run.x_max - x0).div_euclid(bw);
+                (first..=last).map(move |col| (row, col))
+            })
+            .collect()
+    }
+
+    /// The cutter position that puts its block rectangle on block
+    /// `(row, col)`, which starts at `(x0 + width col, y0 + height row)`.
+    pub fn anchor(&self, (row, col): Cell) -> Point {
+        let b = self.block;
+        Point::new(
+            self.x0 + b.width * col - b.corner.x,
+            self.y0 + b.height * row - b.corner.y,
+        )
+    }
 }
 
 #[cfg(test)]
