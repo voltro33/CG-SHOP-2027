@@ -552,4 +552,4 @@ The commands:
 | `mow help`                          | every option                                                   |
 
 The pictures on this page are drawn by `tools/slides/figures.py` and
-`tools/slides/explainer.py` from the tours in `docs/slides/toy/`.
+`tools/slides/explainer.py` from the tours in `tools/slides/story/toy/`.

@@ -1,6 +1,6 @@
 """Draws the deck's figures, one clean SVG each, into docs/slides/figures/.
 
-The tours come from real solver runs on the toy lawn in docs/slides/toy/
+The tours come from real solver runs on the toy lawn in tools/slides/story/toy/
 (each passed the official verifier). The small concept pictures are built
 here, and each one is checked to mow its whole lawn before it is drawn.
 
@@ -12,7 +12,7 @@ from itertools import pairwise
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-TOY = ROOT / "docs" / "slides" / "toy"
+TOY = ROOT / "tools" / "slides" / "story" / "toy"
 OUT = ROOT / "docs" / "slides" / "figures"
 
 CELL = 20
