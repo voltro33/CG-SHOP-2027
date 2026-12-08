@@ -4868,7 +4868,7 @@ return best</pre
         <figcaption>
           The pessimistic score over the project. Python's careful work: 110 to
           113. The rewrite: flat, as expected. Ruin and recreate: the jump.
-          Tuning: 132 to 141.
+          Tuning: 132 to 141. December's fresh starts: 141.3 to 142.0.
         </figcaption>
       </figure>
       <div class="col">
@@ -4894,6 +4894,11 @@ return best</pre
           so the real score will be higher. One measured gain is waiting: the
           slide move run again on the final tours shortens 46 of them, +0.067
           points, at 0.61 points per CPU hour.
+        </p>
+        <p>
+          The stop held for ten days. In December we came back with a different
+          question: not how to grind the same tours further, but where to start
+          new ones. The next chapter tells it.
         </p>
       </div>
       <details class="deep">
@@ -4943,9 +4948,193 @@ return best</pre
     </section>
 
     <!-- ============================================================ 14 -->
+    <section class="chapter" id="fresh" data-title="Fresh starts">
+      <div class="chapter-head">
+        <div class="eyebrow">
+          Chapter 14 <span>· November 28 to December 8</span>
+        </div>
+        <h2>Fresh starts: new tours instead of older ones</h2>
+      </div>
+      <div class="col">
+        <p>
+          First we cashed in what the last chapter left waiting: wider corner
+          windows and a short ruin and recreate pass on the tours they changed,
+          141.18 → 141.27. Then we asked where the remaining points actually
+          are. The 25 lawns furthest from their floor are sparse, with big
+          cutters, and 30% of their length is overshoot past the lawn's edge,
+          against 9% everywhere else. Long lanes are the wrong shape for them.
+        </p>
+        <p>
+          <strong>Testing changed first.</strong> One pass-or-fail gate on 31
+          lawns hid ideas that win on one kind of lawn and lose on another. So
+          the lawns were sorted into nine categories (sparse, mid or dense, by
+          small, medium or large), with a test set of 34 and a holdout of 27. An
+          idea now rolls out only to the categories where it won, and only if
+          the holdout agrees.
+        </p>
+        <p>
+          <strong>Then new starting tours, built in Rust.</strong> Ruin and
+          recreate only ever edits the tour it is given, so a tour that started
+          in a poor shape stays near that shape. Three new constructions give it
+          different shapes to start from:
+        </p>
+        <ul>
+          <li>
+            <strong>Spanning tree coverage.</strong> Cut the lawn into blocks
+            the size of the cutter, join them with a random tree, and drive once
+            around the tree. Every seed gives a different tour.
+          </li>
+          <li>
+            <strong>Contour peeling.</strong> Rings traced from the edge
+            inwards, like peeling an onion, so the drive follows the lawn's own
+            outline.
+          </li>
+          <li>
+            <strong>Boundary laps</strong> (parked). A few rings around the
+            edge, then straight lanes inside that stop at the rings. It lost to
+            mixed lanes on most cutters.
+          </li>
+        </ul>
+        <p>
+          Raw, these tours are 1.1 to 2.4 times longer than our bests. But after
+          ten minutes of ruin and recreate, a fresh start beat the stored best
+          on about one small lawn in five. Those bests had been stuck, and no
+          amount of polishing the old tour would have found the new one.
+        </p>
+      </div>
+      <figure class="figure wide">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Run</th>
+                <th class="n">Lawns</th>
+                <th class="n">New bests</th>
+                <th class="n">Score</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Ruin and recreate pass 10, 8 hours</td>
+                <td class="n">250</td>
+                <td class="n">67</td>
+                <td class="n">141.27 → 141.47</td>
+              </tr>
+              <tr>
+                <td>First fresh starts on the test set</td>
+                <td class="n">34 to 66</td>
+                <td class="n">12</td>
+                <td class="n">→ 141.59</td>
+              </tr>
+              <tr>
+                <td>Restart scan: spanning tree and mixed lanes</td>
+                <td class="n">216</td>
+                <td class="n">28</td>
+                <td class="n">→ 141.76</td>
+              </tr>
+              <tr>
+                <td>Three starts per small lawn</td>
+                <td class="n">112</td>
+                <td class="n">23</td>
+                <td class="n">→ 141.84</td>
+              </tr>
+              <tr>
+                <td>Long runs on the large and medium lawns</td>
+                <td class="n">138</td>
+                <td class="n">60</td>
+                <td class="n">→ 142.02</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <figcaption>
+          December, run by run. Every merged tour passed the official verifier,
+          and each merge kept a backup of the bests it replaced.
+        </figcaption>
+      </figure>
+      <div class="col">
+        <p>
+          <strong>What didn't pay.</strong> Crossover, which rebuilds a ruined
+          window the way a second tour drove it, worked but closed only 0.1 to
+          0.5% of a 2 to 5% gap: it needs two equally good, different parents,
+          and we rarely had them. Evening out the three tours on k = 3 lawns
+          moved only one lawn, because the top two tours usually tie already.
+          And longer ruin and recreate runs on the big lawns were flat at about
+          0.0016 points per CPU hour, the same line we stopped at in November.
+        </p>
+        <p>
+          <strong>Where it stands.</strong> 142.02, and a rotation has been
+          running since December 6: round after round of fresh starts on the
+          small and medium lawns, plus a ruin and recreate pass on all 250,
+          keeping the shortest tour per lawn. Each round finds between 4 and 58
+          shorter tours. They sit in a pool and are merged only after a check.
+          The contest closes on January 31.
+        </p>
+      </div>
+      <details class="deep">
+        <summary>
+          <span class="deep-k">How it works</span><b>Spanning tree coverage</b
+          ><code class="deep-o">O(cells)</code>
+        </summary>
+        <div class="deep-body">
+          <dl class="deep-facts">
+            <div>
+              <dt>Algorithm</dt>
+              <dd>
+                Spanning tree coverage: drive around a spanning tree of 2 × 2
+                groups of blocks, which visits every block once.
+              </dd>
+            </div>
+            <div>
+              <dt>Based on</dt>
+              <dd>
+                Gabriel and Rimon, coverage path planning for mobile robots.
+              </dd>
+            </div>
+            <div>
+              <dt>Run time</dt>
+              <dd>0.01 to 2.4 seconds a lawn.</dd>
+            </div>
+          </dl>
+          <h4>Step by step</h4>
+          <ol class="deep-steps">
+            <li>
+              A block is the largest rectangle that fits inside the cutter. Lay
+              blocks over the lawn.
+            </li>
+            <li>
+              Group the blocks 2 × 2 and join the groups with a random spanning
+              tree. The seed picks the tree, so each seed is a different tour.
+            </li>
+            <li>
+              Drive around the tree, keeping it on one side. This passes every
+              block once and returns to the start.
+            </li>
+            <li>
+              Splice in pieces the tree didn't reach, and drop stops that mow
+              nothing on their own.
+            </li>
+            <li>
+              Keep the order and choose only which way to drive each run, by a
+              dynamic program. Then hand the tour to ruin and recreate.
+            </li>
+          </ol>
+        </div>
+      </details>
+      <figure class="figure wide codebox" data-tree="rust" data-ch="fresh">
+        <div class="cb-head">
+          <span class="cb-title">In the code: Rust</span
+          ><span class="cb-count"></span>
+        </div>
+        <ul class="tree"></ul>
+        <label><input type="checkbox" class="cb-all" /> show every note</label>
+      </figure>
+    </section>
+
+    <!-- ============================================================ 15 -->
     <section class="chapter" id="lessons" data-title="What we learned">
       <div class="chapter-head">
-        <div class="eyebrow">Chapter 14 <span>· looking back</span></div>
+        <div class="eyebrow">Chapter 15 <span>· looking back</span></div>
         <h2>What we learned</h2>
       </div>
       <div class="col">
@@ -4978,9 +5167,18 @@ return best</pre
           was used up, which experiment to run next, and when to stop.
         </p>
         <p>
-          <strong>What's next:</strong> put the corner slide inside ruin and
-          recreate, so the two work together, and merge the 46 shorter tours it
-          already found.
+          <strong>When polishing stalls, start somewhere else.</strong> A tour
+          built a different way, then given ten minutes, beat one small best in
+          five that hours of work on the old tour could not move.
+        </p>
+        <p>
+          <strong>Test by kind of lawn, not by one gate.</strong> An idea that
+          loses overall can still win clearly on sparse lawns or on X cutters.
+        </p>
+        <p>
+          <strong>What's next:</strong> keep the rotation going and merge its
+          pool, and try a near-exact solver for the smallest lawns, where other
+          teams can afford heavy exact methods.
         </p>
       </div>
       <figure class="figure wide codebox" data-tree="rust" data-ch="all">
@@ -6678,6 +6876,11 @@ return best</pre
       ["11-16", 140.05, ""],
       ["11-17", 141.06, "temperature cap"],
       ["11-18", 141.18, ""],
+      ["11-28", 141.27, ""],
+      ["12-03", 141.47, ""],
+      ["12-04", 141.76, "fresh starts"],
+      ["12-05", 141.84, ""],
+      ["12-06", 142.02, ""],
     ];
     const render = () => {
       host.querySelector("svg")?.remove();
@@ -6750,12 +6953,12 @@ return best</pre
         "text",
         {
           x: R,
-          y: Y(141.18) - 12,
+          y: Y(142.02) - 12,
           "text-anchor": "end",
           "font-size": 13,
           "font-weight": 700,
         },
-        "141.18",
+        "142.02",
       );
       host.insertBefore(svg, host.firstChild);
     };

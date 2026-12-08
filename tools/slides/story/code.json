@@ -709,6 +709,36 @@
       "path": "tools/pack/pack.py",
       "ch": "stop",
       "note": "Packs the 250 bests into the submission zip, each checked by the official verifier first."
+    },
+    {
+      "path": "tools/bench/categories.py",
+      "ch": "fresh",
+      "note": "Sorts the lawns into nine categories (sparse, mid or dense by small, medium or large), draws a test set and a holdout, and scores a run per category, so an idea rolls out only where it won."
+    },
+    {
+      "path": "crates/plugins/decompose/src/stc",
+      "ch": "fresh",
+      "note": "Spanning tree coverage: blocks the size of the cutter, a random tree over 2 x 2 groups of them, and one closed walk around the tree. A new kind of start, not lanes."
+    },
+    {
+      "path": "crates/plugins/decompose/src/contour",
+      "ch": "fresh",
+      "note": "Contour peeling: rings traced from the edge inwards, one ring per cutter depth, so the walk follows the lawn's shape."
+    },
+    {
+      "path": "crates/plugins/decompose/src/laps",
+      "ch": "fresh",
+      "note": "Boundary laps: a few rings around the edge, then lanes inside that end at the rings. Parked: it loses to mixed lanes on most cutters."
+    },
+    {
+      "path": "crates/plugins/order/src/fixed.rs",
+      "ch": "fresh",
+      "note": "Keeps a walk's order as built and only picks which way to drive each run, by a dynamic program. The new starts already come in a good order."
+    },
+    {
+      "path": "crates/plugins/lns/src/donor.rs",
+      "ch": "fresh",
+      "note": "Crossover: inside the ruined window, rebuild the hole the way a second tour swept it."
     }
   ]
 }
