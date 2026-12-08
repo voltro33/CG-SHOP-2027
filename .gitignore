@@ -205,3 +205,31 @@ cython_debug/
 marimo/_static/
 marimo/_lsp/
 __marimo__/
+
+# solver output
+results/
+
+# large inputs and mining output (catalog.csv and leaderboard.csv are tracked)
+data/instances/
+data/solutions/
+data/jobs.jsonl
+data/mine.log
+data/rust*/
+data/rot*/
+data/viz-waste/
+
+data/mine.stdout.txt
+data/mine.stderr.txt
+data/mine.pid
+data/*.bak
+
+# working plans, kept local
+plans/
+data/bench/
+
+# agent worktrees and local Claude Code state
+.claude/
+
+# the deck bundle for Fable and zips made to hand around
+deck-bundle/
+*.zip

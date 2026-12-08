@@ -1,0 +1,744 @@
+{
+  "_about": "The code boxes of the story page. build.py checks every Rust path exists and counts its files and lines; Python entries are history (branch init-solver), with their line counts as they were. ch is the chapter id the entry first appears in.",
+  "python": [
+    {
+      "path": "solver/model.py",
+      "lines": 143,
+      "ch": "problem",
+      "note": "The lawn as the solver sees it: the grass as a set of cells, the cutter as cell offsets from its centre, and how many cutters there are.",
+      "today": "crates/domain/core/src/problem.rs"
+    },
+    {
+      "path": "solver/bounds.py",
+      "lines": 45,
+      "ch": "problem",
+      "note": "The floor: a length no tour can beat, from how many new cells one step can mow at most.",
+      "today": "crates/domain/core/src/bounds.rs"
+    },
+    {
+      "path": "solver/tours.py",
+      "lines": 155,
+      "ch": "problem",
+      "note": "A tour has three shapes in the solver: its corners (as the file stores it), every unit step, and an open walk. This converts between them.",
+      "today": "crates/domain/core/src/route.rs"
+    },
+    {
+      "path": "solver/construct/lanes.py",
+      "lines": 82,
+      "ch": "lanes",
+      "note": "Back and forth in straight lanes, one cutter height apart, like mowing a real lawn.",
+      "today": "crates/plugins/decompose/src/lanes.rs"
+    },
+    {
+      "path": "solver/pipeline.py",
+      "lines": 230,
+      "ch": "lanes",
+      "note": "One lawn, one setting: build a walk, repair it, split it among the cutters, close and polish each tour.",
+      "today": "crates/app/pipeline/src/solve.rs"
+    },
+    {
+      "path": "solver/plot.py",
+      "lines": 221,
+      "ch": "lanes",
+      "note": "Pictures of tours, drawn with the organisers' visualiser.",
+      "today": "crates/adapters/viz/src/scene.rs"
+    },
+    {
+      "path": "solver/construct/segments.py",
+      "lines": 424,
+      "ch": "segments",
+      "note": "Lanes that skip the gaps: each lane cut into the stretches that have grass.",
+      "today": "crates/plugins/decompose/src/segments.rs"
+    },
+    {
+      "path": "solver/construct/ordering.py",
+      "lines": 483,
+      "ch": "segments",
+      "note": "The order to drive the segments in, a travelling salesman search over their ends.",
+      "today": "crates/plugins/order/src/search.rs"
+    },
+    {
+      "path": "solver/repair.py",
+      "lines": 91,
+      "ch": "segments",
+      "note": "Patches a tour that misses cells with short out-and-back detours.",
+      "today": "crates/plugins/improve/src/repair.rs"
+    },
+    {
+      "path": "solver/improve.py",
+      "lines": 230,
+      "ch": "segments",
+      "note": "Cuts corners while every cell stays mowed.",
+      "today": "crates/plugins/improve/src/prune.rs"
+    },
+    {
+      "path": "solver/construct/__init__.py",
+      "lines": 34,
+      "ch": "segments",
+      "note": "The list of constructors by name, so a new idea only has to build a walk and register here.",
+      "today": "crates/app/cli/src/registry.rs"
+    },
+    {
+      "path": "solver/jobs.py",
+      "lines": 278,
+      "ch": "mining",
+      "note": "The job grid: which settings run on which lawn, in what order.",
+      "today": "crates/app/cli/src/grid.rs"
+    },
+    {
+      "path": "solver/mine.py",
+      "lines": 576,
+      "ch": "mining",
+      "note": "Runs the jobs on all cores, keeps every verified tour and promotes the best per lawn.",
+      "today": "crates/app/cli/src/mine/mod.rs"
+    },
+    {
+      "path": "solver/resources.py",
+      "lines": 183,
+      "ch": "mining",
+      "note": "Starts a job only when the machine has the memory for it.",
+      "today": "crates/app/cli/src/mine/queue.rs"
+    },
+    {
+      "path": "solver/report.py",
+      "lines": 227,
+      "ch": "mining",
+      "note": "The leaderboard and the score each morning.",
+      "today": "crates/app/report/src/leaderboard.rs"
+    },
+    {
+      "path": "solver/catalog.py",
+      "lines": 157,
+      "ch": "mining",
+      "note": "One row of plain features per lawn: size, fill, holes, cutter, k.",
+      "today": "crates/app/report/src/catalog.rs"
+    },
+    {
+      "path": "solver/plot_app.py",
+      "lines": 323,
+      "ch": "mining",
+      "note": "A small window to browse the stored tours.",
+      "today": "crates/app/tui/src/viewer.rs"
+    },
+    {
+      "path": "solver/split.py",
+      "lines": 65,
+      "ch": "cutters",
+      "note": "Cuts one long walk into k pieces so the longest closed piece is as short as possible.",
+      "today": "crates/plugins/assign/src/split.rs"
+    },
+    {
+      "path": "solver/construct/groups.py",
+      "lines": 322,
+      "ch": "cutters",
+      "note": "Group first, then close: k tours straight from the segments.",
+      "today": "crates/plugins/assign/src/groups.rs"
+    },
+    {
+      "path": "solver/partition.py",
+      "lines": 135,
+      "ch": "cutters",
+      "note": "Gives each cutter its own band of the lawn first.",
+      "today": "crates/plugins/assign/src/bands.rs"
+    },
+    {
+      "path": "solver/diagnose.py",
+      "lines": 381,
+      "ch": "waste",
+      "note": "Replays a tour step by step and books every step: new grass, past the edge, mowed again, or empty driving.",
+      "today": "crates/app/report/src/diagnose/sweep.rs"
+    },
+    {
+      "path": "solver/mine_report.py",
+      "lines": 398,
+      "ch": "waste",
+      "note": "What the job log says about which settings make bests, so the next night is spent well.",
+      "today": "crates/app/report/src/mining/mod.rs"
+    },
+    {
+      "path": "solver/bench.py",
+      "lines": 382,
+      "ch": "waste",
+      "note": "The fixed 31 test lawns, so an idea is judged in minutes instead of overnight.",
+      "today": "crates/app/report/src/bench.rs"
+    },
+    {
+      "path": "solver/construct/mixed.py",
+      "lines": 362,
+      "ch": "wall",
+      "note": "Mixed lanes: horizontal where the lawn runs wide, vertical where it runs tall.",
+      "today": "crates/plugins/decompose/src/mixed/mod.rs"
+    },
+    {
+      "path": "solver/window.py",
+      "lines": 504,
+      "ch": "wall",
+      "note": "Re-solves one small window of a finished tour exactly with CP-SAT and keeps the rest.",
+      "today": "crates/plugins/polish/src/model.rs"
+    },
+    {
+      "path": "solver/window_map.py",
+      "lines": 277,
+      "ch": "wall",
+      "note": "Where the waste sits, window by window, and the most a perfect re-solve could save.",
+      "today": "crates/plugins/polish/src/window_map.rs"
+    },
+    {
+      "path": "solver/polish.py",
+      "lines": 458,
+      "ch": "wall",
+      "note": "Walks windows over every best tour and keeps each shorter one.",
+      "today": "crates/plugins/polish/src/polish.rs"
+    }
+  ],
+  "crates": [
+    {
+      "path": "crates/domain/core",
+      "ring": "domain",
+      "ch": "rust",
+      "what": "The words of the problem and the contracts. What a lawn, a cutter, a segment, a walk and a tour are; the floors; and the traits every step and every adapter must implement.",
+      "how": "Cell sets are bitsets: one bit per cell, each row padded to whole 64-bit words, so a row of a lawn is a few machine words and set operations run a word at a time. Small values (points, segments) are copied; the lawn is built once and every step borrows it. It depends on nothing else in the workspace."
+    },
+    {
+      "path": "crates/domain/coverage",
+      "ring": "domain",
+      "ch": "rust",
+      "what": "Which cells a set of tours mows: once in full, the way the official verifier does it, and incrementally while a search edits a tour.",
+      "how": "The full check marks every point the cutter's centre passes, then stamps the cutter over them a whole 64-cell word at a time. The incremental check keeps two counts: how often each point is visited, and how many visited points cover each cell. Taking a stretch of tour out only lowers the counts around that stretch; if a grass cell drops to zero, the edit is refused. That is the 78,000 checks a second."
+    },
+    {
+      "path": "crates/plugins/decompose",
+      "ring": "plugins",
+      "ch": "rust",
+      "what": "Lawn to segments: plain lanes, lanes that skip gaps, mixed lanes, and lanes that hug the edges.",
+      "how": "The lawn's cells are grouped into runs per row; a lane covers one cutter height of rows and drives the anchor intervals that have grass, bridging short gaps. Vertical lanes reuse all of it on the mirrored lawn. Implements the Decomposer contract."
+    },
+    {
+      "path": "crates/plugins/order",
+      "ring": "plugins",
+      "ch": "rust",
+      "what": "The order to drive the segments in, each either way round: a travelling salesman search.",
+      "how": "Nearest neighbour first, then 2-opt and Or-opt moves limited to each segment's few nearest ends (found with a bucket grid), then random kicks (block reversals, double bridges) and more descent until time is up, keeping the best order seen. Undoing a kick replays a small journal instead of copying the whole order. Implements Orderer."
+    },
+    {
+      "path": "crates/plugins/improve",
+      "ring": "plugins",
+      "ch": "rust",
+      "what": "Repair and corner cutting on walks and tours.",
+      "how": "Repair finds the cells nothing mows and adds out-and-back detours from the nearest point of the tour. Corner cutting replaces a -> b -> c by the shortest way a -> c whenever the coverage counts say every cell stays mowed. Implements Repairer and Improver; later searches reuse it."
+    },
+    {
+      "path": "crates/plugins/assign",
+      "ring": "plugins",
+      "ch": "rust",
+      "what": "Sharing the work among 2 or 3 cutters.",
+      "how": "Three ways: cut one walk into k pieces where the longest closed piece is shortest; cut a segment order into k groups, each priced with its way home, then reorder and rebalance them; or cut the lawn into bands first. Implements Splitter, Assigner and Partitioner."
+    },
+    {
+      "path": "crates/plugins/polish",
+      "ring": "plugins",
+      "ch": "rust",
+      "what": "The exact window polish: re-solve one small square of a finished tour perfectly and splice it back.",
+      "how": "Inside a window the tour falls apart into pieces. The model has one integer per unit step (taken 0, 1 or 2 times), flow rules so the steps form one closed walk through every piece, and a rule that each cell nothing outside mows gets covered; minimise steps. The model is plain data handed to whatever CpSolver the caller gives it."
+    },
+    {
+      "path": "crates/adapters/io",
+      "ring": "adapters",
+      "ch": "rust",
+      "what": "The official file formats: instance and solution JSON.",
+      "how": "Reads the lawn's polygon rings, checks them and turns them into cells exactly as the organisers' code does (checked on all 250 lawns). Writes solutions in the official format. A bad file is an error value, never a crash."
+    },
+    {
+      "path": "crates/adapters/verify",
+      "ring": "adapters",
+      "ch": "rust",
+      "what": "The organisers' Python verifier behind the Verifier port.",
+      "how": "Starts the Python verifier once and keeps it running; each check sends one solution as one JSON line and reads one verdict back. Python caches each lawn, so only the first check of a lawn pays for loading it. Tests plug in a stand-in instead."
+    },
+    {
+      "path": "crates/adapters/store",
+      "ring": "adapters",
+      "ch": "rust",
+      "what": "Best tours, near-best candidates and the job log on disk, in the same folders and formats as the Python miner.",
+      "how": "Every write goes to a temporary file that is then renamed over the old one, so a crash never leaves half a file. Before replacing a best it re-reads the file on disk, the lesson from Python, where two runs at once overwrote 7 better tours."
+    },
+    {
+      "path": "crates/adapters/cpsat",
+      "ring": "adapters",
+      "ch": "rust",
+      "what": "Google's CP-SAT exact solver behind the CpSolver port.",
+      "how": "Keeps a few Python processes with OR-Tools running; each solve takes a free one, sends the model as one line of OR-Tools' own format, and reads the answer back."
+    },
+    {
+      "path": "crates/adapters/viz",
+      "ring": "adapters",
+      "ch": "rust",
+      "what": "SVG pictures of lawns and tours; plugs into a run as an Observer to draw every step.",
+      "how": "Draws the lawn as merged rectangles of row runs, never cell by cell, and tours from their corners only, so a picture of an 8.7-million-cell lawn stays small."
+    },
+    {
+      "path": "crates/app/pipeline",
+      "ring": "app",
+      "ch": "rust",
+      "what": "One lawn, one setting: wires the steps into a finished solution. The application core of the hexagon.",
+      "how": "Sees every step only through the core's contracts and never names a concrete plugin. Three paths: one walk split among cutters, groups first, or bands first. Its tests run every path on small rectangles with simple stand-in plugins."
+    },
+    {
+      "path": "crates/app/cli",
+      "ring": "app",
+      "ch": "rust",
+      "what": "The mow command: solve, mine, polish, the searches, compare and the reports.",
+      "how": "A registry turns a setting's name (such as segments-h/gap_factor=0) into the concrete plugins of one run. The miner runs a queue of jobs on threads; each worker solves, sends the tour to the verifier, offers it to the store and logs the job."
+    },
+    {
+      "path": "crates/app/report",
+      "ring": "app",
+      "ch": "rust",
+      "what": "The reports: catalog, leaderboard, score, mining report, waste breakdown and test-lawn scoring.",
+      "how": "Prints numbers exactly as Python did, so old and new reports could be compared as text while porting."
+    },
+    {
+      "path": "crates/plugins/turns",
+      "ring": "plugins",
+      "ch": "turns",
+      "what": "Corner moves: local search on the corners of a finished tour.",
+      "how": "Four moves on the longest tour (slide a U-turn in, shortcut a detour, 2-opt, or-opt), plus transfer between cutters. Each move is written as positions given up and positions taken on; the shared coverage counts accept it only if no grass cell drops to zero. Passes run until one saves nothing."
+    },
+    {
+      "path": "crates/plugins/lns",
+      "ring": "plugins",
+      "ch": "ruin",
+      "what": "Ruin and recreate: tear an area out of a tour, rebuild it, keep the result if good enough.",
+      "how": "Destroy takes a square or band around a point out; the tour falls into chains. Recreate sweeps the bare cells with lane segments from the decompose plugin, reconnects chains and new segments in a small closed order, patches anything missed and cuts corners with the improve plugin. Annealing decides; operator weights learn which moves pay; a state file lets the next run continue."
+    },
+    {
+      "path": "crates/app/tui",
+      "ring": "app",
+      "ch": "tuning",
+      "what": "The menus: score, every lawn and its best tour, runs, A/B experiments, merges, submission and this story page.",
+      "how": "A stack of screens; each draws itself and answers a key. Anything slow is a task run after a frame that says it is busy. Long runs are background processes, each in its own folder, so they outlive the menus."
+    }
+  ],
+  "rust": [
+    {
+      "path": "Cargo.toml",
+      "ch": "rust",
+      "note": "The workspace: lists all 18 crates and one rule for all of them, no unsafe code."
+    },
+    {
+      "path": "crates/domain/core/src/problem.rs",
+      "ch": "rust",
+      "note": "The lawn as the solver sees it, built once and borrowed by every step."
+    },
+    {
+      "path": "crates/domain/core/src/cutter.rs",
+      "ch": "rust",
+      "note": "The cutter's cells around its centre, and what follows: area, height, cells gained per step."
+    },
+    {
+      "path": "crates/domain/core/src/grid.rs",
+      "ch": "rust",
+      "note": "Cell sets as bitsets, rows in whole 64-bit words."
+    },
+    {
+      "path": "crates/domain/core/src/segment.rs",
+      "ch": "rust",
+      "note": "A straight stretch of cutter positions on one lane."
+    },
+    {
+      "path": "crates/domain/core/src/route.rs",
+      "ch": "rust",
+      "note": "A closed tour, stored as its corners, as the solution file stores it."
+    },
+    {
+      "path": "crates/domain/core/src/plugin.rs",
+      "ch": "rust",
+      "note": "The contracts of the steps: Decomposer, Orderer, Assigner, Splitter, Partitioner, Repairer, Improver. A new idea is a new implementation of one of them."
+    },
+    {
+      "path": "crates/domain/core/src/port.rs",
+      "ch": "rust",
+      "note": "The contracts with the outside world: where lawns come from, where tours are kept, who verifies them."
+    },
+    {
+      "path": "crates/domain/core/src/observe.rs",
+      "ch": "rust",
+      "note": "Watching a run without changing it; the picture drawer is one watcher."
+    },
+    {
+      "path": "crates/domain/core/src/bounds.rs",
+      "ch": "rust",
+      "note": "The floors: the area bound and, for one cutter, reaching the far edges and back."
+    },
+    {
+      "path": "crates/domain/core/src/hull.rs",
+      "ch": "rust",
+      "note": "The tighter floor we proved: the area bound for the cutter's filled-in shape."
+    },
+    {
+      "path": "crates/domain/core/src/witness",
+      "ch": "rust",
+      "note": "Another floor: far-apart cells that each need their own visit, joined by a tree bound."
+    },
+    {
+      "path": "crates/domain/coverage/src/full.rs",
+      "ch": "rust",
+      "note": "The full check, the same rule as the official verifier."
+    },
+    {
+      "path": "crates/domain/coverage/src/visits.rs",
+      "ch": "rust",
+      "note": "The incremental counts behind the 78,000 edit checks a second."
+    },
+    {
+      "path": "crates/plugins/decompose/src/lanes.rs",
+      "ch": "rust",
+      "note": "Plain lanes, edge to edge."
+    },
+    {
+      "path": "crates/plugins/decompose/src/segments.rs",
+      "ch": "rust",
+      "note": "Lanes that skip the gaps."
+    },
+    {
+      "path": "crates/plugins/decompose/src/axis.rs",
+      "ch": "rust",
+      "note": "Vertical lanes are horizontal lanes of the mirrored lawn."
+    },
+    {
+      "path": "crates/plugins/decompose/src/mixed",
+      "ch": "rust",
+      "note": "Mixed lanes, horizontal or vertical per tile."
+    },
+    {
+      "path": "crates/plugins/decompose/src/hug",
+      "ch": "rust",
+      "note": "Lanes moved per strip so they sit flush with the edges."
+    },
+    {
+      "path": "crates/plugins/order/src/search.rs",
+      "ch": "rust",
+      "note": "The iterated local search: descend, kick, descend, keep the best."
+    },
+    {
+      "path": "crates/plugins/order/src/neighbours.rs",
+      "ch": "rust",
+      "note": "Each segment's few nearest ends, so moves only look nearby."
+    },
+    {
+      "path": "crates/plugins/order/src/kicks.rs",
+      "ch": "rust",
+      "note": "Random shake-ups the descent would never make on its own."
+    },
+    {
+      "path": "crates/plugins/order/src/snake.rs",
+      "ch": "rust",
+      "note": "The plain-lane order: every second lane reversed, no search."
+    },
+    {
+      "path": "crates/plugins/improve/src/repair.rs",
+      "ch": "rust",
+      "note": "Out-and-back detours to cells nothing mows."
+    },
+    {
+      "path": "crates/plugins/improve/src/prune.rs",
+      "ch": "rust",
+      "note": "Cut corners, longest tour first, while coverage allows."
+    },
+    {
+      "path": "crates/plugins/assign/src/split.rs",
+      "ch": "rust",
+      "note": "One walk cut into k pieces."
+    },
+    {
+      "path": "crates/plugins/assign/src/groups.rs",
+      "ch": "rust",
+      "note": "k tours straight from the segments."
+    },
+    {
+      "path": "crates/plugins/assign/src/bands.rs",
+      "ch": "rust",
+      "note": "A band of the lawn per cutter."
+    },
+    {
+      "path": "crates/plugins/polish/src/model.rs",
+      "ch": "rust",
+      "note": "The exact model of one window."
+    },
+    {
+      "path": "crates/plugins/polish/src/splice.rs",
+      "ch": "rust",
+      "note": "The old pieces in as a hint, the new tour spliced together from the answer."
+    },
+    {
+      "path": "crates/adapters/io/src/raster.rs",
+      "ch": "rust",
+      "note": "Polygon rings to cells, exactly as the organisers' code."
+    },
+    {
+      "path": "crates/adapters/io/src/solution.rs",
+      "ch": "rust",
+      "note": "Solution files in and out, in the official format."
+    },
+    {
+      "path": "crates/adapters/verify/src/verifier.rs",
+      "ch": "rust",
+      "note": "One JSON line to the Python verifier, one verdict back."
+    },
+    {
+      "path": "crates/adapters/store/src/dir_store.rs",
+      "ch": "rust",
+      "note": "best/ and candidates/, one file per lawn."
+    },
+    {
+      "path": "crates/adapters/store/src/atomic.rs",
+      "ch": "rust",
+      "note": "Whole files or nothing: write a temporary file, then rename it over."
+    },
+    {
+      "path": "crates/adapters/store/src/job_log.rs",
+      "ch": "rust",
+      "note": "jobs.jsonl: one line per finished job, append only."
+    },
+    {
+      "path": "crates/adapters/cpsat/src/pool.rs",
+      "ch": "rust",
+      "note": "A few long-running OR-Tools processes, one solve each at a time."
+    },
+    {
+      "path": "crates/adapters/viz/src/scene.rs",
+      "ch": "rust",
+      "note": "One picture: the lawn and whatever a step wants on top."
+    },
+    {
+      "path": "crates/adapters/viz/src/observer.rs",
+      "ch": "rust",
+      "note": "Every step of a run as a numbered picture, to replay it."
+    },
+    {
+      "path": "crates/app/pipeline/src/solve.rs",
+      "ch": "rust",
+      "note": "One lawn, one setting, one attempt."
+    },
+    {
+      "path": "crates/app/pipeline/src/strategy.rs",
+      "ch": "rust",
+      "note": "The three ways to get k tours: split one walk, groups, or bands."
+    },
+    {
+      "path": "crates/app/pipeline/src/testing.rs",
+      "ch": "rust",
+      "note": "Stand-in plugins for the tests: the simplest thing that does each step's job."
+    },
+    {
+      "path": "crates/app/cli/src/main.rs",
+      "ch": "rust",
+      "note": "The mow command; with no arguments it opens the menus."
+    },
+    {
+      "path": "crates/app/cli/src/registry.rs",
+      "ch": "rust",
+      "note": "A setting's name to the concrete plugins of one run."
+    },
+    {
+      "path": "crates/app/cli/src/grid.rs",
+      "ch": "rust",
+      "note": "The job grid for mining."
+    },
+    {
+      "path": "crates/app/cli/src/mine",
+      "ch": "rust",
+      "note": "The miner: a queue of jobs, worker threads, progress lines."
+    },
+    {
+      "path": "crates/app/report/src/diagnose",
+      "ch": "rust",
+      "note": "The waste breakdown, step by step."
+    },
+    {
+      "path": "crates/app/report/src/pyfmt.rs",
+      "ch": "rust",
+      "note": "Numbers written exactly as Python writes them, so reports compare as text."
+    },
+    {
+      "path": "tools/verify/verify.py",
+      "ch": "rust",
+      "note": "The Python side of the verifier adapter: the organisers' checker, kept running."
+    },
+    {
+      "path": "tools/cpsat/cpsat.py",
+      "ch": "rust",
+      "note": "The Python side of the CP-SAT adapter."
+    },
+    {
+      "path": "tools/golden",
+      "ch": "rust",
+      "note": "Scripts that ran the Python solver and saved its answers, so each Rust crate's tests prove it matches."
+    },
+    {
+      "path": "crates/plugins/turns/src/search.rs",
+      "ch": "turns",
+      "note": "Passes of every move over the longest tour's corners until a pass saves nothing."
+    },
+    {
+      "path": "crates/plugins/turns/src/edit.rs",
+      "ch": "turns",
+      "note": "One tentative edit: positions given up, positions taken on, tried against the shared counts."
+    },
+    {
+      "path": "crates/plugins/turns/src/moves/slide.rs",
+      "ch": "turns",
+      "note": "Pull a U-turn inward, two steps a pull."
+    },
+    {
+      "path": "crates/plugins/turns/src/moves/shortcut.rs",
+      "ch": "turns",
+      "note": "Replace the way over a few corners by an L or a Z."
+    },
+    {
+      "path": "crates/plugins/turns/src/moves/two_opt.rs",
+      "ch": "turns",
+      "note": "Drive a run of corners the other way."
+    },
+    {
+      "path": "crates/plugins/turns/src/moves/or_opt.rs",
+      "ch": "turns",
+      "note": "Move a block of 1 to 3 corners elsewhere."
+    },
+    {
+      "path": "crates/plugins/turns/src/moves/transfer.rs",
+      "ch": "turns",
+      "note": "For several cutters: hand a block from the longest tour to another."
+    },
+    {
+      "path": "crates/app/cli/src/turns_cmd.rs",
+      "ch": "turns",
+      "note": "mow turns: the corner search over the stored bests."
+    },
+    {
+      "path": "crates/plugins/lns/src/destroy.rs",
+      "ch": "ruin",
+      "note": "Which area to tear out: a square or a band, sized in cutter widths."
+    },
+    {
+      "path": "crates/plugins/lns/src/chains.rs",
+      "ch": "ruin",
+      "note": "What is left of the tour: chains, each from one exit of the hole to the next entry."
+    },
+    {
+      "path": "crates/plugins/lns/src/recreate.rs",
+      "ch": "ruin",
+      "note": "New lane segments over just the bare cells, built by the decompose plugin."
+    },
+    {
+      "path": "crates/plugins/lns/src/cycle.rs",
+      "ch": "ruin",
+      "note": "Chains and new segments in one small closed order."
+    },
+    {
+      "path": "crates/plugins/lns/src/moves.rs",
+      "ch": "ruin",
+      "note": "One whole move: tear out, re-cover, reconnect, patch, cut corners."
+    },
+    {
+      "path": "crates/plugins/lns/src/search.rs",
+      "ch": "ruin",
+      "note": "The loop: draw operators by weight, try the move, accept by annealing. The temperature cap of chapter 12 lives here."
+    },
+    {
+      "path": "crates/plugins/lns/src/weights.rs",
+      "ch": "ruin",
+      "note": "Adaptive weights: moves that pay are drawn more often."
+    },
+    {
+      "path": "crates/plugins/lns/src/saved.rs",
+      "ch": "ruin",
+      "note": "What a run leaves for the next: weights and the walk it ended on."
+    },
+    {
+      "path": "crates/app/cli/src/lns_cmd.rs",
+      "ch": "ruin",
+      "note": "mow lns: ruin and recreate over the stored bests."
+    },
+    {
+      "path": "crates/plugins/lns/src/anchors.rs",
+      "ch": "tuning",
+      "note": "The faster moves: single stops for cells still missed, a whole run of them stamped at once."
+    },
+    {
+      "path": "crates/plugins/lns/src/resume.rs",
+      "ch": "tuning",
+      "note": "Continue where the last run left off; since the drift fix, from the best if the walk wandered more than 0.5% above it."
+    },
+    {
+      "path": "crates/app/cli/src/lns_plan.rs",
+      "ch": "tuning",
+      "note": "How many seconds each lawn gets: even, or weighted by past gains."
+    },
+    {
+      "path": "crates/app/cli/src/compare",
+      "ch": "tuning",
+      "note": "mow compare: two tours or two folders side by side, as a page."
+    },
+    {
+      "path": "crates/app/tui/src/screens",
+      "ch": "tuning",
+      "note": "One module per screen: dashboard, lawns, runs, experiments, merge, submission."
+    },
+    {
+      "path": "crates/app/tui/src/runs",
+      "ch": "tuning",
+      "note": "Background runs, each a folder, supervised from the menus."
+    },
+    {
+      "path": "crates/app/tui/src/experiments.rs",
+      "ch": "tuning",
+      "note": "A/B experiments: two builds side by side on the same lawns, same starting tours."
+    },
+    {
+      "path": "crates/app/tui/src/bests.rs",
+      "ch": "tuning",
+      "note": "Merging shorter tours into the bests, with a backup first so it can be undone."
+    },
+    {
+      "path": "crates/app/tui/src/story.rs",
+      "ch": "tuning",
+      "note": "Builds this page and opens it."
+    },
+    {
+      "path": "tools/pack/pack.py",
+      "ch": "stop",
+      "note": "Packs the 250 bests into the submission zip, each checked by the official verifier first."
+    },
+    {
+      "path": "tools/bench/categories.py",
+      "ch": "fresh",
+      "note": "Sorts the lawns into nine categories (sparse, mid or dense by small, medium or large), draws a test set and a holdout, and scores a run per category, so an idea rolls out only where it won."
+    },
+    {
+      "path": "crates/plugins/decompose/src/stc",
+      "ch": "fresh",
+      "note": "Spanning tree coverage: blocks the size of the cutter, a random tree over 2 x 2 groups of them, and one closed walk around the tree. A new kind of start, not lanes."
+    },
+    {
+      "path": "crates/plugins/decompose/src/contour",
+      "ch": "fresh",
+      "note": "Contour peeling: rings traced from the edge inwards, one ring per cutter depth, so the walk follows the lawn's shape."
+    },
+    {
+      "path": "crates/plugins/decompose/src/laps",
+      "ch": "fresh",
+      "note": "Boundary laps: a few rings around the edge, then lanes inside that end at the rings. Parked: it loses to mixed lanes on most cutters."
+    },
+    {
+      "path": "crates/plugins/order/src/fixed.rs",
+      "ch": "fresh",
+      "note": "Keeps a walk's order as built and only picks which way to drive each run, by a dynamic program. The new starts already come in a good order."
+    },
+    {
+      "path": "crates/plugins/lns/src/donor.rs",
+      "ch": "fresh",
+      "note": "Crossover: inside the ruined window, rebuild the hole the way a second tour swept it."
+    }
+  ]
+}
